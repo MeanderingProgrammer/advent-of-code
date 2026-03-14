@@ -6,5 +6,8 @@ reportExplicitAny = false
 reportMissingTypeStubs = false
 reportUnusedCallResult = false
 
+[tool.ty]
+environment = { extra-paths = ["lib/python"] }
+
 [tool.ruff]
 src = ["scripts"]

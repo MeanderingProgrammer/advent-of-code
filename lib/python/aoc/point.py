@@ -22,36 +22,36 @@ class Direction(Enum):
 
     def left(self) -> Direction:
         match self:
-            case self.UP:
-                return self.LEFT
-            case self.LEFT:
-                return self.DOWN
-            case self.DOWN:
-                return self.RIGHT
-            case self.RIGHT:
-                return self.UP
+            case Direction.UP:
+                return Direction.LEFT
+            case Direction.LEFT:
+                return Direction.DOWN
+            case Direction.DOWN:
+                return Direction.RIGHT
+            case Direction.RIGHT:
+                return Direction.UP
 
     def right(self) -> Direction:
         match self:
-            case self.UP:
-                return self.RIGHT
-            case self.RIGHT:
-                return self.DOWN
-            case self.DOWN:
-                return self.LEFT
-            case self.LEFT:
-                return self.UP
+            case Direction.UP:
+                return Direction.RIGHT
+            case Direction.RIGHT:
+                return Direction.DOWN
+            case Direction.DOWN:
+                return Direction.LEFT
+            case Direction.LEFT:
+                return Direction.UP
 
     def opposite(self) -> Direction:
         match self:
-            case self.UP:
-                return self.DOWN
-            case self.DOWN:
-                return self.UP
-            case self.LEFT:
-                return self.RIGHT
-            case self.RIGHT:
-                return self.LEFT
+            case Direction.UP:
+                return Direction.DOWN
+            case Direction.DOWN:
+                return Direction.UP
+            case Direction.LEFT:
+                return Direction.RIGHT
+            case Direction.RIGHT:
+                return Direction.LEFT
 
 
 type Point = tuple[int, int]

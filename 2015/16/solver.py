@@ -13,11 +13,11 @@ class Check(Enum):
 
     def valid(self, v1: int, v2: int) -> bool:
         match self:
-            case self.EQUAL:
+            case Check.EQUAL:
                 return v1 == v2
-            case self.GREATER:
+            case Check.GREATER:
                 return v1 > v2
-            case self.LESS:
+            case Check.LESS:
                 return v1 < v2
 
 
