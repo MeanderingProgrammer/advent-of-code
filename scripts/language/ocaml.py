@@ -13,6 +13,7 @@ class Ocaml:
     def build(self) -> list[list[str]]:
         return [
             ["opam", "install", "--yes", "--deps-only", "."],
+            ["dune", "build", "@opam", "--auto-promote"],
             ["dune", "build", "--profile", "release"],
         ]
 

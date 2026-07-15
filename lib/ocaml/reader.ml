@@ -1,9 +1,9 @@
 open Core
 
 let get_year_day executable =
-  let parts = String.split ~on:'/' executable in
-  let name = List.last_exn parts in
-  String.lsplit2_exn name ~on:'_'
+  let day = Filename.dirname executable in
+  let year = Filename.dirname day in
+  (Filename.basename year, Filename.basename day)
 
 let get_filename () =
   let test = ref false in

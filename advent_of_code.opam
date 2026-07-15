@@ -9,7 +9,7 @@ homepage: "https://github.com/MeanderingProgrammer/advent-of-code"
 bug-reports: "https://github.com/MeanderingProgrammer/advent-of-code/issues"
 depends: [
   "ocaml"
-  "dune" {>= "3.15"}
+  "dune" {>= "3.24"}
   "core_kernel"
   "ppx_jane"
   "ppx_sexp_conv"
@@ -31,3 +31,4 @@ build: [
   ]
 ]
 dev-repo: "git+https://github.com/MeanderingProgrammer/advent-of-code.git"
+x-maintenance-intent: ["(latest)"]

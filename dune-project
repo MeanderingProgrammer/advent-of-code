@@ -1,11 +1,11 @@
-(lang dune 3.15)
+(lang dune 3.24)
 
 (name advent_of_code)
 
 (source
   (github MeanderingProgrammer/advent-of-code))
 
-(generate_opam_files true)
+(generate_opam_files)
 
 (authors "MeanderingProgrammer <meanderingprogrammer@gmail.com>")
 
