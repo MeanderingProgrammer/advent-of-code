@@ -1,3 +1,4 @@
+import warnings
 from dataclasses import dataclass
 from typing import Self
 
@@ -55,11 +56,14 @@ class Machine:
         b = self.joltage
         c = [1] * len(self.buttons)
 
-        result = milp(
-            c=c,
-            constraints=LinearConstraint(a, b, b),
-            integrality=[1] * len(self.buttons),
-        )
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            result = milp(
+                c=c,
+                constraints=LinearConstraint(a, b, b),
+                integrality=[1] * len(self.buttons),
+                options={"mip_heuristic_run_feasibility_jump": False},
+            )
 
         assert result.success
         presses = [int(round(x)) for x in result.x]
