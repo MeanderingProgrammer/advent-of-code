@@ -164,14 +164,14 @@ const Layers = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const sequences = try aoc.Reader.init(c.allocator()).stringLines();
-    answer.part1(usize, 155252, try solve(c.allocator(), sequences, 2));
-    answer.part2(usize, 195664513288128, try solve(c.allocator(), sequences, 25));
+fn solution(init: std.process.Init) !void {
+    const sequences = try aoc.Reader.init(init).stringLines();
+    answer.part1(init.io, usize, 155252, try solve(init.arena.allocator(), sequences, 2));
+    answer.part2(init.io, usize, 195664513288128, try solve(init.arena.allocator(), sequences, 25));
 }
 
 fn solve(allocator: Allocator, sequences: List([]const u8), size: usize) !usize {

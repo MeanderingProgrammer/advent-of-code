@@ -105,14 +105,14 @@ const Parser = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const commands = try aoc.Reader.init(c.allocator()).stringLines();
-    answer.part1(usize, 159892596, parseCommands(commands, false));
-    answer.part2(usize, 92626942, parseCommands(commands, true));
+fn solution(init: std.process.Init) !void {
+    const commands = try aoc.Reader.init(init).stringLines();
+    answer.part1(init.io, usize, 159892596, parseCommands(commands, false));
+    answer.part2(init.io, usize, 92626942, parseCommands(commands, true));
 }
 
 fn parseCommands(commands: List([]const u8), toggle: bool) usize {

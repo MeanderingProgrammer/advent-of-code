@@ -51,15 +51,15 @@ const Secret = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const starts = try aoc.Reader.init(c.allocator()).intLines();
-    const secrets = try getSecrets(c.allocator(), starts, 2000);
-    answer.part1(usize, 15608699004, part1(secrets));
-    answer.part2(usize, 1791, try part2(c.allocator(), secrets));
+fn solution(init: std.process.Init) !void {
+    const starts = try aoc.Reader.init(init).intLines();
+    const secrets = try getSecrets(init.arena.allocator(), starts, 2000);
+    answer.part1(init.io, usize, 15608699004, part1(secrets));
+    answer.part2(init.io, usize, 1791, try part2(init.arena.allocator(), secrets));
 }
 
 fn getSecrets(allocator: Allocator, starts: List(usize), n: usize) !List(Secret) {

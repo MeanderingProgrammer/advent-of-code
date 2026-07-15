@@ -83,15 +83,15 @@ const Region = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const grid = try aoc.Reader.init(c.allocator()).grid();
-    const regions = try splitRegions(c.allocator(), grid);
-    answer.part1(usize, 1451030, total(regions, false));
-    answer.part2(usize, 859494, total(regions, true));
+fn solution(init: std.process.Init) !void {
+    const grid = try aoc.Reader.init(init).grid();
+    const regions = try splitRegions(init.arena.allocator(), grid);
+    answer.part1(init.io, usize, 1451030, total(regions, false));
+    answer.part2(init.io, usize, 859494, total(regions, true));
 }
 
 fn splitRegions(allocator: Allocator, grid: aoc.Grid(u8)) !List(Region) {

@@ -74,18 +74,18 @@ pub const Machine = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const groups = try aoc.Reader.init(c.allocator()).groups();
-    var machines = List(Machine).init(c.allocator());
+fn solution(init: std.process.Init) !void {
+    const groups = try aoc.Reader.init(init).groups();
+    var machines = List(Machine).init(init.arena.allocator());
     for (groups.items) |lines| {
         try machines.append(try Machine.init(lines));
     }
-    answer.part1(i64, 28138, totalTokens(machines, 0));
-    answer.part2(i64, 108394825772874, totalTokens(machines, 10000000000000));
+    answer.part1(init.io, i64, 28138, totalTokens(machines, 0));
+    answer.part2(init.io, i64, 108394825772874, totalTokens(machines, 10000000000000));
 }
 
 fn totalTokens(machines: List(Machine), offset: i64) i64 {

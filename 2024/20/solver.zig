@@ -118,14 +118,14 @@ const Race = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    var grid = try aoc.Reader.init(c.allocator()).grid();
-    var race = try Race.init(c.allocator(), &grid);
+fn solution(init: std.process.Init) !void {
+    var grid = try aoc.Reader.init(init).grid();
+    var race = try Race.init(init.arena.allocator(), &grid);
     try race.solve();
-    answer.part1(usize, 1399, try race.cheats(100, 2));
-    answer.part2(usize, 994807, try race.cheats(100, 20));
+    answer.part1(init.io, usize, 1399, try race.cheats(100, 2));
+    answer.part2(init.io, usize, 994807, try race.cheats(100, 20));
 }

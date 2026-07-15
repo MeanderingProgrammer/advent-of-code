@@ -7,10 +7,12 @@ const util = @import("util.zig");
 
 pub const Reader = struct {
     allocator: Allocator,
+    io: std.Io,
     path: []const u8,
 
-    pub fn init(allocator: Allocator) Reader {
-        var args = std.process.args();
+    pub fn init(process_init: std.process.Init) Reader {
+        const allocator = process_init.arena.allocator();
+        var args = process_init.minimal.args.iterate();
 
         const executable = args.next() orelse "";
         var exe_path = std.mem.splitBackwardsScalar(u8, executable, '/');
@@ -24,6 +26,7 @@ pub const Reader = struct {
         const path = std.mem.join(allocator, "/", &[_][]const u8{ "data", year, day, file }) catch "";
         return .{
             .allocator = allocator,
+            .io = process_init.io,
             .path = path,
         };
     }
@@ -87,13 +90,13 @@ pub const Reader = struct {
     }
 
     fn read(self: Reader, delimiter: []const u8) !List([]const u8) {
-        var file = try std.fs.cwd().openFile(self.path, .{});
-        defer file.close();
+        var file = try std.Io.Dir.cwd().openFile(self.io, self.path, .{});
+        defer file.close(self.io);
 
         var buffer: [64]u8 = undefined;
-        var reader = file.reader(&buffer);
+        var reader = file.reader(self.io, &buffer);
         const input = &reader.interface;
-        const text = try input.readAlloc(self.allocator, try file.getEndPos());
+        const text = try input.allocRemaining(self.allocator, .unlimited);
 
         var result = List([]const u8).init(self.allocator);
         var it = std.mem.splitSequence(u8, text, delimiter);

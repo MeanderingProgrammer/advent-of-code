@@ -13,16 +13,16 @@ const State = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const grid = try aoc.Reader.init(c.allocator()).grid();
+fn solution(init: std.process.Init) !void {
+    const grid = try aoc.Reader.init(init).grid();
     const start = (try grid.getValues('^')).getLast();
-    var path = (try follow(c.allocator(), grid, start, null)).?;
-    answer.part1(usize, 5516, path.size());
-    answer.part2(usize, 2008, try obstacles(c.allocator(), grid, start, path));
+    var path = (try follow(init.arena.allocator(), grid, start, null)).?;
+    answer.part1(init.io, usize, 5516, path.size());
+    answer.part2(init.io, usize, 2008, try obstacles(init.arena.allocator(), grid, start, path));
 }
 
 fn follow(allocator: Allocator, grid: aoc.Grid(u8), start: aoc.Point, obstacle: ?aoc.Point) !?aoc.Set(aoc.Point) {

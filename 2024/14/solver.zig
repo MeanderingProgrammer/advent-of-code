@@ -107,19 +107,19 @@ const Grid = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const lines = try aoc.Reader.init(c.allocator()).stringLines();
-    var robots = Grid.init(c.allocator(), 101, 103);
+fn solution(init: std.process.Init) !void {
+    const lines = try aoc.Reader.init(init).stringLines();
+    var robots = Grid.init(init.arena.allocator(), 101, 103);
     for (lines.items) |line| {
         const robot = try Robot.init(line);
         try robots.add(robot);
     }
-    answer.part1(usize, 224357412, runFor(&robots, 100));
-    answer.part2(usize, 7083, try runUntil(&robots));
+    answer.part1(init.io, usize, 224357412, runFor(&robots, 100));
+    answer.part2(init.io, usize, 7083, try runUntil(&robots));
 }
 
 fn runFor(robots: *Grid, seconds: usize) usize {

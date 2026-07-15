@@ -55,13 +55,13 @@ const Schematic = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const groups = try aoc.Reader.init(c.allocator()).groups();
-    answer.part1(usize, 3439, try solve(c.allocator(), groups));
+fn solution(init: std.process.Init) !void {
+    const groups = try aoc.Reader.init(init).groups();
+    answer.part1(init.io, usize, 3439, try solve(init.arena.allocator(), groups));
 }
 
 fn solve(allocator: Allocator, groups: List(List([]const u8))) !usize {

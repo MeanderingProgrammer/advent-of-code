@@ -10,21 +10,21 @@ const Info = struct {
     rating: usize,
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const grid = try aoc.Reader.init(c.allocator()).grid();
+fn solution(init: std.process.Init) !void {
+    const grid = try aoc.Reader.init(init).grid();
     const heads = try grid.getValues('0');
     var info = Info{ .score = 0, .rating = 0 };
     for (heads.items) |head| {
-        const head_info = try process(c.allocator(), grid, head);
+        const head_info = try process(init.arena.allocator(), grid, head);
         info.score += head_info.score;
         info.rating += head_info.rating;
     }
-    answer.part1(usize, 717, info.score);
-    answer.part2(usize, 1686, info.rating);
+    answer.part1(init.io, usize, 717, info.score);
+    answer.part2(init.io, usize, 1686, info.rating);
 }
 
 fn process(allocator: Allocator, grid: aoc.Grid(u8), head: aoc.Point) !Info {

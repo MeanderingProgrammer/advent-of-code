@@ -85,17 +85,17 @@ const Computer = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const groups = try aoc.Reader.init(c.allocator()).groups();
+fn solution(init: std.process.Init) !void {
+    const groups = try aoc.Reader.init(init).groups();
     const a = try parseRegister(groups.items[0]);
-    const memory = try parseMemory(c.allocator(), groups.items[1]);
-    var computer = try Computer.init(c.allocator(), a, memory);
-    answer.part1([]const u8, "7,0,3,1,2,6,3,7,1", try part1(c.allocator(), &computer));
-    answer.part2(usize, 109020013201563, try part2(c.allocator(), &computer));
+    const memory = try parseMemory(init.arena.allocator(), groups.items[1]);
+    var computer = try Computer.init(init.arena.allocator(), a, memory);
+    answer.part1(init.io, []const u8, "7,0,3,1,2,6,3,7,1", try part1(init.arena.allocator(), &computer));
+    answer.part2(init.io, usize, 109020013201563, try part2(init.arena.allocator(), &computer));
 }
 
 fn parseRegister(lines: List([]const u8)) !usize {

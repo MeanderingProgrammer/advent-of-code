@@ -108,16 +108,16 @@ const Warehouse = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const groups = try aoc.Reader.init(c.allocator()).groups();
+fn solution(init: std.process.Init) !void {
+    const groups = try aoc.Reader.init(init).groups();
     const lines = groups.items[0];
-    const directions = try getDirections(c.allocator(), groups.items[1]);
-    answer.part1(i64, 1442192, try solve(c.allocator(), lines, false, directions));
-    answer.part2(i64, 1448458, try solve(c.allocator(), lines, true, directions));
+    const directions = try getDirections(init.arena.allocator(), groups.items[1]);
+    answer.part1(init.io, i64, 1442192, try solve(init.arena.allocator(), lines, false, directions));
+    answer.part2(init.io, i64, 1448458, try solve(init.arena.allocator(), lines, true, directions));
 }
 
 fn getDirections(allocator: Allocator, lines: List([]const u8)) !List(aoc.Direction) {

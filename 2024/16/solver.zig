@@ -110,14 +110,14 @@ const Maze = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const lines = try aoc.Reader.init(c.allocator()).stringLines();
-    const maze = try Maze.init(c.allocator(), lines);
+fn solution(init: std.process.Init) !void {
+    const lines = try aoc.Reader.init(init).stringLines();
+    const maze = try Maze.init(init.arena.allocator(), lines);
     const result = try maze.solve();
-    answer.part1(usize, 107512, result[0]);
-    answer.part2(usize, 561, result[1]);
+    answer.part1(init.io, usize, 107512, result[0]);
+    answer.part2(init.io, usize, 561, result[1]);
 }

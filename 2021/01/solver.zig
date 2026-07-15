@@ -4,14 +4,14 @@ const List = std.array_list.Managed;
 const aoc = @import("aoc");
 const answer = aoc.answer;
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const values = try aoc.Reader.init(c.allocator()).intLines();
-    answer.part1(usize, 1292, increases(values, 1));
-    answer.part2(usize, 1262, increases(values, 3));
+fn solution(init: std.process.Init) !void {
+    const values = try aoc.Reader.init(init).intLines();
+    answer.part1(init.io, usize, 1292, increases(values, 1));
+    answer.part2(init.io, usize, 1262, increases(values, 3));
 }
 
 fn increases(values: List(usize), n: usize) usize {

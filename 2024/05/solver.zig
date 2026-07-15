@@ -72,17 +72,17 @@ const Order = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const groups = try aoc.Reader.init(c.allocator()).groups();
-    const rules = try parseRules(c.allocator(), groups.items[0], true);
-    const deps = try parseRules(c.allocator(), groups.items[0], false);
-    const orders = try parseOrders(c.allocator(), groups.items[1]);
-    answer.part1(usize, 5248, try sum(rules, deps, orders, false));
-    answer.part2(usize, 4507, try sum(rules, deps, orders, true));
+fn solution(init: std.process.Init) !void {
+    const groups = try aoc.Reader.init(init).groups();
+    const rules = try parseRules(init.arena.allocator(), groups.items[0], true);
+    const deps = try parseRules(init.arena.allocator(), groups.items[0], false);
+    const orders = try parseOrders(init.arena.allocator(), groups.items[1]);
+    answer.part1(init.io, usize, 5248, try sum(rules, deps, orders, false));
+    answer.part2(init.io, usize, 4507, try sum(rules, deps, orders, true));
 }
 
 fn parseRules(allocator: Allocator, group: List([]const u8), forward: bool) !Map(usize, List(usize)) {

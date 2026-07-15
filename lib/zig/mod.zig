@@ -1,5 +1,4 @@
 pub const answer = @import("answer.zig");
-pub const Context = @import("context.zig").Context;
 pub const Grid = @import("grid.zig").Grid;
 pub const Direction = @import("point.zig").Direction;
 pub const Heading = @import("point.zig").Heading;

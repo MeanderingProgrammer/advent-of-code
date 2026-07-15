@@ -1,5 +1,4 @@
 const std = @import("std");
-const random = std.crypto.random;
 const Allocator = std.mem.Allocator;
 const List = std.array_list.Managed;
 const Map = std.StringHashMap;
@@ -9,13 +8,15 @@ const answer = aoc.answer;
 
 const Graph = struct {
     allocator: Allocator,
+    random: std.Random,
     nodes: aoc.Set([]const u8),
     edges: Map(aoc.Set([]const u8)),
     cliques: List(aoc.Set([]const u8)),
 
-    fn init(allocator: Allocator) Graph {
+    fn init(allocator: Allocator, random: std.Random) Graph {
         return .{
             .allocator = allocator,
+            .random = random,
             .nodes = aoc.Set([]const u8).init(allocator),
             .edges = Map(aoc.Set([]const u8)).init(allocator),
             .cliques = List(aoc.Set([]const u8)).init(allocator),
@@ -48,7 +49,7 @@ const Graph = struct {
             return;
         }
         // choose a pivot vertex u in P ⋃ X
-        const i = random.uintLessThan(usize, p.size() + x.size());
+        const i = self.random.uintLessThan(usize, p.size() + x.size());
         const u = if (i < p.size()) p.nth(i) else x.nth(i - p.size());
         // P \ N(u)
         var p_nu = try p.clone();
@@ -74,19 +75,22 @@ const Graph = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const lines = try aoc.Reader.init(c.allocator()).stringLines();
-    const cliques = try getCliques(c.allocator(), lines);
-    answer.part1(usize, 1215, try part1(c.allocator(), cliques));
-    answer.part2([]const u8, "bm,by,dv,ep,ia,ja,jb,ks,lv,ol,oy,uz,yt", try part2(c.allocator(), cliques));
+fn solution(init: std.process.Init) !void {
+    const lines = try aoc.Reader.init(init).stringLines();
+    const cliques = try getCliques(init.io, init.arena.allocator(), lines);
+    answer.part1(init.io, usize, 1215, try part1(init.arena.allocator(), cliques));
+    answer.part2(init.io, []const u8, "bm,by,dv,ep,ia,ja,jb,ks,lv,ol,oy,uz,yt", try part2(init.arena.allocator(), cliques));
 }
 
-fn getCliques(allocator: Allocator, lines: List([]const u8)) !List(aoc.Set([]const u8)) {
-    var graph = Graph.init(allocator);
+fn getCliques(io: std.Io, allocator: Allocator, lines: List([]const u8)) !List(aoc.Set([]const u8)) {
+    const random_source: std.Random.IoSource = .{ .io = io };
+    const random = random_source.interface();
+
+    var graph = Graph.init(allocator, random);
     for (lines.items) |line| {
         try graph.add(line);
     }

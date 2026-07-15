@@ -3,14 +3,14 @@ const std = @import("std");
 const aoc = @import("aoc");
 const answer = aoc.answer;
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const grid = try aoc.Reader.init(c.allocator()).grid();
-    answer.part1(usize, 2543, part1(grid));
-    answer.part2(usize, 1930, part2(grid));
+fn solution(init: std.process.Init) !void {
+    const grid = try aoc.Reader.init(init).grid();
+    answer.part1(init.io, usize, 2543, part1(grid));
+    answer.part2(init.io, usize, 1930, part2(grid));
 }
 
 fn part1(grid: aoc.Grid(u8)) usize {

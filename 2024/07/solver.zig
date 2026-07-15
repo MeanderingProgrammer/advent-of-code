@@ -51,14 +51,14 @@ const Equation = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const equations = try aoc.Reader.init(c.allocator()).lines(Equation, Equation.init);
-    answer.part1(usize, 1289579105366, try calibration(equations, false));
-    answer.part2(usize, 92148721834692, try calibration(equations, true));
+fn solution(init: std.process.Init) !void {
+    const equations = try aoc.Reader.init(init).lines(Equation, Equation.init);
+    answer.part1(init.io, usize, 1289579105366, try calibration(equations, false));
+    answer.part2(init.io, usize, 92148721834692, try calibration(equations, true));
 }
 
 fn calibration(equations: List(Equation), concat: bool) !usize {

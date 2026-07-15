@@ -7,16 +7,16 @@ const answer = aoc.answer;
 
 const Pair = struct { usize, usize };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const values = try aoc.Reader.init(c.allocator()).lines(Pair, toPairs);
-    const left = try unzipSort(c.allocator(), values, true);
-    const right = try unzipSort(c.allocator(), values, false);
-    answer.part1(usize, 3246517, sumDiff(left, right));
-    answer.part2(usize, 29379307, similarity(left, right));
+fn solution(init: std.process.Init) !void {
+    const values = try aoc.Reader.init(init).lines(Pair, toPairs);
+    const left = try unzipSort(init.arena.allocator(), values, true);
+    const right = try unzipSort(init.arena.allocator(), values, false);
+    answer.part1(init.io, usize, 3246517, sumDiff(left, right));
+    answer.part2(init.io, usize, 29379307, similarity(left, right));
 }
 
 fn toPairs(_: Allocator, line: []const u8) !Pair {

@@ -61,15 +61,15 @@ const Group = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const grid = try aoc.Reader.init(c.allocator()).grid();
-    const groups = try group(c.allocator(), grid);
-    answer.part1(usize, 320, try numAntinodes(c.allocator(), groups, false));
-    answer.part2(usize, 1157, try numAntinodes(c.allocator(), groups, true));
+fn solution(init: std.process.Init) !void {
+    const grid = try aoc.Reader.init(init).grid();
+    const groups = try group(init.arena.allocator(), grid);
+    answer.part1(init.io, usize, 320, try numAntinodes(init.arena.allocator(), groups, false));
+    answer.part2(init.io, usize, 1157, try numAntinodes(init.arena.allocator(), groups, true));
 }
 
 fn group(allocator: Allocator, grid: aoc.Grid(u8)) !Map(u8, Group) {

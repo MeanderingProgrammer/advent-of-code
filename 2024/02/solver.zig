@@ -56,14 +56,14 @@ const Report = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const reports = try aoc.Reader.init(c.allocator()).lines(Report, Report.init);
-    answer.part1(usize, 402, countSafe(reports, false));
-    answer.part2(usize, 455, countSafe(reports, true));
+fn solution(init: std.process.Init) !void {
+    const reports = try aoc.Reader.init(init).lines(Report, Report.init);
+    answer.part1(init.io, usize, 402, countSafe(reports, false));
+    answer.part2(init.io, usize, 455, countSafe(reports, true));
 }
 
 fn countSafe(reports: List(Report), tolerant: bool) usize {

@@ -5,15 +5,15 @@ const Map = std.AutoHashMap;
 const aoc = @import("aoc");
 const answer = aoc.answer;
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const line = try aoc.Reader.init(c.allocator()).string();
-    const stones = try getStones(c.allocator(), line);
-    answer.part1(usize, 185894, try evolve(c.allocator(), stones, 25));
-    answer.part2(usize, 221632504974231, try evolve(c.allocator(), stones, 75));
+fn solution(init: std.process.Init) !void {
+    const line = try aoc.Reader.init(init).string();
+    const stones = try getStones(init.arena.allocator(), line);
+    answer.part1(init.io, usize, 185894, try evolve(init.arena.allocator(), stones, 25));
+    answer.part2(init.io, usize, 221632504974231, try evolve(init.arena.allocator(), stones, 75));
 }
 
 fn getStones(allocator: Allocator, line: []const u8) !Map(usize, usize) {

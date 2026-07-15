@@ -11,15 +11,15 @@ const File = struct {
     free: usize,
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const data = try aoc.Reader.init(c.allocator()).ints();
-    const files = try getFiles(c.allocator(), data);
-    answer.part1(usize, 6386640365805, checksum(try part1(c.allocator(), files)));
-    answer.part2(usize, 6423258376982, checksum(try part2(c.allocator(), files)));
+fn solution(init: std.process.Init) !void {
+    const data = try aoc.Reader.init(init).ints();
+    const files = try getFiles(init.arena.allocator(), data);
+    answer.part1(init.io, usize, 6386640365805, checksum(try part1(init.arena.allocator(), files)));
+    answer.part2(init.io, usize, 6423258376982, checksum(try part2(init.arena.allocator(), files)));
 }
 
 fn getFiles(allocator: Allocator, data: List(usize)) !List(File) {

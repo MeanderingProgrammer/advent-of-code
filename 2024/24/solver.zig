@@ -194,15 +194,15 @@ const Graph = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const groups = try aoc.Reader.init(c.allocator()).groups();
-    const graph = try getGraph(c.allocator(), groups);
-    answer.part1(usize, 56939028423824, try part1(graph));
-    answer.part2([]const u8, "frn,gmq,vtj,wnf,wtt,z05,z21,z39", try part2(c.allocator(), graph));
+fn solution(init: std.process.Init) !void {
+    const groups = try aoc.Reader.init(init).groups();
+    const graph = try getGraph(init.arena.allocator(), groups);
+    answer.part1(init.io, usize, 56939028423824, try part1(graph));
+    answer.part2(init.io, []const u8, "frn,gmq,vtj,wnf,wtt,z05,z21,z39", try part2(init.arena.allocator(), graph));
 }
 
 fn getGraph(allocator: Allocator, groups: List(List([]const u8))) !Graph {

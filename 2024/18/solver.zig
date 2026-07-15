@@ -49,16 +49,16 @@ const Search = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const points = try aoc.Reader.init(c.allocator()).lines(aoc.Point, parsePoint);
+fn solution(init: std.process.Init) !void {
+    const points = try aoc.Reader.init(init).lines(aoc.Point, parsePoint);
     const params = [2]usize{ 70, 1024 };
-    const search = Search{ .allocator = c.allocator(), .points = points, .size = params[0] };
-    answer.part1(usize, 318, try part1(search, params[1]));
-    answer.part2([]const u8, "56,29", try part2(c.allocator(), search, params[1]));
+    const search = Search{ .allocator = init.arena.allocator(), .points = points, .size = params[0] };
+    answer.part1(init.io, usize, 318, try part1(search, params[1]));
+    answer.part2(init.io, []const u8, "56,29", try part2(init.arena.allocator(), search, params[1]));
 }
 
 fn parsePoint(_: Allocator, line: []const u8) !aoc.Point {

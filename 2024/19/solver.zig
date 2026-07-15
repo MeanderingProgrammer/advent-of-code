@@ -41,16 +41,16 @@ const Patterns = struct {
     }
 };
 
-pub fn main() !void {
-    try answer.timer(solution);
+pub fn main(init: std.process.Init) !void {
+    try answer.timer(init, solution);
 }
 
-fn solution(c: *aoc.Context) !void {
-    const groups = try aoc.Reader.init(c.allocator()).groups();
-    var patterns = try Patterns.init(c.allocator(), groups.items[0]);
+fn solution(init: std.process.Init) !void {
+    const groups = try aoc.Reader.init(init).groups();
+    var patterns = try Patterns.init(init.arena.allocator(), groups.items[0]);
     const targets = groups.items[1];
-    answer.part1(usize, 367, try possible(&patterns, targets));
-    answer.part2(usize, 724388733465031, try arrangements(&patterns, targets));
+    answer.part1(init.io, usize, 367, try possible(&patterns, targets));
+    answer.part2(init.io, usize, 724388733465031, try arrangements(&patterns, targets));
 }
 
 fn possible(patterns: *Patterns, targets: List([]const u8)) !usize {
