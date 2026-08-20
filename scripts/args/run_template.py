@@ -40,7 +40,7 @@ class RunTemplate:
         days: set[Day] = set()
         for runtime in History("slow").load(True):
             days.add(runtime.day)
-        return sorted(list(days))
+        return sorted(days)
 
     @staticmethod
     def changed() -> list[Day]:

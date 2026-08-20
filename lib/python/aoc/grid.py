@@ -6,29 +6,29 @@ type Grid[T] = dict[Point, T]
 class GridHelper:
     @staticmethod
     def xs[T](g: Grid[T]) -> set[int]:
-        return set([point[0] for point in g])
+        return {point[0] for point in g}
 
     @staticmethod
     def ys[T](g: Grid[T]) -> set[int]:
-        return set([point[1] for point in g])
+        return {point[1] for point in g}
 
     @staticmethod
     def rotate[T](g: Grid[T]) -> Grid[T]:
-        result: Grid[T] = dict()
+        result: Grid[T] = {}
         for point, value in g.items():
             result[PointHelper.rotate(point)] = value
         return result
 
     @staticmethod
     def reflect[T](g: Grid[T]) -> Grid[T]:
-        result: Grid[T] = dict()
+        result: Grid[T] = {}
         for point, value in g.items():
             result[PointHelper.reflect(point)] = value
         return result
 
     @staticmethod
     def mirror[T](g: Grid[T]) -> Grid[T]:
-        result: Grid[T] = dict()
+        result: Grid[T] = {}
         for point, value in g.items():
             result[PointHelper.mirror(point)] = value
         return result
