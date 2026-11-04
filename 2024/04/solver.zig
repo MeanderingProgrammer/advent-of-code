@@ -17,8 +17,8 @@ fn part1(grid: aoc.Grid(u8)) usize {
     var result: usize = 0;
     var points = grid.points();
     while (points.next()) |point| {
-        inline for (std.meta.fields(aoc.Heading)) |heading| {
-            const contains = has(grid, point.*, @enumFromInt(heading.value), "XMAS");
+        inline for (@typeInfo(aoc.Heading).@"enum".field_values) |value| {
+            const contains = has(grid, point.*, @fromBackingInt(value), "XMAS");
             result += if (contains) 1 else 0;
         }
     }

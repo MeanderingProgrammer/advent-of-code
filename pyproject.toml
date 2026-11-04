@@ -1,5 +1,5 @@
 [tool.basedpyright]
-extraPaths = ["lib/python"]
+extraPaths = ["lib/python/src"]
 executionEnvironments = [{ root = "scripts" }]
 reportAny = false
 reportExplicitAny = false
@@ -7,7 +7,7 @@ reportMissingTypeStubs = false
 reportUnusedCallResult = false
 
 [tool.ty]
-environment = { extra-paths = ["lib/python"] }
+environment = { extra-paths = ["lib/python/src"] }
 
 [tool.ruff]
 src = ["scripts"]
