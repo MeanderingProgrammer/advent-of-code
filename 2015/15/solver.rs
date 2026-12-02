@@ -83,7 +83,7 @@ impl Recipe {
 
     fn get_values(&self, proportion: Vec<usize>) -> Ingredient {
         let mut result = Ingredient::default();
-        for (ingredient, amount) in self.ingredients.iter().zip(proportion.into_iter()) {
+        for (ingredient, amount) in self.ingredients.iter().zip(proportion) {
             result.add(&ingredient.mul(amount));
         }
         result

@@ -39,7 +39,7 @@ impl hash::Hasher for Hasher {
                 s1 ^= Self::read_u64(&bytes[len - 8..]);
             }
             _ => {
-                let chunks = bytes.chunks_exact(16);
+                let (chunks, _) = bytes.as_chunks::<16>();
                 for chunk in chunks {
                     let x = Self::read_u64(&chunk[0..8]);
                     let y = Self::read_u64(&chunk[8..]);
