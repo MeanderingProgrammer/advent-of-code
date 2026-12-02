@@ -55,6 +55,31 @@ impl Md5 {
         Self { buffers }
     }
 
+    pub fn hash<T>(values: impl IntoIterator<Item = T>) -> impl Iterator<Item = [u32; 4]>
+    where
+        T: Default,
+        Self: From<[T; 8]>,
+    {
+        let mut values = values.into_iter();
+        std::iter::from_fn(move || {
+            let mut count = 0;
+            let inputs = std::array::from_fn(|_| {
+                if let Some(value) = values.next() {
+                    count += 1;
+                    value
+                } else {
+                    T::default()
+                }
+            });
+            if count == 0 {
+                None
+            } else {
+                Some(Self::from(inputs).compute().into_iter().take(count))
+            }
+        })
+        .flatten()
+    }
+
     pub fn compute(&self) -> [[u32; 4]; 8] {
         // https://en.wikipedia.org/wiki/MD5
         let (a, b, c, d) = (0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476);

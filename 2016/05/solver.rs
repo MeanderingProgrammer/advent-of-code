@@ -74,25 +74,18 @@ fn get_password(prefix: String) -> Password {
 fn worker(state: &State, mutex: &Mutex<Password>, batch_size: usize) {
     while !state.done.load(Ordering::Relaxed) {
         let start = state.index.fetch_add(batch_size, Ordering::Relaxed);
-        for i in (start..start + batch_size).step_by(8) {
-            update(state, mutex, i);
-        }
-    }
-}
-
-fn update(state: &State, mutex: &Mutex<Password>, start: usize) {
-    let inputs = std::array::from_fn(|i| format!("{}{}", state.prefix, start + i));
-    let digests = Md5::from(inputs).compute();
-    for (i, [digest, _, _, _]) in digests.into_iter().enumerate() {
-        // First 5 hex characters == "00000"
-        if digest & 0xfffff000 == 0 {
-            // Retrieve characters 6 & 7
-            let c1 = ((digest & 0xf00) >> 8) as u8;
-            let c2 = ((digest & 0x0f0) >> 4) as u8;
-            let mut password = mutex.lock().unwrap();
-            password.add(start + i, c1, c2);
-            if password.done() {
-                state.done.store(true, Ordering::Relaxed);
+        let inputs = (start..start + batch_size).map(|i| format!("{}{}", state.prefix, i));
+        for (i, [digest, _, _, _]) in Md5::hash(inputs).enumerate() {
+            // First 5 hex characters == "00000"
+            if digest & 0xfffff000 == 0 {
+                // Retrieve characters 6 & 7
+                let c1 = ((digest & 0xf00) >> 8) as u8;
+                let c2 = ((digest & 0x0f0) >> 4) as u8;
+                let mut password = mutex.lock().unwrap();
+                password.add(start + i, c1, c2);
+                if password.done() {
+                    state.done.store(true, Ordering::Relaxed);
+                }
             }
         }
     }

@@ -1,4 +1,5 @@
 use aoc::prelude::*;
+use std::ops::Range;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::thread;
 
@@ -22,15 +23,12 @@ impl Miner {
         Self { prefix, mask }
     }
 
-    fn matches(&self, index: usize) -> Option<usize> {
-        let inputs = std::array::from_fn(|i| format!("{}{}", self.prefix, index + i));
-        let digests = Md5::from(inputs).compute();
-        digests
-            .into_iter()
-            .enumerate()
-            .filter(|(_, [digest, _, _, _])| *digest & self.mask == 0)
-            .map(|(i, _)| index + i)
-            .next()
+    fn matches(&self, range: Range<usize>) -> Option<usize> {
+        let start = range.start;
+        let inputs = range.map(|i| format!("{}{}", self.prefix, i));
+        Md5::hash(inputs)
+            .position(|[digest, _, _, _]| digest & self.mask == 0)
+            .map(|i| start + i)
     }
 }
 
@@ -63,11 +61,9 @@ fn first_index(prefix: String, zeros: usize) -> usize {
 fn worker(state: &State, miner: &Miner, batch_size: usize) {
     while !state.done.load(Ordering::Relaxed) {
         let start = state.index.fetch_add(batch_size, Ordering::Relaxed);
-        for i in (start..start + batch_size).step_by(8) {
-            if let Some(i) = miner.matches(i) {
-                state.done.store(true, Ordering::Relaxed);
-                state.result.fetch_min(i, Ordering::Relaxed);
-            }
+        if let Some(i) = miner.matches(start..start + batch_size) {
+            state.done.store(true, Ordering::Relaxed);
+            state.result.fetch_min(i, Ordering::Relaxed);
         }
     }
 }
