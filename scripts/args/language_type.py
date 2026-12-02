@@ -6,7 +6,7 @@ from component.language_factory import LanguageFactory
 from language.language import Language
 
 
-class LanguageType(click.ParamType):
+class LanguageType(click.ParamType[Language]):
     name: str = "language"
     factory: LanguageFactory = LanguageFactory()
 

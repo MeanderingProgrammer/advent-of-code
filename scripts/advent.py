@@ -15,9 +15,9 @@ from language.language import Language
 
 
 @click.group(
-    context_settings=dict(
-        help_option_names=["-h", "--help"],
-    ),
+    context_settings={
+        "help_option_names": ["-h", "--help"],
+    },
 )
 def cli() -> None:
     pass
@@ -97,7 +97,7 @@ def run(
 @click.option("-t", "--template", type=click.Choice(GenerateName, case_sensitive=False))
 @click.option("-y", "--year", type=int)
 @click.option("-d", "--day", type=int)
-@click.option("-l", "--language", type=LanguageType(), default="elixir")
+@click.option("-l", "--language", type=LanguageType(), default="rust")
 @click.option("-i", "--info", is_flag=True)
 def generate(
     template: GenerateName | None,
