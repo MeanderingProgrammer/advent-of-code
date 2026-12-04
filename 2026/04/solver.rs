@@ -43,17 +43,12 @@ impl FromStr for Barcode {
 
 impl Barcode {
     fn instructions(&self) -> usize {
-        for i in 1..=self.values.len() {
-            if self.valid(i) {
-                return i;
-            }
-        }
-        0
+        (1..=self.values.len()).find(|&i| self.valid(i)).unwrap()
     }
 
     fn valid(&self, n: usize) -> bool {
         let mut pattern: Vec<_> = self.values.iter().take(n).cloned().collect();
-        for (i, value) in self.values.iter().enumerate() {
+        for (i, value) in self.values.iter().enumerate().skip(n) {
             let target = &pattern[i % n];
             if value == target || value == &Color::Illegible {
                 continue;
@@ -77,12 +72,11 @@ fn solution() {
     let part1 = barcodes.iter().map(|barcode| barcode.instructions()).sum();
     answer::part1(7973, part1);
 
-    let mut full_values = Vec::default();
-    for barcode in &barcodes {
-        full_values.extend(barcode.values.clone());
-    }
     let full_barcode = Barcode {
-        values: full_values,
+        values: barcodes
+            .into_iter()
+            .flat_map(|barcode| barcode.values)
+            .collect(),
     };
     let part2 = full_barcode.instructions();
     answer::part2(1919, part2);
