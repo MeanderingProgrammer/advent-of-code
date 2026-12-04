@@ -15,6 +15,7 @@ impl FromChar for Element {
         }
     }
 }
+
 fn main() {
     answer::timer(solution);
 }
@@ -32,7 +33,7 @@ fn count_squares(grid: &Grid<Element>) -> (usize, usize) {
     let mut points = grid.values(&Element::Tree);
     points.sort_by_key(|point| (point.y, point.x));
     for (i, top_left) in points.iter().enumerate() {
-        for bottom_left in points.iter().skip(i) {
+        for bottom_left in points.iter().skip(i + 1) {
             if bottom_left.x > top_left.x || bottom_left.y <= top_left.y {
                 continue;
             }
