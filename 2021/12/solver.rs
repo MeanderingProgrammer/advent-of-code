@@ -46,6 +46,10 @@ impl Path {
         next.caves.push(cave);
         next
     }
+
+    fn end(&self) -> bool {
+        self.caves.last().unwrap().value == END
+    }
 }
 
 #[derive(Debug)]
@@ -57,18 +61,13 @@ struct Search {
 impl GraphSearch for Search {
     type T = Path;
 
-    fn first(&self) -> bool {
-        false
-    }
-
-    fn done(&self, node: &Self::T) -> bool {
-        node.caves.last().unwrap().value == END
-    }
-
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = Self::T> {
-        self.graph
-            .get(node.caves.last().unwrap())
-            .unwrap()
+        let neighbors = if node.end() {
+            &[]
+        } else {
+            self.graph[node.caves.last().unwrap()].as_slice()
+        };
+        neighbors
             .iter()
             .filter(|cave| (self.valid)(node, cave))
             .map(|cave| node.add(cave.clone()))
@@ -100,7 +99,10 @@ fn get_graph(lines: &[String]) -> HashMap<Cave, Vec<Cave>> {
 fn paths(graph: HashMap<Cave, Vec<Cave>>, part1: bool) -> usize {
     let valid = if part1 { one_small } else { two_small };
     let search = Search { graph, valid };
-    search.dfs(Path::new("start".into())).len()
+    search
+        .dfs(Path::new("start".into()))
+        .filter(|(node, _)| node.end())
+        .count()
 }
 
 fn one_small(path: &Path, cave: &Cave) -> bool {

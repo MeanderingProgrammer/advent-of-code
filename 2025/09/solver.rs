@@ -44,7 +44,7 @@ struct Polygon {
 
 impl Polygon {
     fn new(points: &[Point]) -> Self {
-        let mut lines = Vec::new();
+        let mut lines = Vec::default();
         for i in 0..points.len() {
             let p1 = &points[i];
             let p2 = &points[(i + 1) % points.len()];

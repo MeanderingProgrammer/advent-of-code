@@ -9,14 +9,6 @@ struct Search {
 impl GraphSearch for Search {
     type T = Point;
 
-    fn first(&self) -> bool {
-        true
-    }
-
-    fn done(&self, node: &Self::T) -> bool {
-        node == &self.end
-    }
-
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = Self::T> {
         let max = self.grid[node] + 1;
         node.neighbors()
@@ -26,11 +18,17 @@ impl GraphSearch for Search {
 }
 
 impl Search {
-    fn shortest(&self, value: u8) -> Option<i64> {
+    fn distance(&self, start: Point) -> Option<usize> {
+        self.bfs(start)
+            .find(|(node, _)| node == &self.end)
+            .map(|(_, n)| n)
+    }
+
+    fn shortest(&self, value: u8) -> Option<usize> {
         self.grid
             .values(&value)
             .into_iter()
-            .filter_map(|start| self.bfs(start).pop())
+            .filter_map(|start| self.distance(start))
             .min()
     }
 }
@@ -42,7 +40,7 @@ fn main() {
 fn solution() {
     let grid = Reader::default().grid();
     let (search, start) = get_search(grid);
-    answer::part1(472, search.bfs(start).first().cloned().unwrap());
+    answer::part1(472, search.distance(start).unwrap());
     answer::part2(465, search.shortest(index('a')).unwrap());
 }
 

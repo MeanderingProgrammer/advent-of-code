@@ -7,50 +7,41 @@ use std::ops::Add;
 pub trait GraphSearch {
     type T: Debug + Clone + Hash + Eq;
 
-    fn first(&self) -> bool;
-
-    fn done(&self, node: &Self::T) -> bool;
-
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = Self::T>;
 
-    fn bfs(&self, start: Self::T) -> Vec<i64> {
+    fn bfs(&self, start: Self::T) -> impl Iterator<Item = (Self::T, usize)> {
         self.run(start, true)
     }
 
-    fn dfs(&self, start: Self::T) -> Vec<i64> {
+    fn dfs(&self, start: Self::T) -> impl Iterator<Item = (Self::T, usize)> {
         self.run(start, false)
     }
 
-    fn run(&self, start: Self::T, front: bool) -> Vec<i64> {
-        let mut queue = VecDeque::default();
-        queue.push_back((start, 0));
+    fn run(&self, start: Self::T, front: bool) -> impl Iterator<Item = (Self::T, usize)> {
+        let mut queue = VecDeque::from([(start, 0)]);
         let mut seen = HashSet::default();
-        let mut result = Vec::default();
-        while !queue.is_empty() {
+        std::iter::from_fn(move || {
             // Remove from either the front (BFS) or back (DFS)
-            let (node, weight) = if front {
-                queue.pop_front().unwrap()
+            while let Some((node, weight)) = if front {
+                queue.pop_front()
             } else {
-                queue.pop_back().unwrap()
-            };
-            if seen.contains(&node) {
-                continue;
-            }
-            seen.insert(node.clone());
-            if self.done(&node) {
-                result.push(weight);
-                if self.first() {
-                    break;
+                queue.pop_back()
+            } {
+                if seen.contains(&node) {
+                    continue;
                 }
-            } else {
+                seen.insert(node.clone());
+
                 for adjacent in self.neighbors(&node) {
                     if !seen.contains(&adjacent) {
                         queue.push_back((adjacent, weight + 1))
                     }
                 }
+
+                return Some((node, weight));
             }
-        }
-        result
+            None
+        })
     }
 }
 

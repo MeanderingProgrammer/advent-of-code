@@ -119,14 +119,6 @@ struct Search {
 impl GraphSearch for Search {
     type T = Point;
 
-    fn first(&self) -> bool {
-        true
-    }
-
-    fn done(&self, node: &Self::T) -> bool {
-        self.grid.get(node).unwrap().is_oxygen()
-    }
-
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = Self::T> {
         node.neighbors()
             .into_iter()
@@ -135,11 +127,17 @@ impl GraphSearch for Search {
 }
 
 impl Search {
-    fn time_for_air(&self) -> Option<i64> {
+    fn distance(&self, start: Point) -> Option<usize> {
+        self.dfs(start)
+            .find(|(node, _)| self.grid.get(node).unwrap().is_oxygen())
+            .map(|(_, n)| n)
+    }
+
+    fn time_for_air(&self) -> Option<usize> {
         self.grid
             .iter()
             .filter(|(_, value)| value.is_empty())
-            .map(|(position, _)| self.dfs(position.clone()).first().cloned().unwrap())
+            .filter_map(|(position, _)| self.distance(position.clone()))
             .max()
     }
 }
@@ -155,6 +153,6 @@ fn solution() {
     let search = Search {
         grid: computer.bus.grid,
     };
-    answer::part1(224, search.dfs(Point::default()).first().cloned().unwrap());
+    answer::part1(224, search.distance(Point::default()).unwrap());
     answer::part2(284, search.time_for_air().unwrap());
 }
