@@ -48,8 +48,8 @@ impl From<&Direction> for Point {
 }
 
 impl Direction {
-    pub fn values() -> &'static [Self] {
-        &[Self::Up, Self::Left, Self::Right, Self::Down]
+    pub fn values() -> [Self; 4] {
+        [Self::Up, Self::Left, Self::Right, Self::Down]
     }
 
     pub fn left(&self) -> Self {
@@ -108,8 +108,8 @@ impl From<&Heading> for Point {
 }
 
 impl Heading {
-    pub fn values() -> &'static [Self] {
-        &[
+    pub fn values() -> [Self; 8] {
+        [
             Self::SouthEast,
             Self::East,
             Self::NorthEast,
@@ -171,18 +171,12 @@ impl Point {
         Self::new(self.x * rhs, self.y * rhs)
     }
 
-    pub fn neighbors(&self) -> Vec<Self> {
-        Direction::values()
-            .iter()
-            .map(|dir| self.add(dir))
-            .collect()
+    pub fn neighbors(&self) -> [Self; 4] {
+        Direction::values().map(|dir| self.add(&dir))
     }
 
-    pub fn all_neighbors(&self) -> Vec<Self> {
-        Heading::values()
-            .iter()
-            .map(|head| self.add(head))
-            .collect()
+    pub fn all_neighbors(&self) -> [Self; 8] {
+        Heading::values().map(|head| self.add(&head))
     }
 
     pub fn euclidean(&self, other: &Self) -> f64 {
@@ -226,8 +220,8 @@ impl From<&Direction3d> for Point3d {
 }
 
 impl Direction3d {
-    pub fn values() -> &'static [Self] {
-        &[
+    pub fn values() -> [Self; 6] {
+        [
             Self::Up,
             Self::Down,
             Self::Left,
@@ -288,11 +282,8 @@ impl Point3d {
         Self::new(self.x * rhs, self.y * rhs, self.z * rhs)
     }
 
-    pub fn neighbors(&self) -> Vec<Self> {
-        Direction3d::values()
-            .iter()
-            .map(|dir| self.add(dir))
-            .collect()
+    pub fn neighbors(&self) -> [Self; 6] {
+        Direction3d::values().map(|dir| self.add(&dir))
     }
 
     pub fn euclidean(&self, other: &Self) -> f64 {

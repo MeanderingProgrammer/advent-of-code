@@ -4,6 +4,7 @@ use aoc::prelude::*;
 struct Animator {
     force_corners: bool,
     on: HashSet<Point>,
+    next: HashSet<Point>,
     min: Point,
     max: Point,
 }
@@ -19,22 +20,17 @@ impl Animator {
     }
 
     fn step(&mut self) {
-        let mut next_on = HashSet::default();
+        self.next.clear();
         for x in self.min.x..=self.max.x {
             for y in self.min.y..=self.max.y {
                 let point = Point::new(x, y);
-                let neighbors_on = self.neighbors_on(&point);
-                let neighbors_needed = if self.on.contains(&point) {
-                    vec![2, 3]
-                } else {
-                    vec![3]
-                };
-                if neighbors_needed.contains(&neighbors_on) {
-                    next_on.insert(point);
+                let n = self.neighbors_on(&point);
+                if n == 3 || (n == 2 && self.on.contains(&point)) {
+                    self.next.insert(point);
                 }
             }
         }
-        self.on = next_on;
+        std::mem::swap(&mut self.on, &mut self.next);
         self.add_corners();
     }
 
@@ -66,6 +62,7 @@ fn run(grid: &Grid<char>, force_corners: bool) -> usize {
     let mut animator = Animator {
         force_corners,
         on: grid.values(&'#').into_iter().collect(),
+        next: HashSet::default(),
         min: bound.lower.clone(),
         max: bound.upper.clone(),
     };
