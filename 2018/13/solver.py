@@ -58,8 +58,8 @@ class Cart:
         self.position = new_position
 
     def how_to_get(self, new_position: Point) -> str:
-        for direction in AS_POSITION:
-            if PointHelper.add(self.position, AS_POSITION[direction]) == new_position:
+        for direction, point in AS_POSITION.items():
+            if PointHelper.add(self.position, point) == new_position:
                 return direction
         raise Exception("Unable to determine how to reach position")
 

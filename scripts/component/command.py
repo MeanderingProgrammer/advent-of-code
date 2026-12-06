@@ -1,5 +1,6 @@
 import os
 import subprocess
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -19,11 +20,17 @@ class Executor:
         if len(args) == 0:
             return ""
 
-        result = subprocess.run(args, env=env, capture_output=True, text=True)
+        result = subprocess.run(
+            args,
+            check=False,
+            capture_output=True,
+            text=True,
+            env=env,
+        )
         output = self.tee(result.stdout)
         self.tee(result.stderr)
         if result.returncode != 0:
-            exit(1)
+            sys.exit(1)
         return output
 
     def tee(self, value: str) -> str:

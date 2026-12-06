@@ -8,5 +8,5 @@ def test_correct() -> None:
 
 
 def test_incorrect() -> None:
-    with pytest.raises(Exception):
+    with pytest.raises(AssertionError):
         answer.part1(2, -2)

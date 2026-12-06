@@ -46,7 +46,7 @@ class Grid:
     def get_destruction_order(self, location: Point) -> list[Point]:
         angles = self.get_angles(location)
         destruction_order: list[Point] = []
-        for angle in sorted(list(angles)):
+        for angle in sorted(angles):
             asteroids = angles[angle]
             distances = [location.distance(asteroid) for asteroid in asteroids]
             asteroid = asteroids[distances.index(min(distances))]

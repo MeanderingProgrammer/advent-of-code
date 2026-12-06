@@ -192,7 +192,7 @@ def collapse(mapping: dict[int, set[str]]) -> dict[int, str]:
         for key, options in mapping.items():
             if len(options) > 1:
                 continue
-            selected_option = list(options)[0]
+            selected_option = next(iter(options))
             collapsed[key] = selected_option
         for key, value in collapsed.items():
             mapping.pop(key, None)

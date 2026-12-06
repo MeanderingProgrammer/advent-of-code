@@ -71,9 +71,11 @@ class Traverser:
             if self.grid[position] == OXYGEN:
                 return minutes
             for next_position in PointHelper.neighbors(position):
-                if self.grid.get(next_position, WALL) != WALL:
-                    if next_position not in seen:
-                        queue.append((minutes + 1, next_position))
+                if (
+                    self.grid.get(next_position, WALL) != WALL
+                    and next_position not in seen
+                ):
+                    queue.append((minutes + 1, next_position))
         raise Exception("No path found")
 
     def time_for_air(self) -> int:

@@ -23,11 +23,10 @@ class Java:
         return ["./gradlew", f":{task}:run", "-q"] + args
 
     def setup(self, day: Day) -> None:
-        f = open("settings.gradle.kts", "a")
-        f.write("\n")
-        f.write(f'include("{Java.task(day)}")\n')
-        f.write(f'project(":{Java.task(day)}").projectDir = file("{day.dir()}")\n')
-        f.close()
+        with open("settings.gradle.kts", "a") as f:
+            f.write("\n")
+            f.write(f'include("{Java.task(day)}")\n')
+            f.write(f'project(":{Java.task(day)}").projectDir = file("{day.dir()}")\n')
 
     @staticmethod
     def task(day: Day) -> str:

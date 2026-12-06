@@ -14,9 +14,8 @@ class Transmission:
         self.digits = [self.get_new_digit(i) for i in range(len(self.digits))]
 
     def get_new_digit(self, i: int) -> int:
-        pattern_index, new_digit = 0, 0
-        for digit in self.digits:
-            pattern_index += 1
+        new_digit = 0
+        for pattern_index, digit in enumerate(self.digits, start=1):
             new_digit += PATTERN[(pattern_index // (i + 1)) % len(PATTERN)] * digit
         return abs(new_digit) % 10
 

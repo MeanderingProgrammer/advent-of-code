@@ -78,7 +78,7 @@ def allergens(foods: Foods) -> str:
     while len(allergen_possibilities) > 0:
         for allergen, possibilities in allergen_possibilities.items():
             if len(possibilities) == 1:
-                definitions[list(possibilities)[0]] = allergen
+                definitions[next(iter(possibilities))] = allergen
 
         for ingredient, allergen in definitions.items():
             if allergen in allergen_possibilities:

@@ -66,7 +66,7 @@ class Machine:
             )
 
         assert result.success
-        presses = [int(round(x)) for x in result.x]
+        presses = [round(x) for x in result.x]
         return sum(presses)
 
     @staticmethod

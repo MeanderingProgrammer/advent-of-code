@@ -47,7 +47,7 @@ class Network:
 
 @dataclass(frozen=True)
 class Node:
-    computer: Computer["NodeBus"]
+    computer: Computer[NodeBus]
 
     def run(self) -> None:
         self.computer.bus.running = True

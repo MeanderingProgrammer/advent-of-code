@@ -1,3 +1,8 @@
+[project]
+name = "advent-of-code"
+version = "0.1.0"
+requires-python = ">=3.14"
+
 [tool.basedpyright]
 extraPaths = ["lib/python/src"]
 executionEnvironments = [{ root = "scripts" }]
@@ -11,3 +16,6 @@ environment = { extra-paths = ["lib/python/src"] }
 
 [tool.ruff]
 src = ["scripts"]
+
+[tool.ruff.lint]
+ignore = ["TRY002"]

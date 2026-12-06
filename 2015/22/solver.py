@@ -97,9 +97,8 @@ class Game:
         if self.player.attack < spell.effect().cost:
             return False
         for active_spell in self.spells:
-            if active_spell.name == spell.name:
-                if active_spell.turns > 1:
-                    return False
+            if active_spell.name == spell.name and active_spell.turns > 1:
+                return False
         return True
 
     def move(self, spell: Spell) -> Self:

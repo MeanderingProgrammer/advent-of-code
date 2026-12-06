@@ -18,11 +18,11 @@ class Report:
                     return True
         return False
 
-    def check(self, i: int | None) -> int | None:
+    def check(self, index: int | None) -> int | None:
         levels = self.levels
-        if i is not None:
+        if index is not None:
             levels = levels.copy()
-            levels.pop(i)
+            levels.pop(index)
         increase = levels[0] < levels[1]
         for i in range(len(levels) - 1):
             l1, l2 = levels[i], levels[i + 1]

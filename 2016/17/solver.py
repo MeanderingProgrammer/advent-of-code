@@ -30,8 +30,7 @@ def bfs(code: str, start: Point, end: Point) -> list[str]:
         if point == end:
             paths.append(path)
         else:
-            for adjacent in get_adjacent(code, point, path):
-                queue.append(adjacent)
+            queue.extend(get_adjacent(code, point, path))
     return paths
 
 

@@ -61,7 +61,7 @@ def viable_connections(nodes: Grid[Node]) -> int:
 
 
 def calculate_transfers(nodes: Grid[Node]) -> int:
-    start = [point for point, node in nodes.items() if node.empty()][0]
+    start = next(point for point, node in nodes.items() if node.empty())
     end = (max([point[0] for point in nodes]) - 1, 1)
     search = Search[Point](
         start=start,

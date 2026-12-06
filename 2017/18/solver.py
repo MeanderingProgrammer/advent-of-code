@@ -22,9 +22,8 @@ class Computer:
             instruction = self.instructions[self.ip]
             self.ip += instruction.run(self)
 
-        if isinstance(self.o, Computer):
-            if self.waiting and not self.o.waiting:
-                self.o.run()
+        if isinstance(self.o, Computer) and self.waiting and not self.o.waiting:
+            self.o.run()
 
     def has_next(self) -> bool:
         return self.ip >= 0 and self.ip < len(self.instructions)
