@@ -56,6 +56,14 @@ impl<T> Grid<T> {
         self.grid.contains_key(point)
     }
 
+    pub fn len(&self) -> usize {
+        self.grid.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.grid.is_empty()
+    }
+
     pub fn iter(&self) -> impl Iterator<Item = (&Point, &T)> {
         self.grid.iter()
     }
@@ -114,7 +122,15 @@ impl<T: Clone> Grid<T> {
         self.get(point).cloned().unwrap_or(default)
     }
 
-    pub fn transform(&self, f: impl Fn(&Point) -> Point) -> Self {
+    pub fn rotate(&self) -> Self {
+        self.transform(Point::rotate)
+    }
+
+    pub fn reflect(&self) -> Self {
+        self.transform(Point::reflect)
+    }
+
+    fn transform(&self, f: impl Fn(&Point) -> Point) -> Self {
         let mut result = Self::default();
         for (point, value) in self.grid.iter() {
             result.add(f(point), value.clone());

@@ -75,8 +75,7 @@ struct Cube {
 impl Cube {
     fn new(s: &str) -> Self {
         let grid: Grid<Space> = s.into();
-        let total_spaces = grid.iter().count();
-        let spaces_per_face = total_spaces / 6;
+        let spaces_per_face = grid.len() / 6;
         let size = (spaces_per_face as f64).sqrt() as i32;
         Self { grid, size }
     }

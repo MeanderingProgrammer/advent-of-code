@@ -126,8 +126,8 @@ fn get_patterns(lines: &[String]) -> Patterns {
         let mut grid = (&input).into();
         for _ in 0..4 {
             patterns.add(&grid, output.clone());
-            patterns.add(&grid.transform(|p| Point::new(-p.x, p.y)), output.clone());
-            grid = grid.transform(|p| Point::new(-p.y, p.x));
+            patterns.add(&grid.reflect(), output.clone());
+            grid = grid.rotate();
         }
     }
     patterns

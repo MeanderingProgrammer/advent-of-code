@@ -171,6 +171,14 @@ impl Point {
         Self::new(self.x * rhs, self.y * rhs)
     }
 
+    pub fn rotate(&self) -> Self {
+        Self::new(-self.y, self.x)
+    }
+
+    pub fn reflect(&self) -> Self {
+        Self::new(-self.x, self.y)
+    }
+
     pub fn neighbors(&self) -> [Self; 4] {
         Direction::values().map(|dir| self.add(&dir))
     }
