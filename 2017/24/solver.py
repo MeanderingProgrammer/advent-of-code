@@ -19,7 +19,7 @@ class BridgeBuilder:
     def build(self) -> list[Bridge]:
         return list(self.generate(None))
 
-    def generate(self, bridge: Bridge | None) -> Generator[Bridge, None, None]:
+    def generate(self, bridge: Bridge | None) -> Generator[Bridge]:
         bridge = bridge or []
         start = bridge[-1][1] if len(bridge) > 0 else 0
         for end in self.components[start]:

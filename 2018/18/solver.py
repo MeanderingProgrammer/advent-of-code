@@ -13,7 +13,7 @@ class Landscape:
     grid: Grid[str]
 
     def step(self) -> None:
-        new_grid: Grid[str] = dict()
+        new_grid: Grid[str] = {}
         for point, value in self.grid.items():
             if value == OPEN:
                 if self.count(point, TREES) >= 3:
@@ -68,7 +68,7 @@ def find_pattern(values: list[int]) -> tuple[int | None, list[int]]:
 
 
 def get_grid(rows: list[list[str]]) -> Grid[str]:
-    grid: Grid[str] = dict()
+    grid: Grid[str] = {}
     for y, row in enumerate(rows):
         for x, value in enumerate(row):
             grid[(x, y)] = value

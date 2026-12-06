@@ -29,7 +29,7 @@ class Aunt:
     @classmethod
     def new(cls, s: str) -> Self:
         id, raw_properties = s.split(": ", 1)
-        properties: dict[str, int] = dict()
+        properties: dict[str, int] = {}
         for property in raw_properties.split(", "):
             key, amount = property.split(": ")
             properties[key] = int(amount)
@@ -69,7 +69,7 @@ def main() -> None:
 
 
 def get_match(lines: list[str]) -> Match:
-    properties: dict[str, int] = dict()
+    properties: dict[str, int] = {}
     for line in lines:
         key, amount = line.split(": ")
         properties[key] = int(amount)

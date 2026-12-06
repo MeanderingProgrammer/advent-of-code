@@ -34,11 +34,11 @@ def main() -> None:
 
 
 def get_patterns(lines: list[str]) -> dict[str, list[str]]:
-    patterns: dict[str, list[str]] = dict()
+    patterns: dict[str, list[str]] = {}
     for line in lines:
         parts: list[str] = line.split(" => ")
         output: list[str] = parts[1].split("/")
-        grid: Grid[str] = dict()
+        grid: Grid[str] = {}
         for y, row in enumerate(parts[0].split("/")):
             for x, value in enumerate(row):
                 grid[(x, y)] = value

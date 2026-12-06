@@ -71,7 +71,7 @@ def group_points(points: list[Point]) -> int:
     for point in points:
         adjacent = set(PointHelper.neighbors(point))
         matching_groups = [group for group in groups if not adjacent.isdisjoint(group)]
-        new_group = set([point])
+        new_group = {point}
         for group in matching_groups:
             new_group |= group
             groups.remove(group)

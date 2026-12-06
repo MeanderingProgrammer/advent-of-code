@@ -32,7 +32,7 @@ class Graph:
 
     def get_weight(self, node: Node) -> tuple[int, bool]:
         seen_bad = False
-        weight_edges: dict[int, set[Node]] = dict()
+        weight_edges: dict[int, set[Node]] = {}
         total_weight = node.weight
         for edge_id in self.graph[node]:
             edge_node = self.get_node(edge_id)
@@ -80,7 +80,7 @@ def get_graph(lines: list[str]) -> Graph:
         parts = part.split()
         return Node(id=parts[0], weight=int(parts[1][1:-1]))
 
-    graph = Graph(graph=dict())
+    graph = Graph(graph={})
     for line in lines:
         parts = line.split(" -> ")
         node = parse_node(parts[0])

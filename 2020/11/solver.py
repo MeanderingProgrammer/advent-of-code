@@ -31,7 +31,7 @@ class SeatingChart:
     look: bool
 
     def next(self) -> Self:
-        next_chart: Grid[Seat] = dict()
+        next_chart: Grid[Seat] = {}
         for p, seat in self.chart.items():
             next_chart[p] = self.next_seat(p, seat)
         return type(self)(chart=next_chart, look=self.look)
@@ -76,7 +76,7 @@ class SeatingChart:
 
 @answer.timer
 def main() -> None:
-    chart: Grid[Seat] = dict()
+    chart: Grid[Seat] = {}
     for y, row in enumerate(Parser().nested_lines()):
         for x, value in enumerate(row):
             chart[(x, y)] = Seat(value)

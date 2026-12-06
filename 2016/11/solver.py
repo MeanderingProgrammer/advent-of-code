@@ -84,7 +84,7 @@ class State:
         return type(self)(level=new_level, floors=tuple(new_floors))
 
     def is_legal(self) -> bool:
-        return all([floor.legal() for floor in self.floors])
+        return all(floor.legal() for floor in self.floors)
 
     def __lt__(self, o: Self) -> bool:
         return self.floors[3].total() < o.floors[3].total()
@@ -129,11 +129,8 @@ def get_end_state(start: State) -> State:
 
 def get_adjacent(state: State) -> list[State]:
     moves = state.floors[state.level].get_moves()
-    adjacent: list[State] = []
-    for legal_state in get_legal(state, moves, False):
-        adjacent.append(legal_state)
-    for legal_state in get_legal(state, moves, True):
-        adjacent.append(legal_state)
+    adjacent = list(get_legal(state, moves, False))
+    adjacent.extend(get_legal(state, moves, True))
     return adjacent
 
 

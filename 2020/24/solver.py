@@ -4,14 +4,14 @@ from aoc import answer
 from aoc.parser import Parser
 from aoc.point import Point, PointHelper
 
-DIRECTIONS: dict[str, Point] = dict(
-    e=(2, 0),
-    w=(-2, 0),
-    ne=(1, 1),
-    nw=(-1, 1),
-    se=(1, -1),
-    sw=(-1, -1),
-)
+DIRECTIONS: dict[str, Point] = {
+    "e": (2, 0),
+    "w": (-2, 0),
+    "ne": (1, 1),
+    "nw": (-1, 1),
+    "se": (1, -1),
+    "sw": (-1, -1),
+}
 
 
 def neighbors(p: Point) -> list[Point]:
@@ -32,7 +32,7 @@ class Floor:
 
     def transform(self) -> None:
         # Track number of black tiles adjacent to every point on the floor
-        counts: dict[Point, int] = dict()
+        counts: dict[Point, int] = {}
         for point, tile in self.floor.items():
             counts[point] = counts.get(point, 0)
             if not tile:
@@ -54,7 +54,7 @@ class Floor:
 
 @answer.timer
 def main() -> None:
-    floor = Floor(dict())
+    floor = Floor({})
     for path in Parser().lines():
         floor.follow_path(path)
     answer.part1(320, floor.count_black())

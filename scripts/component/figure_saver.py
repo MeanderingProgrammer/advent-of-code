@@ -27,10 +27,10 @@ class FigureSaver:
     now: str
 
     def info(self) -> dict[str, Any]:
-        return dict(
-            archive=self.archive,
-            now=self.now,
-        )
+        return {
+            "archive": self.archive,
+            "now": self.now,
+        }
 
     def save(self, props: FigureProps) -> None:
         """

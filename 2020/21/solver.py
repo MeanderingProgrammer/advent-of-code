@@ -24,7 +24,7 @@ class Foods:
     foods: list[Food]
 
     def allergen_possibilities(self) -> dict[str, set[str]]:
-        result: dict[str, set[str]] = dict()
+        result: dict[str, set[str]] = {}
         for allergen in self.allergens():
             result[allergen] = self.possibilities(allergen)
         return result
@@ -74,7 +74,7 @@ def non_allergens(foods: Foods) -> int:
 def allergens(foods: Foods) -> str:
     allergen_possibilities = foods.allergen_possibilities()
 
-    definitions: dict[str, str] = dict()
+    definitions: dict[str, str] = {}
     while len(allergen_possibilities) > 0:
         for allergen, possibilities in allergen_possibilities.items():
             if len(possibilities) == 1:

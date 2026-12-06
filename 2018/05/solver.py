@@ -25,7 +25,7 @@ class Polymer:
         return None if previous is None else self.get_reaction_index(None)
 
     def get_unit_types(self) -> set[str]:
-        return set([unit.lower() for unit in set(self.units)])
+        return {unit.lower() for unit in set(self.units)}
 
     def remove_unit_type(self, unit_type: str) -> Self:
         return type(self)([unit for unit in self.units if unit.lower() != unit_type])

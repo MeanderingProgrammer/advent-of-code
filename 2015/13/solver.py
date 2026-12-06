@@ -31,7 +31,7 @@ def main() -> None:
 
 def get_graph(lines: list[str]) -> dict[tuple[str, str], int]:
     graph: dict[tuple[str, str], int] = defaultdict(int)
-    multiplier: dict[str, int] = dict(gain=1, lose=-1)
+    multiplier: dict[str, int] = {"gain": 1, "lose": -1}
     for line in lines:
         parts = line[:-1].split()
         graph[(parts[0], parts[-1])] = multiplier[parts[2]] * int(parts[3])
@@ -39,7 +39,7 @@ def get_graph(lines: list[str]) -> dict[tuple[str, str], int]:
 
 
 def max_score(graph: dict[tuple[str, str], int], include_self: bool) -> int:
-    all_people = set([pair[0] for pair in graph.keys()])
+    all_people = {pair[0] for pair in graph}
     if include_self:
         all_people.add("Myself")
     scores = [People(people).score(graph) for people in permutations(all_people)]

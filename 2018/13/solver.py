@@ -144,7 +144,7 @@ def main() -> None:
 
 
 def run_system(rows: list[list[str]]) -> CartSystem:
-    data: Grid[str] = dict()
+    data: Grid[str] = {}
     for y, row in enumerate(rows):
         for x, value in enumerate(row):
             data[(x, y)] = value
@@ -156,7 +156,7 @@ def run_system(rows: list[list[str]]) -> CartSystem:
 
 
 def get_track(data: Grid[str]) -> Grid[str]:
-    track: Grid[str] = dict()
+    track: Grid[str] = {}
     for point, value in data.items():
         if value != " ":
             value = "-" if value in [LEFT, RIGHT] else value

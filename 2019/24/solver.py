@@ -39,7 +39,7 @@ class Layout:
     recursive: bool
 
     def step(self) -> Self:
-        counts: dict[Location, int] = dict()
+        counts: dict[Location, int] = {}
         for point, depth in self.grid:
             for direction, adjacent in enumerate(neighbors(point)):
                 for location in self.adjacent(depth, direction, adjacent):

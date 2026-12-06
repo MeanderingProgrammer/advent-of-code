@@ -36,7 +36,7 @@ def main() -> None:
     connected_to_0: set[str] = graph.connected("0")
     answer.part1(306, len(connected_to_0))
 
-    heads: set[str] = set(["0"])
+    heads: set[str] = {"0"}
     grouped: set[str] = connected_to_0
     head: str | None = graph.get_ungrouped(grouped)
     while head is not None:

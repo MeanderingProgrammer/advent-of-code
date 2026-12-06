@@ -27,10 +27,10 @@ class DroidState:
 
     def set_direction(self) -> str | None:
         index = DIRECTIONS.index(self.direction)
-        directions = dict(
-            L=DIRECTIONS[index - 1],
-            R=DIRECTIONS[(index + 1) % len(DIRECTIONS)],
-        )
+        directions = {
+            "L": DIRECTIONS[index - 1],
+            "R": DIRECTIONS[(index + 1) % len(DIRECTIONS)],
+        }
         for code, direction in directions.items():
             if PointHelper.add(self.location, direction) in self.scafolding:
                 self.direction = direction
@@ -79,7 +79,7 @@ class Compression:
     def compress(self) -> Compressed:
         a, b, c = self.compress_instructions()
         return Compressed(
-            routine=self.create_routine(dict(A=a, B=b, C=c)),
+            routine=self.create_routine({"A": a, "B": b, "C": c}),
             a_function=a.function,
             b_function=b.function,
             c_function=c.function,
@@ -95,7 +95,7 @@ class Compression:
 
     def generate_instruction(
         self, previous: list[Instruction]
-    ) -> Generator[Instruction, None, None]:
+    ) -> Generator[Instruction]:
         start = self.first_out(previous)
         assert start is not None
         for i in range(1, 1 + self.max_length):
@@ -115,7 +115,7 @@ class Compression:
 
     def first_out(self, instructions: list[Instruction]) -> int | None:
         for i in range(len(self.instructions)):
-            if not any([instruction.contains(i) for instruction in instructions]):
+            if not any(instruction.contains(i) for instruction in instructions):
                 return i
         return None
 
@@ -174,7 +174,7 @@ class VacuumDroid:
         return [
             point
             for point in self.scafolding
-            if all([p in self.scafolding for p in PointHelper.neighbors(point)])
+            if all(p in self.scafolding for p in PointHelper.neighbors(point))
         ]
 
     def create_path(self) -> None:

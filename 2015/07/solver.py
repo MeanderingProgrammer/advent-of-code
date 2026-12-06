@@ -57,7 +57,7 @@ def evaluate(lines: list[str], b: int | None) -> int:
 
 
 def get_diagram(lines: list[str]) -> dict[str, Value]:
-    diagram: dict[str, Value] = dict()
+    diagram: dict[str, Value] = {}
     for line in lines:
         value, key = line.split(" -> ")
         diagram[key] = Value(value.split())

@@ -83,7 +83,7 @@ class Graph:
             if node in completed:
                 continue
             needed = self.graph.get(node, set())
-            if all([need in completed for need in needed]):
+            if all(need in completed for need in needed):
                 available.append(node)
         available.sort()
         return available
@@ -113,7 +113,7 @@ def main() -> None:
 
 
 def get_graph(lines: list[str]) -> Graph:
-    graph = Graph(nodes=set(), graph=dict())
+    graph = Graph(nodes=set(), graph={})
     for line in lines:
         match = re.match("^Step (.) must be finished before step (.) can begin.$", line)
         assert match is not None

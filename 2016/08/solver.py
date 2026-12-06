@@ -56,7 +56,7 @@ def main() -> None:
 
 
 def create_display(w: int, h: int) -> Grid[str]:
-    display: Grid[str] = dict()
+    display: Grid[str] = {}
     for x in range(w):
         for y in range(h):
             display[(x, y)] = "."

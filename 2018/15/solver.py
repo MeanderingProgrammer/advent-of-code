@@ -1,6 +1,7 @@
+from collections.abc import Callable
 from dataclasses import dataclass
 from enum import Enum, auto
-from typing import Callable, NamedTuple, Self, override
+from typing import NamedTuple, Self, override
 
 from aoc import answer
 from aoc.parser import Parser
@@ -109,7 +110,7 @@ class Game:
     def get_move(
         self, character: Character, opponents: list[Character]
     ) -> Point | None:
-        occupied = set([other.position for other in self.characters])
+        occupied = {other.position for other in self.characters}
 
         def get_adjacent(point: Point) -> list[Point]:
             result: list[Point] = []
@@ -186,10 +187,10 @@ def get_open_path(data: list[list[str]]) -> set[Point]:
 
 
 def get_characters(data: list[list[str]], elf_damage: int) -> list[Character]:
-    traits_mapping = dict(
-        G=(Team.GOBLIN, 3),
-        E=(Team.ELF, elf_damage),
-    )
+    traits_mapping = {
+        "G": (Team.GOBLIN, 3),
+        "E": (Team.ELF, elf_damage),
+    }
     characters: list[Character] = []
     for y, row in enumerate(data):
         for x, value in enumerate(row):

@@ -46,7 +46,7 @@ def play_game(memory: list[int], play_for_free: bool) -> int:
     memory = memory.copy()
     if play_for_free:
         memory[0] = 2
-    game = Game([], defaultdict(int), dict())
+    game = Game([], defaultdict(int), {})
     Computer(bus=game, memory=memory).run()
     return game.score if play_for_free else game.tile_freq["block"]
 

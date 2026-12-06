@@ -2,14 +2,14 @@ from aoc import answer
 from aoc.parser import Parser
 from aoc.point import Point, PointHelper
 
-DIRECTIONS: dict[str, Point] = dict(
-    ne=(1, 1),
-    nw=(-1, 1),
-    se=(1, -1),
-    sw=(-1, -1),
-    n=(0, 2),
-    s=(0, -2),
-)
+DIRECTIONS: dict[str, Point] = {
+    "ne": (1, 1),
+    "nw": (-1, 1),
+    "se": (1, -1),
+    "sw": (-1, -1),
+    "n": (0, 2),
+    "s": (0, -2),
+}
 
 
 @answer.timer

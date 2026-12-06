@@ -59,7 +59,7 @@ def main() -> None:
 
 def get_data(lines: list[str]) -> tuple[dict[int, list[int]], Bots]:
     initial_values: dict[int, list[int]] = defaultdict(list)
-    bots: Bots = dict()
+    bots: Bots = {}
     for line in lines:
         parts = line.split()
         if parts[0] == "value":

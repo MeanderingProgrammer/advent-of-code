@@ -1,5 +1,6 @@
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, Self
+from typing import Self
 
 from aoc import answer
 from aoc.parser import Parser
@@ -153,7 +154,7 @@ def main() -> None:
 
 
 def get_mapping(groups: list[list[str]]) -> tuple[dict[int, str], int]:
-    initial_mapping: dict[int, set[str]] = dict()
+    initial_mapping: dict[int, set[str]] = {}
     many_behaviors: int = 0
     for sample_instruction in get_sample_instructions(groups):
         opcode = sample_instruction.instruction.opcode()
@@ -186,7 +187,7 @@ def parse_instruction(line: str) -> Instruction:
 
 
 def collapse(mapping: dict[int, set[str]]) -> dict[int, str]:
-    collapsed: dict[int, str] = dict()
+    collapsed: dict[int, str] = {}
     while len(mapping) > 0:
         for key, options in mapping.items():
             if len(options) > 1:

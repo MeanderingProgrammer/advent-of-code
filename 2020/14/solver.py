@@ -79,7 +79,7 @@ def main() -> None:
 
 
 def run(instructions: list[Instruction], version: int) -> int:
-    computer = Computer(version=version, mask="X" * 36, memory=dict())
+    computer = Computer(version=version, mask="X" * 36, memory={})
     for instruction in instructions:
         computer.run(instruction)
     return sum(computer.memory.values())

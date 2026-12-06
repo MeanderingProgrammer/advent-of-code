@@ -22,7 +22,7 @@ class State:
     max: int
 
     def apply_rules(self, rules: list[Rule]) -> None:
-        changes: dict[int, str] = dict()
+        changes: dict[int, str] = {}
         for i in range(self.min - BUFFER, self.max + BUFFER + 1):
             rule = self.get_matching(rules, i)
             output = rule.output if rule is not None else "."
@@ -62,7 +62,7 @@ def main() -> None:
 
 def run_for(groups: list[list[str]], generations: int) -> int:
     def parse_state(line: str) -> State:
-        state: dict[int, str] = dict()
+        state: dict[int, str] = {}
         values = line.split(": ")[1]
         for i, value in enumerate(values):
             state[i] = value

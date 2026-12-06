@@ -23,7 +23,7 @@ def valid(words: list[str], anagram: bool) -> bool:
     for word in words:
         word = "".join(sorted(word)) if anagram else word
         frequency[word] += 1
-    return all([value == 1 for value in frequency.values()])
+    return all(value == 1 for value in frequency.values())
 
 
 if __name__ == "__main__":

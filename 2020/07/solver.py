@@ -48,7 +48,7 @@ def get_rule_graph(lines: list[str]) -> RuleGraph:
         parts = raw_edge.split()
         return Edge(node=" ".join(parts[1:-1]), weight=int(parts[0]))
 
-    nodes: dict[str, list[Edge]] = dict()
+    nodes: dict[str, list[Edge]] = {}
     for line in lines:
         node, raw_edges = line[:-1].split(" bags contain ")
         nodes[node] = (

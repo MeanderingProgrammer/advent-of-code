@@ -32,7 +32,7 @@ class PaintBot:
         return True
 
     def get_input(self) -> int:
-        return self.grid[self.position] if self.position in self.grid else 0
+        return self.grid.get(self.position, 0)
 
     def add_output(self, value: int) -> None:
         if self.color:
@@ -43,7 +43,7 @@ class PaintBot:
         self.color = not self.color
 
     def grid_str(self) -> str:
-        grid: Grid[str] = dict()
+        grid: Grid[str] = {}
         for point, value in self.grid.items():
             grid[point] = "." if value == 0 else "#"
         return GridHelper.to_str(grid)

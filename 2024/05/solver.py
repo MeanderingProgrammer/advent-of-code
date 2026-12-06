@@ -55,7 +55,7 @@ def main() -> None:
 
 
 def parse_rules(lines: list[str], forward: bool) -> Rules:
-    rules: Rules = dict()
+    rules: Rules = {}
     for line in lines:
         v1, v2 = line.split("|")
         left, right = int(v1), int(v2)

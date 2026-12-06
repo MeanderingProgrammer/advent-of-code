@@ -75,7 +75,7 @@ def get_guard_events(lines: list[str]) -> dict[int, GuardEvents]:
             name=match[6],
         )
 
-    guard_events: dict[int, GuardEvents] = dict()
+    guard_events: dict[int, GuardEvents] = {}
     guard_id = None
     for line in sorted(lines):
         event = parse_event(line)

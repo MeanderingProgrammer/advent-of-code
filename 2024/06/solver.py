@@ -26,7 +26,7 @@ def follow(grid: Grid[str], point: Point) -> set[Point] | None:
             direction = direction.right()
         else:
             point = next_point
-    return set([p for p, _ in seen])
+    return {p for p, _ in seen}
 
 
 def obstacles(grid: Grid[str], start: Point, options: set[Point]) -> int:

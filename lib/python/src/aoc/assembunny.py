@@ -10,7 +10,7 @@ class Computer:
 
     @classmethod
     def new(cls, overrides: dict[str, int]) -> Self:
-        result = cls(dict(a=0, b=0, c=0, d=0), [])
+        result = cls({"a": 0, "b": 0, "c": 0, "d": 0}, [])
         for key, value in overrides.items():
             result.set(key, value)
         return result

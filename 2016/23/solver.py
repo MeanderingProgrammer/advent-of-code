@@ -14,7 +14,7 @@ def main() -> None:
 
 
 def run(lines: list[str], a: int) -> int:
-    computer = Computer.new(dict(a=a))
+    computer = Computer.new({"a": a})
     assert computer.run(lines)
     return computer.get("a")
 

@@ -27,7 +27,7 @@ class Particles:
         return (max(ys) - min(ys)) * (max(xs) - min(xs))
 
     def grid_str(self, time: int) -> str:
-        grid: Grid[str] = dict()
+        grid: Grid[str] = {}
         for particle in self.particles:
             x, y = particle.at(time)
             grid[(x, -y)] = "#"

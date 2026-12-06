@@ -20,7 +20,7 @@ class Grid:
     grid: dict[Point, str]
 
     def compute_distances(self) -> dict[tuple[str, str], int]:
-        distances: dict[tuple[str, str], int] = dict()
+        distances: dict[tuple[str, str], int] = {}
         for start in self.get_markers():
             for end in self.get_markers():
                 if start.name == end.name:
@@ -73,7 +73,7 @@ def traverse(distances: dict[tuple[str, str], int], go_home: bool) -> int:
 
 
 def generator(distances: dict[tuple[str, str], int]) -> list[tuple[str, ...]]:
-    names = set([distance[0] for distance in distances])
+    names = {distance[0] for distance in distances}
     names.remove("0")
     return list(itertools.permutations(names))
 

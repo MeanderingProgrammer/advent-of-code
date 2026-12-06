@@ -3,12 +3,12 @@ from aoc.grid import Grid
 from aoc.parser import Parser
 from aoc.point import Point
 
-DIRECTIONS: dict[str, Point] = dict(
-    U=(0, -1),
-    D=(0, 1),
-    L=(-1, 0),
-    R=(1, 0),
-)
+DIRECTIONS: dict[str, Point] = {
+    "U": (0, -1),
+    "D": (0, 1),
+    "L": (-1, 0),
+    "R": (1, 0),
+}
 
 
 @answer.timer
@@ -46,7 +46,7 @@ def get_code(instructions: list[str], keypad: list[list[str]]) -> str:
 
 
 def create_phone(pattern: list[list[str]]) -> Grid[str]:
-    phone: Grid[str] = dict()
+    phone: Grid[str] = {}
     for y, row in enumerate(pattern):
         for x, value in enumerate(row):
             if value != "*":

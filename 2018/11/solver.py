@@ -66,7 +66,7 @@ class PowerGrid:
 
 @answer.timer
 def main() -> None:
-    power_grid = PowerGrid(Parser().integer(), 300, dict())
+    power_grid = PowerGrid(Parser().integer(), 300, {})
     power_grid.initialize()
     answer.part1((243, 43), power_grid.get_largest(3)[0])
     answer.part2((236, 151, 15), power_grid.get_largest_any())

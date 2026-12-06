@@ -21,16 +21,14 @@ class Inventory:
     armors: list[Item]
     rings: list[Item]
 
-    def permute(self) -> Generator[list[Item], None, None]:
+    def permute(self) -> Generator[list[Item]]:
         for weapons in Inventory.iter(self.weapons, [1]):
             for armors in Inventory.iter(self.armors, [0, 1]):
                 for rings in Inventory.iter(self.rings, [0, 1, 2]):
                     yield weapons + armors + rings
 
     @staticmethod
-    def iter(
-        items: list[Item], lengths: list[int]
-    ) -> Generator[list[Item], None, None]:
+    def iter(items: list[Item], lengths: list[int]) -> Generator[list[Item]]:
         for length in lengths:
             for item in itertools.combinations(items, length):
                 yield list(item)

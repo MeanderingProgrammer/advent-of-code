@@ -14,7 +14,7 @@ def run(lines: list[str]) -> int:
     success = False
     while not success:
         i += 1
-        success = Computer.new(dict(a=i)).run(lines)
+        success = Computer.new({"a": i}).run(lines)
     return i
 
 

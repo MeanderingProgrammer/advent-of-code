@@ -11,7 +11,7 @@ def main() -> None:
     distances = get_distances(lines)
 
     locations: set[str] = set()
-    for key in distances.keys():
+    for key in distances:
         locations.add(key[0])
         locations.add(key[1])
 
@@ -25,7 +25,7 @@ def main() -> None:
 
 
 def get_distances(lines: list[str]) -> dict[tuple[str, str], int]:
-    distances: dict[tuple[str, str], int] = dict()
+    distances: dict[tuple[str, str], int] = {}
     for line in lines:
         parts = line.split()
         distances[(parts[0], parts[2])] = int(parts[4])

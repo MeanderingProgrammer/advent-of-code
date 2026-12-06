@@ -29,7 +29,7 @@ def main() -> None:
 def create_path(line: str) -> Path:
     point: Point = (0, 0)
     distance: int = 0
-    distances: dict[Point, int] = dict()
+    distances: dict[Point, int] = {}
     for step in line.split(","):
         direction = Direction.new(step[0])
         amount = int(step[1:])

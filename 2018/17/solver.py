@@ -29,7 +29,7 @@ class GroundReservoir:
         self.flowing.add(point)
 
         down = (point[0], point[1] + 1)
-        if not self.grid.get(down) == CLAY:
+        if self.grid.get(down) != CLAY:
             if down not in self.flowing and self.in_range(down, False):
                 self.fill(down, DOWN)
             if down not in self.settled:
@@ -65,7 +65,7 @@ def main() -> None:
     lines = Parser().lines()
     grid = get_grid(lines)
     grid[(500, 0)] = "."
-    ys = set([point[1] for point in grid])
+    ys = {point[1] for point in grid}
     ys.remove(0)
     reservoir = GroundReservoir(
         grid=grid,
@@ -88,7 +88,7 @@ def get_grid(lines: list[str]) -> Grid[str]:
             return list(range(int(parts[0]), int(parts[1]) + 1))
 
     def parse_point_range(line: str) -> list[Point]:
-        coord_range: dict[str, list[int]] = dict()
+        coord_range: dict[str, list[int]] = {}
         for part in line.split(", "):
             coord, value = part.split("=")
             coord_range[coord] = parse_range(value)
@@ -98,7 +98,7 @@ def get_grid(lines: list[str]) -> Grid[str]:
                 points.append((x, y))
         return points
 
-    grid: Grid[str] = dict()
+    grid: Grid[str] = {}
     for line in lines:
         for point in parse_point_range(line):
             grid[point] = CLAY

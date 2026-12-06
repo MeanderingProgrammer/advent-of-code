@@ -66,7 +66,7 @@ def main() -> None:
 
 
 def get_grid(data: list[list[str]]) -> tuple[Grid[str], Point]:
-    grid: Grid[str] = dict()
+    grid: Grid[str] = {}
     start = None
     for y, line in enumerate(data):
         for x, value in enumerate(line):

@@ -13,7 +13,7 @@ class PointGrid:
         ys = [point[1] for point in points]
         self.y_bounds: tuple[int, int] = min(ys), max(ys)
 
-        self.distances: dict[Point, dict[Point, int]] = dict()
+        self.distances: dict[Point, dict[Point, int]] = {}
         for x in range(self.x_bounds[0], self.x_bounds[1] + 1):
             for y in range(self.y_bounds[0], self.y_bounds[1] + 1):
                 start = (x, y)
@@ -38,7 +38,7 @@ class PointGrid:
 
     def finite(self, cluster: list[Point]) -> bool:
         return all(
-            [x not in self.x_bounds and y not in self.y_bounds for x, y in cluster]
+            x not in self.x_bounds and y not in self.y_bounds for x, y in cluster
         )
 
     def within_distance(self, distance: int) -> int:

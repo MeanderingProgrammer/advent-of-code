@@ -32,7 +32,7 @@ class Maze:
 
 @answer.timer
 def main() -> None:
-    maze = Maze(grid=dict(), favorite_number=Parser().integer())
+    maze = Maze(grid={}, favorite_number=Parser().integer())
     start: Point = (1, 1)
     search = Search[Point](
         start=start,

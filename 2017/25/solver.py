@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from aoc import answer
 from aoc.parser import Parser
 
-MOVEMENTS: dict[str, int] = dict(left=-1, right=1)
+MOVEMENTS: dict[str, int] = {"left": -1, "right": 1}
 
 
 class Rule:
@@ -54,7 +54,7 @@ class TuringMachine:
 def main() -> None:
     groups = Parser().line_groups()
     state, rules = get_state_rules(groups)
-    machine = TuringMachine(state[0], rules, 0, dict())
+    machine = TuringMachine(state[0], rules, 0, {})
     for _ in range(state[1]):
         machine.step()
     answer.part1(3099, machine.checksum())
@@ -64,7 +64,7 @@ def get_state_rules(
     groups: list[list[str]],
 ) -> tuple[tuple[str, int], dict[str, Conditional]]:
     state = get_state(groups[0])
-    rules: dict[str, Conditional] = dict()
+    rules: dict[str, Conditional] = {}
     for group in groups[1:]:
         rules[get_name(group[0])] = Conditional(group[1:])
     return state, rules

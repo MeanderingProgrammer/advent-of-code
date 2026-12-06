@@ -30,9 +30,8 @@ def generate(prefix: str, num_hashes: int) -> int:
         hash_info = hash_infos.popleft()
         hash_infos.append(get_hash(prefix, i, num_hashes))
         triples = get_repeats(hash_info.value, 3)
-        if len(triples) > 0:
-            if contains(hash_infos, triples[0]):
-                keys.append(i - len(hash_infos))
+        if len(triples) > 0 and contains(hash_infos, triples[0]):
+            keys.append(i - len(hash_infos))
         i += 1
     return keys[-1]
 
@@ -48,7 +47,7 @@ def get_repeats(hashed: str, length: int) -> list[str]:
     repeats: list[str] = []
     for i in range(len(hashed) - length + 1):
         value = hashed[i : i + length]
-        if len(set([v for v in value])) == 1:
+        if len({v for v in value}) == 1:
             repeats.append(value[0])
     return repeats
 

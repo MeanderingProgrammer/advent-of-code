@@ -55,7 +55,7 @@ def main() -> None:
     lines: list[str] = Parser().lines()
     parts: list[Part] = get_parts(lines)
     symbols: list[Symbol] = get_symbols(lines)
-    locations = set([symbol.location for symbol in symbols])
+    locations = {symbol.location for symbol in symbols}
     parts = [part for part in parts if part.is_in(locations)]
     answer.part1(539713, sum(part.number for part in parts))
     answer.part2(84159075, sum(gear.ratio(parts) for gear in symbols))

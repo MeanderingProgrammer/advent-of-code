@@ -40,8 +40,7 @@ class IpAddress:
 
     def all_subsequences(self, sequences: list[str], length: int) -> set[str]:
         results = [self.subsequence(sequence, length) for sequence in sequences]
-        flattened = [value for values in results for value in values]
-        return set(flattened)
+        return {value for values in results for value in values}
 
     def subsequence(self, sequence: str, length: int) -> list[str]:
         result: list[str] = []

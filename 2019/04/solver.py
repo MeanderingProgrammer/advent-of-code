@@ -15,7 +15,7 @@ class Password:
         return True
 
     def valid_p1(self) -> bool:
-        return any([same >= 2 for same in self.same_counts()])
+        return any(same >= 2 for same in self.same_counts())
 
     def valid_p2(self) -> bool:
         return 2 in self.same_counts()

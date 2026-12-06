@@ -73,7 +73,7 @@ def main() -> None:
 
 
 def run(instructions: list[Instruction], a: int) -> int:
-    computer = Computer(registers=dict(a=a, b=0))
+    computer = Computer(registers={"a": a, "b": 0})
     computer.run(instructions)
     return computer.get("b")
 

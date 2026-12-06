@@ -1,5 +1,5 @@
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 from aoc import answer
 from aoc.grid import Grid
@@ -92,14 +92,14 @@ def simulate[T](state: State[T]) -> int:
 
 
 def as_3d(grid: Grid[str]) -> State[Point3d]:
-    items: dict[Point3d, Status] = dict()
+    items: dict[Point3d, Status] = {}
     for (x, y), status in grid.items():
         items[(x, y, 0)] = Status(active=status == "#")
     return State(items=items, neighbors=get_neighbors_3d)
 
 
 def as_4d(grid: Grid[str]) -> State[Point4d]:
-    items: dict[Point4d, Status] = dict()
+    items: dict[Point4d, Status] = {}
     for (x, y), status in grid.items():
         items[(x, y, 0, 0)] = Status(active=status == "#")
     return State(items=items, neighbors=get_neighbors_4d)

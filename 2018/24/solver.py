@@ -127,7 +127,7 @@ def part_2(groups: list[list[str]]) -> int:
 
 def get_battle(groups: list[list[str]], immune_boost: int) -> Battle:
     def parse_group(id: int, immune: bool, raw: str, boost: int) -> Group:
-        traits: dict[str, list[str]] = dict()
+        traits: dict[str, list[str]] = {}
         match = re.search(r"\((.*)\)", raw)
         # Not all groups have associated traits
         if match is not None:

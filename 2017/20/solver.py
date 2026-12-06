@@ -30,7 +30,7 @@ class Particle:
 
     @classmethod
     def new(cls, i: int, s: str) -> Self:
-        components: dict[str, Vector] = dict()
+        components: dict[str, Vector] = {}
         for value in s.split(", "):
             name, vector = parse_vector(value)
             components[name] = vector

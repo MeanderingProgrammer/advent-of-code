@@ -9,9 +9,9 @@ from aoc.point import Point, PointHelper
 
 GEAR, TORCH, NEITHER = "g", "t", "n"
 VALID_TOOL: dict[int, set[str]] = {
-    0: set([GEAR, TORCH]),
-    1: set([GEAR, NEITHER]),
-    2: set([TORCH, NEITHER]),
+    0: {GEAR, TORCH},
+    1: {GEAR, NEITHER},
+    2: {TORCH, NEITHER},
 }
 type State = tuple[Point, str]
 
@@ -22,14 +22,15 @@ class Region:
     kind: int
     tools: set[str]
 
-    def __init__(
-        self,
+    @classmethod
+    def new(
+        cls,
         depth: int,
         target: Point,
         location: Point,
         left: Self | None,
         above: Self | None,
-    ) -> None:
+    ) -> Self:
         index = None
         if location in [(0, 0), target]:
             index = 0
@@ -41,9 +42,11 @@ class Region:
             assert left is not None and above is not None
             index = left.erosion * above.erosion
 
-        self.erosion = (index + depth) % 20_183
-        self.kind = self.erosion % 3
-        self.tools = VALID_TOOL[self.kind]
+        erosion = (index + depth) % 20_183
+        kind = erosion % 3
+        tools = VALID_TOOL[kind]
+
+        return cls(erosion=erosion, kind=kind, tools=tools)
 
 
 @answer.timer
@@ -59,12 +62,16 @@ def main() -> None:
 
 def build_out_cave(depth: int, target: Point) -> Grid[Region]:
     buff = 30
-    grid: Grid[Region] = dict()
+    grid: Grid[Region] = {}
     for x in range(target[0] + 1 + buff):
         for y in range(target[1] + 1 + buff):
             location = (x, y)
-            grid[location] = Region(
-                depth, target, location, grid.get((x - 1, y)), grid.get((x, y - 1))
+            grid[location] = Region.new(
+                depth=depth,
+                target=target,
+                location=location,
+                left=grid.get((x - 1, y)),
+                above=grid.get((x, y - 1)),
             )
     return grid
 

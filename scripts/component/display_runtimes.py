@@ -129,7 +129,7 @@ class Displayer:
             Column("delta", "none", change),
         )
 
-        previous_days: dict[Day, float] = dict()
+        previous_days: dict[Day, float] = {}
         for runtime in self.previous:
             previous_days[runtime.day] = runtime.runtime
 

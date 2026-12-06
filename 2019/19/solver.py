@@ -51,7 +51,7 @@ class Tester:
 @answer.timer
 def main() -> None:
     memory = Parser().int_csv()
-    tester = Tester(memory=memory, beam_starts=dict())
+    tester = Tester(memory=memory, beam_starts={})
     answer.part1(160, affected_points(tester, 50))
     answer.part2(9441282, bounding_point(tester, 100))
 

@@ -21,7 +21,7 @@ class Rule:
     row: int | None
 
     def matches(self, value: int) -> bool:
-        return any([value_range.contains(value) for value_range in self.value_ranges])
+        return any(value_range.contains(value) for value_range in self.value_ranges)
 
     def starts_with(self, prefix: str) -> bool:
         return self.field_name.startswith(prefix)
@@ -38,7 +38,7 @@ class Ticket:
 
     @staticmethod
     def matches_any_rule(value: int, rules: list[Rule]) -> bool:
-        return any([rule.matches(value) for rule in rules])
+        return any(rule.matches(value) for rule in rules)
 
 
 @answer.timer
@@ -90,7 +90,7 @@ def solve_part_2(
 
 
 def assign_rules(rules: list[Rule], tickets: list[Ticket]) -> None:
-    while not all([rule.row is not None for rule in rules]):
+    while not all(rule.row is not None for rule in rules):
         for i in range(len(rules)):
             values = [ticket.values[i] for ticket in tickets]
             possible_rules = get_possible_rules(rules, values)

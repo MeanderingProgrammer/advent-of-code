@@ -22,7 +22,7 @@ class Room:
         frequencies: dict[str, int] = defaultdict(int)
         for ch in self.name:
             frequencies[ch] += 1
-        expected_checksum = list(set([ch for ch in self.name if ch != "-"]))
+        expected_checksum = list({ch for ch in self.name if ch != "-"})
         expected_checksum.sort(key=lambda ch: (-frequencies[ch], ch))
         expected_checksum = expected_checksum[: len(self.checksum)]
         return self.checksum == "".join(expected_checksum)

@@ -1,5 +1,5 @@
 import hashlib
-from typing import Callable
+from collections.abc import Callable
 
 from aoc import answer
 from aoc.parser import Parser

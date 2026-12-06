@@ -40,7 +40,7 @@ def main() -> None:
 
 
 def get_overlap_grid(lines: list[str]) -> dict[Point, list[int]]:
-    grid: dict[Point, list[int]] = dict()
+    grid: dict[Point, list[int]] = {}
     for claim in get_claims(lines):
         for point in claim.get_points():
             if point not in grid:

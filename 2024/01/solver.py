@@ -19,7 +19,7 @@ def sum_diff(left: list[int], right: list[int]) -> int:
 
 
 def similarity(left: list[int], right: list[int]) -> int:
-    count: dict[int, int] = dict()
+    count: dict[int, int] = {}
     for v in right:
         count[v] = count.get(v, 0) + 1
     return sum([v * count.get(v, 0) for v in left])

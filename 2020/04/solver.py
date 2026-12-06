@@ -1,6 +1,7 @@
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, Self
+from typing import Self
 
 from aoc import answer
 from aoc.parser import Parser
@@ -66,7 +67,7 @@ class Passport:
 
     @classmethod
     def new(cls, lines: list[str]) -> Self:
-        data: dict[str, str] = dict()
+        data: dict[str, str] = {}
         for line in lines:
             for part in line.split():
                 key, value = part.split(":")

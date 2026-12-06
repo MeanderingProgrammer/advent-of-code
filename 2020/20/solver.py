@@ -134,9 +134,8 @@ class Puzzle:
     def matches(tile: Tile, edges_needed: list[str | None]) -> bool:
         for i, edge in enumerate(tile.edges):
             needed = edges_needed[i]
-            if needed is not None:
-                if needed != edge:
-                    return False
+            if needed is not None and needed != edge:
+                return False
         return True
 
 
@@ -191,7 +190,7 @@ class Search:
 @answer.timer
 def main() -> None:
     groups = Parser().line_groups()
-    puzzle = Puzzle(board=dict())
+    puzzle = Puzzle(board={})
     tiles = [Tile(int(group[0][5:-1]), group[1:]) for group in groups]
     [tile.all_permutations() for tile in tiles]
     remaining = tiles

@@ -4,12 +4,12 @@ from aoc import answer
 from aoc.parser import Parser
 from aoc.point import Point, PointHelper
 
-MAPPING: dict[str, Point] = dict(
-    N=(0, 1),
-    E=(1, 0),
-    W=(-1, 0),
-    S=(0, -1),
-)
+MAPPING: dict[str, Point] = {
+    "N": (0, 1),
+    "E": (1, 0),
+    "W": (-1, 0),
+    "S": (0, -1),
+}
 
 
 @dataclass
@@ -55,7 +55,7 @@ def main() -> None:
         current=(0, 0),
         previous=(0, 0),
         positions=[],
-        distances=dict(),
+        distances={},
     )
     regex.calculate_distances()
     answer.part1(3930, regex.longest_path())

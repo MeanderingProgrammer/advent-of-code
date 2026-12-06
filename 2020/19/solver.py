@@ -12,7 +12,7 @@ class LetterRule:
 
     def matches(self, _: AllRules, value: str, index: int) -> set[int]:
         if index < len(value) and value[index] == self.letter:
-            return set([index + 1])
+            return {index + 1}
         else:
             return set()
 
@@ -22,7 +22,7 @@ class AndRule:
     rules: list[int]
 
     def matches(self, rules: AllRules, value: str, index: int) -> set[int]:
-        result: set[int] = set([index])
+        result: set[int] = {index}
         for rule in self.rules:
             new_matches: set[int] = set()
             for match_index in result:
@@ -69,7 +69,7 @@ def get_rules(lines: list[str], part2: bool) -> Rules:
     def parse_or_rule(rules: str) -> OrRule:
         return OrRule(rules=[parse_and_rule(rule) for rule in rules.split(" | ")])
 
-    rules: AllRules = dict()
+    rules: AllRules = {}
     for line in lines:
         number, rule = line.split(": ")
         if rule.startswith('"') and rule.endswith('"'):

@@ -1,5 +1,6 @@
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable, Self
+from typing import Self
 
 from aoc import answer
 from aoc.parser import Parser
@@ -7,17 +8,17 @@ from aoc.point import Point, PointHelper
 
 type Actions = dict[str, Callable[[int], int]]
 
-SINGLE: Actions = dict(
-    on=lambda _: 1,
-    off=lambda _: 0,
-    toggle=lambda current: 1 - current,
-)
+SINGLE: Actions = {
+    "on": lambda _: 1,
+    "off": lambda _: 0,
+    "toggle": lambda current: 1 - current,
+}
 
-DIMABLE: Actions = dict(
-    on=lambda current: current + 1,
-    off=lambda current: max(current - 1, 0),
-    toggle=lambda current: current + 2,
-)
+DIMABLE: Actions = {
+    "on": lambda current: current + 1,
+    "off": lambda current: max(current - 1, 0),
+    "toggle": lambda current: current + 2,
+}
 
 
 @dataclass(frozen=True)
