@@ -81,18 +81,9 @@ impl Lights {
     }
 
     fn alignment(&self) -> Option<Point> {
-        let target_1 = Point::new(47, 30);
-        let target_2 = Point::new(29, 59);
-        let target_3 = Point::new(56, 35);
-
-        let actual_1 = self.grid.value(&1);
-        let actual_2 = self.grid.value(&2);
-        let actual_3 = self.grid.value(&3);
-
-        let offset_1 = target_1.sub(actual_1.clone());
-        let offset_2 = target_2.sub(actual_2.clone());
-        let offset_3 = target_3.sub(actual_3.clone());
-
+        let offset_1 = Point::new(47, 30).sub(self.grid.value(&1));
+        let offset_2 = Point::new(29, 59).sub(self.grid.value(&2));
+        let offset_3 = Point::new(56, 35).sub(self.grid.value(&3));
         if offset_1 == offset_2 && offset_1 == offset_3 {
             Some(offset_1)
         } else {
