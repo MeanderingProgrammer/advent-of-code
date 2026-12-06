@@ -120,7 +120,7 @@ class Grapher:
                 figsize=(10, 6),
             ),
             kind=FigureKind.MATPLOTLIB,
-            legend=dict(loc="upper center", ncol=5),
+            legend={"loc": "upper center", "ncol": 5},
         )
 
     def overhead(self, runtimes: pd.DataFrame) -> FigureProps:

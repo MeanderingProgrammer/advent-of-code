@@ -10,21 +10,25 @@ from pojo.runtime_info import RuntimeInfo
 class History:
     name: Literal["all", "slow"]
 
+    def path(self) -> Path:
+        return Path(".state") / f"{self.name}.json"
+
     def save(self, runtimes: list[RuntimeInfo]) -> None:
-        with open(f"{self.name}.json", "w") as f:
-            value = [runtime.as_dict() for runtime in runtimes]
-            f.write(json.dumps(value))
+        values = [runtime.as_dict() for runtime in runtimes]
+        content = json.dumps(values)
+        self.path().write_text(content)
 
     def load(self, fail: bool) -> list[RuntimeInfo]:
-        file = Path(f"{self.name}.json")
-        if not file.is_file() and fail:
-            raise Exception(f"Runtimes were never determined: {self.name}")
-        # Default to an empty list if user does not want to fail on missing data
-        if not file.is_file():
+        path = self.path()
+
+        if not path.is_file():
+            if fail:
+                raise Exception(f"Runtimes were never determined: {self.name}")
+            # return empty list if caller does not want to fail on missing data
             return []
 
         runtimes: list[RuntimeInfo] = []
-        for runtime in json.loads(file.read_text()):
+        for runtime in json.loads(path.read_text()):
             runtime_info = RuntimeInfo.from_dict(runtime)
             runtimes.append(runtime_info)
         return runtimes

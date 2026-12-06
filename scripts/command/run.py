@@ -23,16 +23,17 @@ class LanguageRunner:
     executor: Executor
 
     def as_dict(self) -> dict[str, Any]:
-        return dict(
-            year=self.day.year,
-            day=self.day.day,
-            name=self.name,
-            times=self.times,
-            command=" ".join(self.command),
-        )
+        return {
+            "year": self.day.year,
+            "day": self.day.day,
+            "name": self.name,
+            "times": self.times,
+            "command": " ".join(self.command),
+        }
 
     def execute(self) -> RuntimeInfo:
-        print(f"Running {self.day.dir()} with {self.name} ({self.times})")
+        suffix = f"({self.times})" if self.times > 1 else ""
+        print(f"Running {self.day.dir()} with {self.name} {suffix}")
 
         runtimes: list[float] = []
         executions: list[float] = []
@@ -74,11 +75,11 @@ class Runner:
     save: bool
 
     def info(self) -> dict[str, Any]:
-        return dict(
-            executions=[runner.as_dict() for runner in self.runners()],
-            slow=self.slow,
-            save=self.save,
-        )
+        return {
+            "executions": [runner.as_dict() for runner in self.runners()],
+            "slow": self.slow,
+            "save": self.save,
+        }
 
     def run(self) -> None:
         start = time.time()

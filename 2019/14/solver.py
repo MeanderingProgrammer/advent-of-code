@@ -67,7 +67,7 @@ def get_reactions(lines: list[str]) -> Reactions:
         amount, product = value.split()
         return Reactant(int(amount), product)
 
-    reactions: dict[Reactant, list[Reactant]] = dict()
+    reactions: dict[Reactant, list[Reactant]] = {}
     for line in lines:
         components, outcome = line.split(" => ")
         reactions[parse_reactant(outcome)] = [

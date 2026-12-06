@@ -6,8 +6,7 @@ out/
 
 # used by helper scripts
 .adventofcode.session
-all.json
-slow.json
+/.state/
 
 # python
 *.pyc

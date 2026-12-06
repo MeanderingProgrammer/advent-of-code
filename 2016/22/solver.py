@@ -40,7 +40,7 @@ def get_nodes(lines: list[str]) -> Grid[Node]:
     def parse_size(s: str) -> int:
         return int(s[:-1])
 
-    nodes: Grid[Node] = dict()
+    nodes: Grid[Node] = {}
     for line in lines[2:]:
         point, total, used, available, _ = line.split()
         nodes[parse_point(point)] = Node(

@@ -16,10 +16,10 @@ class LanguageBuild:
         return self.name
 
     def value(self) -> dict[str, str]:
-        return dict(
-            build=" && ".join([" ".join(command) for command in self.build]),
-            test=" ".join(self.test),
-        )
+        return {
+            "build": " && ".join([" ".join(command) for command in self.build]),
+            "test": " ".join(self.test),
+        }
 
     def execute(self) -> None:
         print(f"Setting up: {self.name}")

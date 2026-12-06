@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import StrEnum, auto
 from pathlib import Path
 from typing import Any
@@ -23,14 +23,14 @@ class Generator:
     language: Language
 
     def info(self) -> dict[str, Any]:
-        return dict(
-            year=self.day.year,
-            day=self.day.day,
-            language=self.language.name,
-        )
+        return {
+            "year": self.day.year,
+            "day": self.day.day,
+            "language": self.language.name,
+        }
 
     def run(self) -> None:
-        current = datetime.now(timezone.utc)
+        current = datetime.now(UTC)
         release = self.get_release_time()
         if current < release:
             print(f"problem will release in: {release - current}")
@@ -41,7 +41,7 @@ class Generator:
     def get_release_time(self) -> datetime:
         # problems release at 12:00AM EST / 5:00AM UTC
         year, day = int(self.day.year), int(self.day.day)
-        return datetime(year, 12, day, 5, tzinfo=timezone.utc)
+        return datetime(year, 12, day, 5, tzinfo=UTC)
 
     def setup_solution(self) -> None:
         # create day directory, okay if it already exists
@@ -102,7 +102,7 @@ class Generator:
         if not cookie.exists():
             print(f"missing session cookie: {cookie}")
             return Status.FAILED
-        headers = dict(Cookie=f"session={cookie.read_text().strip()}")
+        headers = {"Cookie": f"session={cookie.read_text().strip()}"}
 
         print(f"downloading input: {url}")
         response = requests.get(url, headers=headers)
