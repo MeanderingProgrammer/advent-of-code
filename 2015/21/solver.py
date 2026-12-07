@@ -43,7 +43,7 @@ class Character:
     items: list[Item]
 
     @property
-    def alive(self):
+    def alive(self) -> bool:
         return self.hp > 0
 
     @property
@@ -51,7 +51,7 @@ class Character:
         return self.damage + sum([item.damage for item in self.items])
 
     @property
-    def total_armor(self):
+    def total_armor(self) -> int:
         return self.armor + sum([item.armor for item in self.items])
 
     def set_items(self, items: list[Item]) -> None:

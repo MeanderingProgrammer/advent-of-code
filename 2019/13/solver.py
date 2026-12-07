@@ -38,11 +38,11 @@ class Game:
 @answer.timer
 def main() -> None:
     memory = Parser().int_csv()
-    answer.part1(363, play_game(memory, False))
-    answer.part2(17159, play_game(memory, True))
+    answer.part1(363, play_game(memory, play_for_free=False))
+    answer.part2(17159, play_game(memory, play_for_free=True))
 
 
-def play_game(memory: list[int], play_for_free: bool) -> int:
+def play_game(memory: list[int], *, play_for_free: bool) -> int:
     memory = memory.copy()
     if play_for_free:
         memory[0] = 2

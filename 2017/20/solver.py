@@ -36,7 +36,7 @@ class Particle:
             components[name] = vector
         return cls(id=i, pos=components["p"], vel=components["v"], acc=components["a"])
 
-    def step(self):
+    def step(self) -> None:
         self.vel = add(self.vel, self.acc)
         self.pos = add(self.pos, self.vel)
 
@@ -44,11 +44,11 @@ class Particle:
 @answer.timer
 def main() -> None:
     lines = Parser().lines()
-    answer.part1(161, run_simulation(lines, False)[0].id)
-    answer.part2(438, len(run_simulation(lines, True)))
+    answer.part1(161, run_simulation(lines, cleanup=False)[0].id)
+    answer.part2(438, len(run_simulation(lines, cleanup=True)))
 
 
-def run_simulation(lines: list[str], cleanup: bool) -> list[Particle]:
+def run_simulation(lines: list[str], *, cleanup: bool) -> list[Particle]:
     particles = [Particle.new(i, line) for i, line in enumerate(lines)]
     for _ in range(1_000):
         seen: set[Vector] = set()

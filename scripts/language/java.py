@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from pathlib import Path
 
 from pojo.day import Day
 
@@ -23,7 +24,7 @@ class Java:
         return ["./gradlew", f":{task}:run", "-q", *args]
 
     def setup(self, day: Day) -> None:
-        with open("settings.gradle.kts", "a") as f:
+        with Path("settings.gradle.kts").open("a") as f:
             f.write("\n")
             f.write(f'include("{Java.task(day)}")\n')
             f.write(f'project(":{Java.task(day)}").projectDir = file("{day.dir()}")\n')

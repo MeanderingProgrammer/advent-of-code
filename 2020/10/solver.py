@@ -31,7 +31,7 @@ class Adapters:
 def main() -> None:
     data = sorted(Parser().int_lines())
     # add starting & ending points
-    data = [0] + data + [data[-1] + 3]
+    data = [0, *data, data[-1] + 3]
     adapters = Adapters(data=data)
 
     chains = adapters.chains()

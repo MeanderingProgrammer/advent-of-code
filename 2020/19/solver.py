@@ -53,16 +53,16 @@ class Rules:
 @answer.timer
 def main() -> None:
     groups = Parser().line_groups()
-    answer.part1(198, total_matches(groups, False))
-    answer.part2(372, total_matches(groups, True))
+    answer.part1(198, total_matches(groups, part2=False))
+    answer.part2(372, total_matches(groups, part2=True))
 
 
-def total_matches(groups: list[list[str]], part2: bool) -> int:
-    rules = get_rules(groups[0], part2)
+def total_matches(groups: list[list[str]], *, part2: bool) -> int:
+    rules = get_rules(groups[0], part2=part2)
     return sum([rules.does_match(message) for message in groups[1]])
 
 
-def get_rules(lines: list[str], part2: bool) -> Rules:
+def get_rules(lines: list[str], *, part2: bool) -> Rules:
     def parse_and_rule(rules: str) -> AndRule:
         return AndRule(rules=list(map(int, rules.split(" "))))
 

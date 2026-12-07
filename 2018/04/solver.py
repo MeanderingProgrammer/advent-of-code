@@ -11,7 +11,7 @@ class Event:
     minute: int
     name: str
 
-    def guard_id(self):
+    def guard_id(self) -> int | None:
         parts = self.name.split()
         return int(parts[1][1:]) if parts[0] == "Guard" else None
 
@@ -24,7 +24,7 @@ class TimeRange:
     def minutes(self) -> list[int]:
         return list(range(self.start, self.end))
 
-    def __len__(self):
+    def __len__(self) -> int:
         return self.end - self.start
 
 

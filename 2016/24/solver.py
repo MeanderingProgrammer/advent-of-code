@@ -55,11 +55,11 @@ class Grid:
 @answer.timer
 def main() -> None:
     distances = Grid(Parser().grid()).compute_distances()
-    answer.part1(498, traverse(distances, False))
-    answer.part2(804, traverse(distances, True))
+    answer.part1(498, traverse(distances, go_home=False))
+    answer.part2(804, traverse(distances, go_home=True))
 
 
-def traverse(distances: dict[tuple[str, str], int], go_home: bool) -> int:
+def traverse(distances: dict[tuple[str, str], int], *, go_home: bool) -> int:
     shortest = None
     for permutation in generator(distances):
         permutation = list(permutation)

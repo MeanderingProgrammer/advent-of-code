@@ -59,7 +59,7 @@ def enabled_points(prefix: str) -> list[Point]:
     for y in range(128):
         knot = Knot(
             q=deque(range(256)),
-            lengths=list(map(ord, prefix + "-" + str(y))) + [17, 31, 73, 47, 23],
+            lengths=[*map(ord, f"{prefix}-{y}"), 17, 31, 73, 47, 23],
         )
         hashed = knot.run_hash()
         points.extend([(x, y) for x, value in enumerate(hashed) if value == "1"])

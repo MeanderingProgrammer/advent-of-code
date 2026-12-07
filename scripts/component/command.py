@@ -9,7 +9,7 @@ env["FORCE_COLOR"] = "1"
 env["CLICOLOR_FORCE"] = "1"
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class Executor:
     output: bool = True
 

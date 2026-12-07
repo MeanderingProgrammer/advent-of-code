@@ -10,7 +10,7 @@ class Generator:
     factor: int
     mult: int
 
-    def next(self, wait_mult: bool) -> int:
+    def next(self, *, wait_mult: bool) -> int:
         self.calculate()
         while wait_mult and self.value % self.mult != 0:
             self.calculate()
@@ -24,16 +24,16 @@ class Generator:
 @answer.timer
 def main() -> None:
     lines = Parser().lines()
-    answer.part1(592, matches(lines, 40_000_000, False))
-    answer.part2(320, matches(lines, 5_000_000, True))
+    answer.part1(592, matches(lines, 40_000_000, wait_mult=False))
+    answer.part2(320, matches(lines, 5_000_000, wait_mult=True))
 
 
-def matches(lines: list[str], n: int, wait_mult: bool) -> int:
+def matches(lines: list[str], n: int, *, wait_mult: bool) -> int:
     gen_a = Generator(value=int(lines[0].split()[-1]), factor=16_807, mult=4)
     gen_b = Generator(value=int(lines[1].split()[-1]), factor=48_271, mult=8)
     count = 0
     for _ in range(n):
-        if equal(gen_a.next(wait_mult), gen_b.next(wait_mult)):
+        if equal(gen_a.next(wait_mult=wait_mult), gen_b.next(wait_mult=wait_mult)):
             count += 1
     return count
 

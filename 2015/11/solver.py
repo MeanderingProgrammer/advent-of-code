@@ -16,7 +16,7 @@ class Generator:
     def next(self) -> None:
         index = self.get_last_index_under(25)
         if index is None:
-            self.value = [0] + self.value
+            self.value = [0, *self.value]
             index = 0
         else:
             self.value[index] += 1

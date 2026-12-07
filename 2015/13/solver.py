@@ -25,8 +25,8 @@ class People:
 def main() -> None:
     lines = Parser().lines()
     graph = get_graph(lines)
-    answer.part1(709, max_score(graph, False))
-    answer.part2(668, max_score(graph, True))
+    answer.part1(709, max_score(graph, include_self=False))
+    answer.part2(668, max_score(graph, include_self=True))
 
 
 def get_graph(lines: list[str]) -> dict[tuple[str, str], int]:
@@ -38,7 +38,7 @@ def get_graph(lines: list[str]) -> dict[tuple[str, str], int]:
     return graph
 
 
-def max_score(graph: dict[tuple[str, str], int], include_self: bool) -> int:
+def max_score(graph: dict[tuple[str, str], int], *, include_self: bool) -> int:
     all_people = {pair[0] for pair in graph}
     if include_self:
         all_people.add("Myself")

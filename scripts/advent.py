@@ -26,7 +26,7 @@ def cli() -> None:
 @cli.command()
 @click.option("-l", "--language", type=LanguageType(), multiple=True)
 @click.option("-i", "--info", is_flag=True)
-def build(language: tuple[Language, ...], info: bool) -> None:
+def build(*, language: tuple[Language, ...], info: bool) -> None:
     """
     Build specified languages
     """
@@ -35,7 +35,7 @@ def build(language: tuple[Language, ...], info: bool) -> None:
     build = Build(
         languages=LanguageFactory().resolve(language),
     )
-    run_command(build, info)
+    run_command(build, info=info)
 
 
 @cli.command()
@@ -48,6 +48,7 @@ def build(language: tuple[Language, ...], info: bool) -> None:
 @click.option("-T", "--test", is_flag=True)
 @click.option("-i", "--info", is_flag=True)
 def run(
+    *,
     template: RunName | None,
     year: tuple[int, ...],
     day: tuple[int, ...],
@@ -90,7 +91,7 @@ def run(
         args=["--test"] if test else [],
         save=template in [RunName.DAYS] and len(language) == 0,
     )
-    run_command(runner, info)
+    run_command(runner, info=info)
 
 
 @cli.command()
@@ -100,6 +101,7 @@ def run(
 @click.option("-l", "--language", type=LanguageType(), default="rust")
 @click.option("-i", "--info", is_flag=True)
 def generate(
+    *,
     template: GenerateName | None,
     year: int | None,
     day: int | None,
@@ -123,23 +125,23 @@ def generate(
 
     assert len(days) == 1, f"Can only generate one day at a time found: {len(days)}"
     generator = Generator(day=days[0], language=language)
-    run_command(generator, info)
+    run_command(generator, info=info)
 
 
 @cli.command()
 @click.option("-a", "--archive", is_flag=True)
 @click.option("-i", "--info", is_flag=True)
-def graph(archive: bool, info: bool) -> None:
+def graph(*, archive: bool, info: bool) -> None:
     """
     Creates some fun graphs of runtimes
     """
     from command.graph import Grapher
 
     grapher = Grapher.new(archive=archive)
-    run_command(grapher, info)
+    run_command(grapher, info=info)
 
 
-def run_command(command: Command, info: bool) -> None:
+def run_command(command: Command, *, info: bool) -> None:
     click.echo(json.dumps(command.info(), indent=2)) if info else command.run()
 
 

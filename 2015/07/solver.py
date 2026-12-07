@@ -33,7 +33,7 @@ class Value:
                 return v1 >> int(self.value[2])
         raise Exception(f"No idea how to handle: {self.value}")
 
-    def get_value(self, diagram: dict[str, Self], index: int):
+    def get_value(self, diagram: dict[str, Self], index: int) -> int:
         variable: str = self.value[index]
         if variable in diagram:
             return diagram[variable].evaluate(diagram)

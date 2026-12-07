@@ -7,18 +7,18 @@ from aoc.parser import Parser
 @answer.timer
 def main() -> None:
     lines = Parser().lines()
-    answer.part1(466, count(lines, False))
-    answer.part2(251, count(lines, True))
+    answer.part1(466, count(lines, anagram=False))
+    answer.part2(251, count(lines, anagram=True))
 
 
-def count(lines: list[str], anagram: bool) -> int:
+def count(lines: list[str], *, anagram: bool) -> int:
     result: int = 0
     for line in lines:
-        result += 1 if valid(line.split(), anagram) else 0
+        result += 1 if valid(line.split(), anagram=anagram) else 0
     return result
 
 
-def valid(words: list[str], anagram: bool) -> bool:
+def valid(words: list[str], *, anagram: bool) -> bool:
     frequency: dict[str, int] = defaultdict(int)
     for word in words:
         word = "".join(sorted(word)) if anagram else word

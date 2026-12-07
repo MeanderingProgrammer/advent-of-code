@@ -12,7 +12,7 @@ def neighbors(dimens: int) -> list[list[int]]:
         next: list[list[int]] = []
         for values in result:
             for value in [-1, 0, 1]:
-                next.append(values + [value])
+                next.append([*values, value])
         result = next
     mid = len(result) // 2
     return result[:mid] + result[mid + 1 :]

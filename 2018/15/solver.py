@@ -155,20 +155,20 @@ class Game:
 @answer.timer
 def main() -> None:
     data = Parser().nested_lines()
-    answer.part1(214731, play_game(data, False))
-    answer.part2(53222, play_game(data, True))
+    answer.part1(214731, play_game(data, until_win=False))
+    answer.part2(53222, play_game(data, until_win=True))
 
 
-def play_game(data: list[list[str]], until_win: bool) -> int:
+def play_game(data: list[list[str]], *, until_win: bool) -> int:
     elf_damage = 10 if until_win else 3
     while True:
-        result = get_game(data, elf_damage, until_win).play()
+        result = get_game(data, elf_damage, until_elf_death=until_win).play()
         if result is not None:
             return result
         elf_damage += 1
 
 
-def get_game(data: list[list[str]], elf_damage: int, until_elf_death: bool) -> Game:
+def get_game(data: list[list[str]], elf_damage: int, *, until_elf_death: bool) -> Game:
     return Game(
         open_path=get_open_path(data),
         characters=get_characters(data, elf_damage),

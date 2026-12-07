@@ -48,7 +48,7 @@ class Floor:
     def get(self, point: Point) -> bool:
         return self.floor.get(point, True)
 
-    def count_black(self):
+    def count_black(self) -> int:
         return sum([not tile for tile in self.floor.values()])
 
 

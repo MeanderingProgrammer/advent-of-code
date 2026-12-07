@@ -22,7 +22,7 @@ class DataRange:
             return o.end >= self.start
 
     def join(self, os: list[Self]) -> Self:
-        data_ranges = os + [self]
+        data_ranges = [*os, self]
         starts = [data_range.start for data_range in data_ranges]
         ends = [data_range.end for data_range in data_ranges]
         return type(self)(min(starts), max(ends))

@@ -5,7 +5,7 @@ PATTERN = [0, 1, 0, -1]
 
 
 class Transmission:
-    def __init__(self, raw: str, apply_offset: bool) -> None:
+    def __init__(self, raw: str, *, apply_offset: bool) -> None:
         self.digits: list[int] = [int(value) for value in raw]
         if apply_offset:
             self.digits = self.digits[self.first_n(7) :]
@@ -39,12 +39,12 @@ class Transmission:
 @answer.timer
 def main() -> None:
     data = Parser().string()
-    answer.part1(77038830, apply_fft(data, 1, False))
-    answer.part2(28135104, apply_fft(data, 10_000, True))
+    answer.part1(77038830, apply_fft(data, 1, apply_offset=False))
+    answer.part2(28135104, apply_fft(data, 10_000, apply_offset=True))
 
 
-def apply_fft(data: str, repeats: int, apply_offset: bool) -> int:
-    transmission = Transmission(data * repeats, apply_offset)
+def apply_fft(data: str, repeats: int, *, apply_offset: bool) -> int:
+    transmission = Transmission(data * repeats, apply_offset=apply_offset)
     for _ in range(100):
         if not apply_offset:
             transmission.start()

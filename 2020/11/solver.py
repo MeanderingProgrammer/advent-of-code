@@ -81,11 +81,11 @@ def main() -> None:
         for x, value in enumerate(row):
             chart[(x, y)] = Seat(value)
 
-    answer.part1(2386, run(chart, False))
-    answer.part2(2091, run(chart, True))
+    answer.part1(2386, run(chart, look=False))
+    answer.part2(2091, run(chart, look=True))
 
 
-def run(chart: Grid[Seat], look: bool) -> int:
+def run(chart: Grid[Seat], *, look: bool) -> int:
     previous, current = None, SeatingChart(chart, look)
     while previous != current:
         previous = current

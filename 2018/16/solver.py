@@ -37,7 +37,7 @@ class Instruction:
         return self.instruction[3]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class Parameter:
     register: bool
 
@@ -46,9 +46,9 @@ class Parameter:
 
 
 class Operator:
-    def __init__(self, register: bool, f: Callable[[int, int], int]) -> None:
-        self.v1: Parameter = Parameter(True)
-        self.v2: Parameter = Parameter(register)
+    def __init__(self, *, register: bool, f: Callable[[int, int], int]) -> None:
+        self.v1: Parameter = Parameter(register=True)
+        self.v2: Parameter = Parameter(register=register)
         self.f: Callable[[int, int], int] = f
 
     def process(self, instruction: Instruction, regs: Registers) -> None:
@@ -58,28 +58,28 @@ class Operator:
 
 
 class Add(Operator):
-    def __init__(self, register: bool) -> None:
-        super().__init__(register, lambda x, y: x + y)
+    def __init__(self, *, register: bool) -> None:
+        super().__init__(register=register, f=lambda x, y: x + y)
 
 
 class Mult(Operator):
-    def __init__(self, register: bool) -> None:
-        super().__init__(register, lambda x, y: x * y)
+    def __init__(self, *, register: bool) -> None:
+        super().__init__(register=register, f=lambda x, y: x * y)
 
 
 class And(Operator):
-    def __init__(self, register: bool) -> None:
-        super().__init__(register, lambda x, y: x & y)
+    def __init__(self, *, register: bool) -> None:
+        super().__init__(register=register, f=lambda x, y: x & y)
 
 
 class Or(Operator):
-    def __init__(self, register: bool) -> None:
-        super().__init__(register, lambda x, y: x | y)
+    def __init__(self, *, register: bool) -> None:
+        super().__init__(register=register, f=lambda x, y: x | y)
 
 
 class Set:
-    def __init__(self, register: bool) -> None:
-        self.v1: Parameter = Parameter(register)
+    def __init__(self, *, register: bool) -> None:
+        self.v1: Parameter = Parameter(register=register)
 
     def process(self, instruction: Instruction, regs: Registers) -> None:
         value = self.v1.get(instruction.one(), regs)
@@ -87,9 +87,15 @@ class Set:
 
 
 class Comparison:
-    def __init__(self, reg1: bool, reg2: bool, f: Callable[[int, int], bool]) -> None:
-        self.v1: Parameter = Parameter(reg1)
-        self.v2: Parameter = Parameter(reg2)
+    def __init__(
+        self,
+        *,
+        reg1: bool,
+        reg2: bool,
+        f: Callable[[int, int], bool],
+    ) -> None:
+        self.v1: Parameter = Parameter(register=reg1)
+        self.v2: Parameter = Parameter(register=reg2)
         self.f: Callable[[int, int], bool] = f
 
     def process(self, instruction: Instruction, regs: Registers) -> None:
@@ -100,32 +106,32 @@ class Comparison:
 
 
 class GreaterThan(Comparison):
-    def __init__(self, reg1: bool, reg2: bool) -> None:
-        super().__init__(reg1, reg2, lambda x, y: x > y)
+    def __init__(self, *, reg1: bool, reg2: bool) -> None:
+        super().__init__(reg1=reg1, reg2=reg2, f=lambda x, y: x > y)
 
 
 class Equals(Comparison):
-    def __init__(self, reg1: bool, reg2: bool) -> None:
-        super().__init__(reg1, reg2, lambda x, y: x == y)
+    def __init__(self, *, reg1: bool, reg2: bool) -> None:
+        super().__init__(reg1=reg1, reg2=reg2, f=lambda x, y: x == y)
 
 
 ALL_INSTRUCTIONS = {
-    "addr": Add(True),
-    "addi": Add(False),
-    "mulr": Mult(True),
-    "muli": Mult(False),
-    "banr": And(True),
-    "bani": And(False),
-    "borr": Or(True),
-    "bori": Or(False),
-    "setr": Set(True),
-    "seti": Set(False),
-    "gtir": GreaterThan(False, True),
-    "gtri": GreaterThan(True, False),
-    "gtrr": GreaterThan(True, True),
-    "eqir": Equals(False, True),
-    "eqri": Equals(True, False),
-    "eqrr": Equals(True, True),
+    "addr": Add(register=True),
+    "addi": Add(register=False),
+    "mulr": Mult(register=True),
+    "muli": Mult(register=False),
+    "banr": And(register=True),
+    "bani": And(register=False),
+    "borr": Or(register=True),
+    "bori": Or(register=False),
+    "setr": Set(register=True),
+    "seti": Set(register=False),
+    "gtir": GreaterThan(reg1=False, reg2=True),
+    "gtri": GreaterThan(reg1=True, reg2=False),
+    "gtrr": GreaterThan(reg1=True, reg2=True),
+    "eqir": Equals(reg1=False, reg2=True),
+    "eqri": Equals(reg1=True, reg2=False),
+    "eqrr": Equals(reg1=True, reg2=True),
 }
 
 

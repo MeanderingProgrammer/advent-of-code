@@ -15,7 +15,7 @@ class Search[T]:
     def dfs(self) -> int | None:
         return self.traverse(front=False)
 
-    def traverse(self, front: bool) -> int | None:
+    def traverse(self, *, front: bool) -> int | None:
         queue: list[tuple[int, T]] = [(0, self.start)]
         seen: set[T] = set()
         while len(queue) > 0:

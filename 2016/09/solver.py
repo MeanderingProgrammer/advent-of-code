@@ -8,7 +8,7 @@ from aoc.parser import Parser
 class Compressed:
     compressed: str
 
-    def decompress(self, recursive: bool) -> int:
+    def decompress(self, *, recursive: bool) -> int:
         result: int = 0
         i: int = 0
         while i < len(self.compressed):
@@ -17,7 +17,7 @@ class Compressed:
                 i = end + 1
                 if recursive:
                     section = self.compressed[i : i + length]
-                    section_length = Compressed(section).decompress(recursive)
+                    section_length = Compressed(section).decompress(recursive=recursive)
                 else:
                     section_length = length
                 result += section_length * times
@@ -36,8 +36,8 @@ class Compressed:
 @answer.timer
 def main() -> None:
     compressed = Compressed(Parser().string())
-    answer.part1(102239, compressed.decompress(False))
-    answer.part2(10780403063, compressed.decompress(True))
+    answer.part1(102239, compressed.decompress(recursive=False))
+    answer.part2(10780403063, compressed.decompress(recursive=True))
 
 
 if __name__ == "__main__":

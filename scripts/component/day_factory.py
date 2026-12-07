@@ -1,3 +1,4 @@
+from collections.abc import Container
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -5,7 +6,7 @@ from pojo.day import Day
 
 
 class Everything:
-    def __contains__(self, _) -> bool:
+    def __contains__(self, _: str) -> bool:
         return True
 
 
@@ -30,10 +31,10 @@ class DayFactory:
                 days.append(Day(year, day))
         return sorted(days)
 
-    def valid_years(self):
+    def valid_years(self) -> Container[str]:
         years = [str(year if year > 2_000 else year + 2_000) for year in self.years]
         return years if len(years) > 0 else Everything()
 
-    def valid_days(self):
+    def valid_days(self) -> Container[str]:
         days = [str(day).zfill(2) for day in self.days]
         return days if len(days) > 0 else Everything()

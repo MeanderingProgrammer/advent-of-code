@@ -25,7 +25,7 @@ class BridgeBuilder:
         for end in self.components[start]:
             if (start, end) in bridge or (end, start) in bridge:
                 continue
-            new_bridge = bridge + [(start, end)]
+            new_bridge = [*bridge, (start, end)]
             yield new_bridge
             yield from self.generate(new_bridge)
 

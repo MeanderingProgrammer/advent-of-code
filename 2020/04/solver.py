@@ -74,7 +74,7 @@ class Passport:
                 data[key] = value
         return cls(data)
 
-    def validate(self, run_validation: bool) -> bool:
+    def validate(self, *, run_validation: bool) -> bool:
         for field, validator in FIELD_VALIDATORS.items():
             if field not in self.data:
                 return False
@@ -86,8 +86,12 @@ class Passport:
 @answer.timer
 def main() -> None:
     passports = [Passport.new(group) for group in Parser().line_groups()]
-    answer.part1(200, sum([passport.validate(False) for passport in passports]))
-    answer.part2(116, sum([passport.validate(True) for passport in passports]))
+    answer.part1(
+        200, sum([passport.validate(run_validation=False) for passport in passports])
+    )
+    answer.part2(
+        116, sum([passport.validate(run_validation=True) for passport in passports])
+    )
 
 
 if __name__ == "__main__":

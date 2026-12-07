@@ -43,7 +43,7 @@ class Aunt:
 class Match:
     properties: dict[str, int]
 
-    def does_match(self, aunt: Aunt, calibrate: bool) -> bool:
+    def does_match(self, aunt: Aunt, *, calibrate: bool) -> bool:
         for name, value in self.properties.items():
             aunt_value = aunt.properties.get(name)
             if aunt_value is None:
@@ -64,8 +64,8 @@ def main() -> None:
     groups = Parser().line_groups()
     match = get_match(groups[0])
     aunts = [Aunt.new(line) for line in groups[1]]
-    answer.part1(213, find(match, aunts, False))
-    answer.part2(323, find(match, aunts, True))
+    answer.part1(213, find(match, aunts, calibrate=False))
+    answer.part2(323, find(match, aunts, calibrate=True))
 
 
 def get_match(lines: list[str]) -> Match:
@@ -76,9 +76,9 @@ def get_match(lines: list[str]) -> Match:
     return Match(properties)
 
 
-def find(match: Match, aunts: list[Aunt], calibrate: bool) -> int:
+def find(match: Match, aunts: list[Aunt], *, calibrate: bool) -> int:
     for aunt in aunts:
-        if match.does_match(aunt, calibrate):
+        if match.does_match(aunt, calibrate=calibrate):
             return aunt.id
     raise Exception("Failed")
 

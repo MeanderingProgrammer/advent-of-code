@@ -47,14 +47,14 @@ class Order:
 @answer.timer
 def main() -> None:
     groups = Parser().line_groups()
-    rules = parse_rules(groups[0], True)
-    deps = parse_rules(groups[0], False)
+    rules = parse_rules(groups[0], forward=True)
+    deps = parse_rules(groups[0], forward=False)
     orders = parse_orders(groups[1])
-    answer.part1(5248, sum_middle(rules, deps, orders, False))
-    answer.part2(4507, sum_middle(rules, deps, orders, True))
+    answer.part1(5248, sum_middle(rules, deps, orders, fix=False))
+    answer.part2(4507, sum_middle(rules, deps, orders, fix=True))
 
 
-def parse_rules(lines: list[str], forward: bool) -> Rules:
+def parse_rules(lines: list[str], *, forward: bool) -> Rules:
     rules: Rules = {}
     for line in lines:
         v1, v2 = line.split("|")
@@ -75,7 +75,7 @@ def parse_orders(lines: list[str]) -> list[Order]:
     return orders
 
 
-def sum_middle(rules: Rules, deps: Rules, orders: list[Order], fix: bool) -> int:
+def sum_middle(rules: Rules, deps: Rules, orders: list[Order], *, fix: bool) -> int:
     result: int = 0
     for order in orders:
         valid = order.valid(rules)

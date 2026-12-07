@@ -7,7 +7,7 @@ from aoc.parser import Parser
 
 
 class Amplifier:
-    def __init__(self, memory: list[int], setting: int, pause: bool) -> None:
+    def __init__(self, memory: list[int], setting: int, *, pause: bool) -> None:
         self.computer: Computer[Self] = Computer(bus=self, memory=memory)
         self.inputs: list[int] = [setting]
         self.outputs: list[int] = []
@@ -33,21 +33,21 @@ class Amplifier:
 @answer.timer
 def main() -> None:
     memory = Parser().int_csv()
-    answer.part1(38834, run(memory, [0, 1, 2, 3, 4], False))
-    answer.part2(69113332, run(memory, [5, 6, 7, 8, 9], True))
+    answer.part1(38834, run(memory, [0, 1, 2, 3, 4], pause=False))
+    answer.part2(69113332, run(memory, [5, 6, 7, 8, 9], pause=True))
 
 
-def run(memory: list[int], sequence: list[int], pause: bool) -> int:
+def run(memory: list[int], sequence: list[int], *, pause: bool) -> int:
     result: int = 0
     for possibility in permutations(sequence):
-        value = check(memory, possibility, pause)
+        value = check(memory, possibility, pause=pause)
         result = max(result, value)
     return result
 
 
-def check(memory: list[int], sequence: tuple[int, ...], pause: bool) -> int:
+def check(memory: list[int], sequence: tuple[int, ...], *, pause: bool) -> int:
     amplifiers: list[Amplifier] = [
-        Amplifier(memory.copy(), entry, pause) for entry in sequence
+        Amplifier(memory.copy(), entry, pause=pause) for entry in sequence
     ]
     output, state = 0, True
     while state:

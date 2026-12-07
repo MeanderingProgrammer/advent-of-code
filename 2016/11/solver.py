@@ -129,12 +129,12 @@ def get_end_state(start: State) -> State:
 
 def get_adjacent(state: State) -> list[State]:
     moves = state.floors[state.level].get_moves()
-    adjacent = list(get_legal(state, moves, False))
-    adjacent.extend(get_legal(state, moves, True))
+    adjacent = list(get_legal(state, moves, up=False))
+    adjacent.extend(get_legal(state, moves, up=True))
     return adjacent
 
 
-def get_legal(state: State, moves: list[Floor], up: bool) -> list[State]:
+def get_legal(state: State, moves: list[Floor], *, up: bool) -> list[State]:
     new_level = state.level + 1 if up else state.level - 1
     if new_level < 0 or new_level > 3:
         return []

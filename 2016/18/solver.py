@@ -22,14 +22,14 @@ def next_row(row: list[bool]) -> list[bool]:
     result: list[bool] = []
     for i in range(len(row)):
         element = get_element(
-            row[i - 1] if i > 0 else True,
-            row[i + 1] if i < len(row) - 1 else True,
+            left=row[i - 1] if i > 0 else True,
+            right=row[i + 1] if i < len(row) - 1 else True,
         )
         result.append(element)
     return result
 
 
-def get_element(left: bool, right: bool) -> bool:
+def get_element(*, left: bool, right: bool) -> bool:
     """
     Raw conditions for a TRAP can be summed up as an or of:
     1)  L &  C & ~R

@@ -80,11 +80,11 @@ class Ship:
 @answer.timer
 def main() -> None:
     instructions = [Instruction.new(line) for line in Parser().lines()]
-    answer.part1(362, move_ship(instructions, True))
-    answer.part2(29895, move_ship(instructions, False))
+    answer.part1(362, move_ship(instructions, part1=True))
+    answer.part2(29895, move_ship(instructions, part1=False))
 
 
-def move_ship(instructions: list[Instruction], part1: bool) -> int:
+def move_ship(instructions: list[Instruction], *, part1: bool) -> int:
     ship = Ship(
         commands=PART1 if part1 else PART2,
         point=Position(1, 0) if part1 else Position(10, 1),

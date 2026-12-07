@@ -7,11 +7,11 @@ from aoc.parser import Parser
 @answer.timer
 def main() -> None:
     data = Parser().string()
-    answer.part1(159892596, parse(data, False))
-    answer.part2(92626942, parse(data, True))
+    answer.part1(159892596, parse(data, toggle=False))
+    answer.part2(92626942, parse(data, toggle=True))
 
 
-def parse(data: str, toggle: bool) -> int:
+def parse(data: str, *, toggle: bool) -> int:
     result: int = 0
     enabled: bool = True
     commands = re.findall(r"mul\(\d+,\d+\)|do\(\)|don't\(\)", data)

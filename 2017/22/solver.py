@@ -37,7 +37,7 @@ class Virus:
         self.position = PointHelper.add(self.position, self.directions[0])
 
     @staticmethod
-    def mid(values: set[int]):
+    def mid(values: set[int]) -> int:
         vals = sorted(values)
         return vals[len(vals) // 2]
 

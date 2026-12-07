@@ -33,7 +33,7 @@ INNER: list[list[Point]] = [
 OUTER: list[Point] = neighbors(MIDDLE)
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, kw_only=True)
 class Layout:
     grid: set[Location]
     recursive: bool
@@ -49,7 +49,7 @@ class Layout:
         for location, count in counts.items():
             if count == 1 or (count == 2 and location not in self.grid):
                 next_grid.add(location)
-        return type(self)(next_grid, self.recursive)
+        return type(self)(grid=next_grid, recursive=self.recursive)
 
     def adjacent(self, depth: int, direction: int, adjacent: Point) -> list[Location]:
         if self.recursive and adjacent == MIDDLE:
@@ -78,7 +78,7 @@ def main() -> None:
 
 def part_1(start_grid: set[Location]) -> int:
     seen: list[Layout] = []
-    layout = Layout(start_grid, False)
+    layout = Layout(grid=start_grid, recursive=False)
     while layout not in seen:
         seen.append(layout)
         layout = layout.step()
@@ -86,7 +86,7 @@ def part_1(start_grid: set[Location]) -> int:
 
 
 def part_2(start_grid: set[Location]) -> int:
-    layout = Layout(start_grid, True)
+    layout = Layout(grid=start_grid, recursive=True)
     for _ in range(200):
         layout = layout.step()
     return layout.bugs()

@@ -30,7 +30,7 @@ class GroundReservoir:
 
         down = (point[0], point[1] + 1)
         if self.grid.get(down) != CLAY:
-            if down not in self.flowing and self.in_range(down, False):
+            if down not in self.flowing and self.in_range(down, use_min=False):
                 self.fill(down, DOWN)
             if down not in self.settled:
                 return False
@@ -55,7 +55,7 @@ class GroundReservoir:
         right_condition = direction == RIGHT and right_filled
         return left_condition or right_condition
 
-    def in_range(self, point: Point, use_min: bool = True) -> bool:
+    def in_range(self, point: Point, *, use_min: bool = True) -> bool:
         min_value = self.min_y if use_min else 1
         return point[1] >= min_value and point[1] <= self.max_y
 

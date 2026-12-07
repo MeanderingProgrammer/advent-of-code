@@ -82,7 +82,7 @@ class Battle:
         return assignments
 
     def get_target(self, group: Group, targets: set[int]) -> Group | None:
-        options = self.get_category(not group.is_immune)
+        options = self.get_category(immune=not group.is_immune)
         options = [option for option in options if option.id not in targets]
         options.sort(key=lambda option: group.to_target(option), reverse=True)
         if len(options) == 0:
@@ -91,11 +91,11 @@ class Battle:
             return None if group.calculate_damage(options[0]) == 0 else options[0]
 
     def immune_won(self) -> bool:
-        immune = self.get_category(True)
-        infection = self.get_category(False)
+        immune = self.get_category(immune=True)
+        infection = self.get_category(immune=False)
         return len(immune) > 0 and len(infection) == 0
 
-    def get_category(self, immune: bool) -> list[Group]:
+    def get_category(self, *, immune: bool) -> list[Group]:
         return [group for group in self.groups if group.is_immune == immune]
 
     def winning_units(self) -> int:
@@ -126,7 +126,7 @@ def part_2(groups: list[list[str]]) -> int:
 
 
 def get_battle(groups: list[list[str]], immune_boost: int) -> Battle:
-    def parse_group(id: int, immune: bool, raw: str, boost: int) -> Group:
+    def parse_group(id: int, raw: str, boost: int, *, immune: bool) -> Group:
         traits: dict[str, list[str]] = {}
         match = re.search(r"\((.*)\)", raw)
         # Not all groups have associated traits
@@ -152,9 +152,9 @@ def get_battle(groups: list[list[str]], immune_boost: int) -> Battle:
 
     result: list[Group] = []
     for value in groups[0][1:]:
-        result.append(parse_group(len(result), True, value, immune_boost))
+        result.append(parse_group(len(result), value, immune_boost, immune=True))
     for value in groups[1][1:]:
-        result.append(parse_group(len(result), False, value, 0))
+        result.append(parse_group(len(result), value, 0, immune=False))
     return Battle(result)
 
 

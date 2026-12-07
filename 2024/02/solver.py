@@ -8,7 +8,7 @@ from aoc.parser import Parser
 class Report:
     levels: list[int]
 
-    def safe(self, tolerant: bool) -> bool:
+    def safe(self, *, tolerant: bool) -> bool:
         index = self.check(None)
         if index is None:
             return True
@@ -36,16 +36,16 @@ class Report:
 def main() -> None:
     lines = Parser().lines()
     reports = [parse_report(line) for line in lines]
-    answer.part1(402, count_safe(reports, False))
-    answer.part2(455, count_safe(reports, True))
+    answer.part1(402, count_safe(reports, tolerant=False))
+    answer.part2(455, count_safe(reports, tolerant=True))
 
 
 def parse_report(line: str) -> Report:
     return Report([int(v) for v in line.split()])
 
 
-def count_safe(reports: list[Report], tolerant: bool) -> int:
-    return sum([report.safe(tolerant) for report in reports])
+def count_safe(reports: list[Report], *, tolerant: bool) -> int:
+    return sum([report.safe(tolerant=tolerant) for report in reports])
 
 
 if __name__ == "__main__":

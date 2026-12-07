@@ -46,11 +46,11 @@ class Animator:
 @answer.timer
 def main() -> None:
     grid = Parser().grid()
-    answer.part1(1061, run(grid, False))
-    answer.part2(1006, run(grid, True))
+    answer.part1(1061, run(grid, force_corners=False))
+    answer.part2(1006, run(grid, force_corners=True))
 
 
-def run(grid: Grid[str], force_corners: bool) -> int:
+def run(grid: Grid[str], *, force_corners: bool) -> int:
     on = points_on(grid)
     xs, ys = GridHelper.xs(grid), GridHelper.ys(grid)
     animator = Animator(

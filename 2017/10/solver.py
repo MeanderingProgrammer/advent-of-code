@@ -49,7 +49,7 @@ def main() -> None:
     data = Parser().string()
     knot = run_knot(list(map(int, data.split(","))), 1)
     answer.part1(38415, knot.score())
-    knot = run_knot(list(map(ord, data)) + [17, 31, 73, 47, 23], 64)
+    knot = run_knot([*list(map(ord, data)), 17, 31, 73, 47, 23], 64)
     answer.part2("9de8846431eef262be78f590e39a4848", knot.hash())
 
 

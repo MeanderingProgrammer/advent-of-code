@@ -13,7 +13,7 @@ class Part:
     end: int
     adjacent: set[Point] = field(default_factory=set)
 
-    def is_in(self, locations: set[Point]):
+    def is_in(self, locations: set[Point]) -> bool:
         return len(self.get_adjacent().intersection(locations)) > 0
 
     def get_adjacent(self) -> set[Point]:

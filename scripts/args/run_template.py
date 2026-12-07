@@ -45,7 +45,9 @@ class RunTemplate:
     @staticmethod
     def changed() -> list[Day]:
         candidates: set[Path] = set()
-        modified = Executor(False).run(["git", "diff", "--name-only", "--staged"])
+        modified = Executor(output=False).run(
+            ["git", "diff", "--name-only", "--staged"]
+        )
         for line in modified.splitlines():
             path = Path(*Path(line).parts[:2])
             candidates.add(path)

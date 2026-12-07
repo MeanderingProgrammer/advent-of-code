@@ -15,7 +15,7 @@ class Grapher:
     saver: FigureSaver
 
     @classmethod
-    def new(cls, archive: bool) -> Self:
+    def new(cls, *, archive: bool) -> Self:
         now = datetime.now().strftime("%Y-%m-%d-%H-%M-%S")
         return cls(FigureSaver(archive, now))
 

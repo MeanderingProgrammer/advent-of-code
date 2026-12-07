@@ -66,11 +66,11 @@ class Word:
 @answer.timer
 def main() -> None:
     words = [Word(line) for line in Parser().lines()]
-    answer.part1(238, total_nice_words(words, False))
-    answer.part2(69, total_nice_words(words, True))
+    answer.part1(238, total_nice_words(words, new_rules=False))
+    answer.part2(69, total_nice_words(words, new_rules=True))
 
 
-def total_nice_words(words: list[Word], new_rules: bool) -> int:
+def total_nice_words(words: list[Word], *, new_rules: bool) -> int:
     result = 0
     for word in words:
         is_nice = word.nice_2() if new_rules else word.nice_1()

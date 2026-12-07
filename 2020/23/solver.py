@@ -8,7 +8,7 @@ class Cups:
         self.low: int = min(values)
         self.high: int = max(values)
         # Mapping from current cup to one immediately following it
-        self.cups: dict[int, int] = dict(zip(values, values[1:] + [values[0]]))
+        self.cups: dict[int, int] = dict(zip(values, [*values[1:], values[0]]))
 
     def move(self) -> None:
         aside = [self.cups[self.current]]

@@ -8,11 +8,11 @@ from aoc.parser import Parser
 @answer.timer
 def main() -> None:
     num_elves = Parser().integer()
-    answer.part1(1834903, solve_by_pattern(num_elves, True))
-    answer.part2(1420280, solve_by_pattern(num_elves, False))
+    answer.part1(1834903, solve_by_pattern(num_elves, increment=True))
+    answer.part2(1420280, solve_by_pattern(num_elves, increment=False))
 
 
-def solve_by_pattern(num_elves: int, increment: bool) -> int:
+def solve_by_pattern(num_elves: int, *, increment: bool) -> int:
     winning_elve = 1
     for i in range(1, num_elves + 1):
         winning_elve += 1
@@ -36,12 +36,12 @@ def get_patterns() -> None:
     run_for_pattern(location_v2)
 
 
-def run_for_pattern(location: Callable[[int], int]):
+def run_for_pattern(location: Callable[[int], int]) -> None:
     for i in range(1, 100):
         print(i, run_with_n(location, i))
 
 
-def run_with_n(location: Callable[[int], int], n: int):
+def run_with_n(location: Callable[[int], int], n: int) -> int:
     elves, elves_left = get_start_state(n)
     while elves_left > 1:
         del elves[location(elves_left)]

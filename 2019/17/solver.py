@@ -202,7 +202,7 @@ def main() -> None:
 
 
 def total_alignment(memory: list[int], droid: VacuumDroid) -> int:
-    run_droid(memory, droid, False)
+    run_droid(memory, droid, prompt=False)
     intersections = droid.get_intersections()
     return sum([point[0] * point[1] for point in intersections])
 
@@ -210,11 +210,11 @@ def total_alignment(memory: list[int], droid: VacuumDroid) -> int:
 def dust_collected(memory: list[int], droid: VacuumDroid) -> int | None:
     droid.create_path()
     droid.running = True
-    run_droid(memory, droid, True)
+    run_droid(memory, droid, prompt=True)
     return droid.value
 
 
-def run_droid(memory: list[int], droid: VacuumDroid, prompt: bool) -> None:
+def run_droid(memory: list[int], droid: VacuumDroid, *, prompt: bool) -> None:
     memory = memory.copy()
     memory[0] = 2 if prompt else memory[0]
     Computer(bus=droid, memory=memory).run()
