@@ -87,7 +87,7 @@ class Runner:
         overall_runtime = time.time() - start
 
         slow = list(filter(lambda runtime: runtime.runtime > self.slow, runtimes))
-        previous = History("all").load(False)
+        previous = History("all").load(required=False)
         Displayer("all", runtimes, previous).display()
         Displayer("slow", slow, previous).display()
 

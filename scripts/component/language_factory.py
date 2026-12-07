@@ -12,7 +12,7 @@ from language.zig import Zig
 
 
 class LanguageFactory:
-    def __init__(self):
+    def __init__(self) -> None:
         languages: list[Language] = [
             Elixir(),
             Go(),

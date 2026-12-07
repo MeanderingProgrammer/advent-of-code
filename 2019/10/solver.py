@@ -29,7 +29,7 @@ class Point:
 
 
 class Grid:
-    def __init__(self, data: list[str]):
+    def __init__(self, data: list[str]) -> None:
         self.asteroids: list[Point] = []
         for y, row in enumerate(data):
             for x, value in enumerate(row):

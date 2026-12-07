@@ -23,8 +23,8 @@ class Rust:
 
     def run(self, day: Day, args: list[str]) -> list[str]:
         binary = Rust.binary(day)
-        args = [] if len(args) == 0 else ["--"] + args
-        return ["cargo", "run", "-rq", "--bin", binary] + args
+        args = [] if len(args) == 0 else ["--", *args]
+        return ["cargo", "run", "-rq", "--bin", binary, *args]
 
     def setup(self, day: Day) -> None:
         config = tomlkit.table()

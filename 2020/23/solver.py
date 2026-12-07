@@ -3,7 +3,7 @@ from aoc.parser import Parser
 
 
 class Cups:
-    def __init__(self, values: list[int]):
+    def __init__(self, values: list[int]) -> None:
         self.current: int = values[0]
         self.low: int = min(values)
         self.high: int = max(values)

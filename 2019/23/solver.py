@@ -13,7 +13,7 @@ class Packet:
 
 
 class Network:
-    def __init__(self, memory: list[int]):
+    def __init__(self, memory: list[int]) -> None:
         self.nat: Packet | None = None
         self.network: list[Node] = [
             Node(Computer(bus=NodeBus(network=self, packets=[i]), memory=memory.copy()))
@@ -75,8 +75,7 @@ class NodeBus:
         if len(self.packets) == 0:
             self.running = False
             return -1
-        else:
-            return self.packets.pop(0)
+        return self.packets.pop(0)
 
     def add_output(self, value: int) -> None:
         self.buffer.append(value)

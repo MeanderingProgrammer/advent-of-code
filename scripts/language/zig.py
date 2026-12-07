@@ -20,8 +20,8 @@ class Zig:
 
     def run(self, day: Day, args: list[str]) -> list[str]:
         binary = f"{day.year}_{day.day}"
-        args = [] if len(args) == 0 else ["--"] + args
-        return ["zig", "build", "-Doptimize=fast", binary] + args
+        args = [] if len(args) == 0 else ["--", *args]
+        return ["zig", "build", "-Doptimize=fast", binary, *args]
 
     def setup(self, day: Day) -> None:
         path = Path("build.zig")

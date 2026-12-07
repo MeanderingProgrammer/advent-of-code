@@ -46,7 +46,7 @@ class Parameter:
 
 
 class Operator:
-    def __init__(self, register: bool, f: Callable[[int, int], int]):
+    def __init__(self, register: bool, f: Callable[[int, int], int]) -> None:
         self.v1: Parameter = Parameter(True)
         self.v2: Parameter = Parameter(register)
         self.f: Callable[[int, int], int] = f
@@ -58,27 +58,27 @@ class Operator:
 
 
 class Add(Operator):
-    def __init__(self, register: bool):
+    def __init__(self, register: bool) -> None:
         super().__init__(register, lambda x, y: x + y)
 
 
 class Mult(Operator):
-    def __init__(self, register: bool):
+    def __init__(self, register: bool) -> None:
         super().__init__(register, lambda x, y: x * y)
 
 
 class And(Operator):
-    def __init__(self, register: bool):
+    def __init__(self, register: bool) -> None:
         super().__init__(register, lambda x, y: x & y)
 
 
 class Or(Operator):
-    def __init__(self, register: bool):
+    def __init__(self, register: bool) -> None:
         super().__init__(register, lambda x, y: x | y)
 
 
 class Set:
-    def __init__(self, register: bool):
+    def __init__(self, register: bool) -> None:
         self.v1: Parameter = Parameter(register)
 
     def process(self, instruction: Instruction, regs: Registers) -> None:
@@ -87,7 +87,7 @@ class Set:
 
 
 class Comparison:
-    def __init__(self, reg1: bool, reg2: bool, f: Callable[[int, int], bool]):
+    def __init__(self, reg1: bool, reg2: bool, f: Callable[[int, int], bool]) -> None:
         self.v1: Parameter = Parameter(reg1)
         self.v2: Parameter = Parameter(reg2)
         self.f: Callable[[int, int], bool] = f
@@ -100,12 +100,12 @@ class Comparison:
 
 
 class GreaterThan(Comparison):
-    def __init__(self, reg1: bool, reg2: bool):
+    def __init__(self, reg1: bool, reg2: bool) -> None:
         super().__init__(reg1, reg2, lambda x, y: x > y)
 
 
 class Equals(Comparison):
-    def __init__(self, reg1: bool, reg2: bool):
+    def __init__(self, reg1: bool, reg2: bool) -> None:
         super().__init__(reg1, reg2, lambda x, y: x == y)
 
 

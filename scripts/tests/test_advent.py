@@ -5,9 +5,9 @@ from advent import run
 
 def test_run_intcode() -> None:
     days: list[str] = []
-    for day in [2] + list(range(5, 26, 2)):
+    for day in [2, *list(range(5, 26, 2))]:
         days.extend(["-d", str(day)])
-    run_script(["-y", "19"] + days)
+    run_script(["-y", "19", *days])
 
 
 def test_run_go_batches() -> None:

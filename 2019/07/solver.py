@@ -7,7 +7,7 @@ from aoc.parser import Parser
 
 
 class Amplifier:
-    def __init__(self, memory: list[int], setting: int, pause: bool):
+    def __init__(self, memory: list[int], setting: int, pause: bool) -> None:
         self.computer: Computer[Self] = Computer(bus=self, memory=memory)
         self.inputs: list[int] = [setting]
         self.outputs: list[int] = []

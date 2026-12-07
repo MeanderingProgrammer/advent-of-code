@@ -38,7 +38,7 @@ class RunTemplate:
     @staticmethod
     def slow() -> list[Day]:
         days: set[Day] = set()
-        for runtime in History("slow").load(True):
+        for runtime in History("slow").load(required=True):
             days.add(runtime.day)
         return sorted(days)
 

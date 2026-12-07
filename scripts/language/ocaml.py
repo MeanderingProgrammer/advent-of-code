@@ -22,7 +22,7 @@ class Ocaml:
 
     def run(self, day: Day, args: list[str]) -> list[str]:
         binary = Ocaml.binary(day)
-        return ["dune", "exec", "--profile", "release", "--", binary] + args
+        return ["dune", "exec", "--profile", "release", "--", binary, *args]
 
     def setup(self, day: Day) -> None:
         binary = Ocaml.binary(day)

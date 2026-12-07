@@ -18,13 +18,13 @@ class History:
         content = json.dumps(values)
         self.path().write_text(content)
 
-    def load(self, fail: bool) -> list[RuntimeInfo]:
+    def load(self, *, required: bool) -> list[RuntimeInfo]:
         path = self.path()
 
         if not path.is_file():
-            if fail:
+            if required:
                 raise Exception(f"Runtimes were never determined: {self.name}")
-            # return empty list if caller does not want to fail on missing data
+            # return empty list if caller does not require data
             return []
 
         runtimes: list[RuntimeInfo] = []

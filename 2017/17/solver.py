@@ -5,7 +5,7 @@ from aoc.parser import Parser
 
 
 class Lock:
-    def __init__(self, steps: int):
+    def __init__(self, steps: int) -> None:
         self.q: deque[int] = deque()
         self.steps: int = steps
 

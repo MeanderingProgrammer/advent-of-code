@@ -4,7 +4,7 @@ from aoc.parser import Parser
 
 
 class JumpDroid:
-    def __init__(self, actions: list[str]):
+    def __init__(self, actions: list[str]) -> None:
         program: list[str] = []
         for action in actions:
             program.extend([value for value in action])

@@ -87,7 +87,8 @@ class Generator:
                 Generator.create_empty(sample)
                 Executor().call(["git", "add", "."], repo)
                 Executor().call(
-                    ["git", "commit", "-m", f"Add input for {self.day.dir()}"], repo
+                    ["git", "commit", "-m", f"Add input for {self.day.dir()}"],
+                    repo,
                 )
                 Executor().call(["git", "push"], repo)
 

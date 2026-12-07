@@ -7,7 +7,7 @@ from aoc.parser import Parser
 
 
 class Computer:
-    def __init__(self, id: int, instructions: list[Instruction]):
+    def __init__(self, id: int, instructions: list[Instruction]) -> None:
         self.regs: dict[str, int] = defaultdict(int)
         self.regs["p"] = id
         self.ip: int = 0
@@ -34,8 +34,7 @@ class Computer:
     def to_value(self, arg: str) -> int:
         if arg >= "a" and arg <= "z":
             return self.regs[arg]
-        else:
-            return int(arg)
+        return int(arg)
 
     def send(self, value: int) -> None:
         self.sent += 1
@@ -48,8 +47,7 @@ class Computer:
     def get(self) -> int | None:
         if len(self.q) == 0:
             return None
-        else:
-            return self.q.popleft()
+        return self.q.popleft()
 
 
 @dataclass(frozen=True)
@@ -61,33 +59,30 @@ class Instruction:
         if self.op == "snd":
             comp.send(comp.to_value(self.args[0]))
             return 1
-        elif self.op == "set":
+        if self.op == "set":
             comp.regs[self.args[0]] = comp.to_value(self.args[1])
             return 1
-        elif self.op == "add":
+        if self.op == "add":
             comp.regs[self.args[0]] += comp.to_value(self.args[1])
             return 1
-        elif self.op == "mul":
+        if self.op == "mul":
             comp.regs[self.args[0]] *= comp.to_value(self.args[1])
             return 1
-        elif self.op == "mod":
+        if self.op == "mod":
             comp.regs[self.args[0]] %= comp.to_value(self.args[1])
             return 1
-        elif self.op == "rcv":
+        if self.op == "rcv":
             value = comp.get()
             if value is None:
                 comp.waiting = True
                 return 0
-            else:
-                comp.regs[self.args[0]] = value
-                return 1
-        elif self.op == "jgz":
+            comp.regs[self.args[0]] = value
+            return 1
+        if self.op == "jgz":
             if comp.to_value(self.args[0]) > 0:
                 return comp.to_value(self.args[1])
-            else:
-                return 1
-        else:
-            raise Exception(f"Unknown operation: {self.op}")
+            return 1
+        raise Exception(f"Unknown operation: {self.op}")
 
 
 @answer.timer

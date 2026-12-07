@@ -3,7 +3,7 @@ from aoc.parser import Parser
 
 
 class Group:
-    def __init__(self, group: str):
+    def __init__(self, group: str) -> None:
         group = Group.remove_special(group)
         group, garbage_removed = Group.remove_garbage(group)
         self.group: str = group

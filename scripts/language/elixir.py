@@ -18,7 +18,7 @@ class Elixir:
         return []
 
     def run(self, day: Day, args: list[str]) -> list[str]:
-        return ["mix", "solve", day.year, day.day] + args
+        return ["mix", "solve", day.year, day.day, *args]
 
     def setup(self, day: Day) -> None:
         module = f"Y{day.year}.D{day.day}"

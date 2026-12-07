@@ -5,7 +5,7 @@ from aoc.parser import Parser
 
 
 class Node:
-    def __init__(self, values: list[int]):
+    def __init__(self, values: list[int]) -> None:
         num_children: int = values[0]
         num_metadata: int = values[1]
         values = values[2:]
@@ -20,7 +20,7 @@ class Node:
 
     def sum_metadata(self) -> int:
         return sum(self.metadata) + sum(
-            [child.sum_metadata() for child in self.children]
+            [child.sum_metadata() for child in self.children],
         )
 
     def value(self) -> int:

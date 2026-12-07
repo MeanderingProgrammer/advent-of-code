@@ -22,7 +22,7 @@ class Python:
 
     def run(self, day: Day, args: list[str]) -> list[str]:
         solution = day.dir() / self.file
-        return ["python", str(solution)] + args
+        return ["python", str(solution), *args]
 
     def setup(self, day: Day) -> None:
         # no additional setup

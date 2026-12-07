@@ -20,7 +20,7 @@ class Java:
     def run(self, day: Day, args: list[str]) -> list[str]:
         task = Java.task(day)
         args = [] if len(args) == 0 else [f'--args="{" ".join(args)}"']
-        return ["./gradlew", f":{task}:run", "-q"] + args
+        return ["./gradlew", f":{task}:run", "-q", *args]
 
     def setup(self, day: Day) -> None:
         with open("settings.gradle.kts", "a") as f:

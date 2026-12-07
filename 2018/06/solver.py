@@ -6,7 +6,7 @@ from aoc.point import Point, PointHelper
 
 
 class PointGrid:
-    def __init__(self, points: list[Point]):
+    def __init__(self, points: list[Point]) -> None:
         xs = [point[0] for point in points]
         self.x_bounds: tuple[int, int] = min(xs), max(xs)
 

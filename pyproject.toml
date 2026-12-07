@@ -18,4 +18,18 @@ environment = { extra-paths = ["lib/python/src"] }
 src = ["scripts"]
 
 [tool.ruff.lint]
-ignore = ["TRY002"]
+select = ["ALL"]
+ignore = [
+  "CPY",
+  "D",
+  "EM",
+  "INP",
+  "PLR09",
+  "PLR2004",
+  "S101",
+  "SIM300",
+  "T20",
+  "TC",
+  "TRY002",
+  "TRY003",
+]

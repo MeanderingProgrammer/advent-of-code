@@ -24,7 +24,7 @@ class Grapher:
 
     def run(self) -> None:
         plt.style.use("ggplot")
-        runtimes = History("all").load(True)
+        runtimes = History("all").load(required=True)
         runtimes = pd.DataFrame([runtime.as_dict() for runtime in runtimes])
         self.create_graphs(runtimes)
 

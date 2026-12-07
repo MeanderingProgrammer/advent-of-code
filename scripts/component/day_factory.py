@@ -24,7 +24,7 @@ class DayFactory:
         valid_days = self.valid_days()
 
         days: list[Day] = []
-        for solution_directory in Path(".").glob("2*/*"):
+        for solution_directory in Path().glob("2*/*"):
             year, day = solution_directory.parts
             if year in valid_years and day in valid_days:
                 days.append(Day(year, day))

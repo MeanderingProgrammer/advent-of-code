@@ -8,7 +8,7 @@ from aoc.point import Point
 
 
 class Tile:
-    def __init__(self, id: int, data: list[str]):
+    def __init__(self, id: int, data: list[str]) -> None:
         self.id: int = id
         self.data: list[str] = data
         self.edges: list[str] = [
@@ -140,7 +140,7 @@ class Puzzle:
 
 
 class Search:
-    def __init__(self, image: list[str]):
+    def __init__(self, image: list[str]) -> None:
         self.dimensions: tuple[int, int] = (len(image[0]), len(image))
         self.points: list[Point] = Search.get_positive_points(image)
 

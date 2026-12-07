@@ -7,18 +7,18 @@ MOVEMENTS: dict[str, int] = {"left": -1, "right": 1}
 
 
 class Rule:
-    def __init__(self, raw: list[str]):
+    def __init__(self, raw: list[str]) -> None:
         self.write: int = int(Rule.get_last(raw[0]))
         self.move: int = MOVEMENTS[self.get_last(raw[1])]
         self.next_state: str = Rule.get_last(raw[2])
 
     @staticmethod
     def get_last(raw: str) -> str:
-        return raw.split()[-1][:-1]
+        return raw.rsplit(maxsplit=1)[-1][:-1]
 
 
 class Conditional:
-    def __init__(self, raw: list[str]):
+    def __init__(self, raw: list[str]) -> None:
         self.conditions: dict[int, Rule] = {}
         for i in range(0, len(raw), 4):
             self.conditions[Conditional.get_value(raw[i])] = Rule(raw[i + 1 : i + 4])
@@ -28,7 +28,7 @@ class Conditional:
 
     @staticmethod
     def get_value(raw: str) -> int:
-        return int(raw.split()[-1][:-1])
+        return int(raw.rsplit(maxsplit=1)[-1][:-1])
 
 
 @dataclass
@@ -77,7 +77,7 @@ def get_state(raw: list[str]) -> tuple[str, int]:
 
 
 def get_name(raw: str) -> str:
-    return raw.split()[-1][:-1]
+    return raw.rsplit(maxsplit=1)[-1][:-1]
 
 
 if __name__ == "__main__":

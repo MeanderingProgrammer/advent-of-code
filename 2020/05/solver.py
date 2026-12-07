@@ -3,7 +3,7 @@ from aoc.parser import Parser
 
 
 class BoardingPass:
-    def __init__(self, identifier: str):
+    def __init__(self, identifier: str) -> None:
         self.row: int = int(identifier[:7].replace("B", "1").replace("F", "0"), 2)
         self.seat: int = int(identifier[7:].replace("R", "1").replace("L", "0"), 2)
 

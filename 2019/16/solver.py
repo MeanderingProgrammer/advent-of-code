@@ -5,7 +5,7 @@ PATTERN = [0, 1, 0, -1]
 
 
 class Transmission:
-    def __init__(self, raw: str, apply_offset: bool):
+    def __init__(self, raw: str, apply_offset: bool) -> None:
         self.digits: list[int] = [int(value) for value in raw]
         if apply_offset:
             self.digits = self.digits[self.first_n(7) :]

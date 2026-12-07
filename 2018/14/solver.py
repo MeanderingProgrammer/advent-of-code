@@ -3,7 +3,7 @@ from aoc.parser import Parser
 
 
 class Recipes:
-    def __init__(self, goal: int):
+    def __init__(self, goal: int) -> None:
         self.scores: list[int] = [3, 7]
         self.elf_1: int = 0
         self.elf_2: int = 1
