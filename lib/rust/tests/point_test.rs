@@ -6,6 +6,7 @@ use std::str::FromStr;
 fn test_str() {
     let point = Point::new(17, -5);
     assert_eq!(Ok(point.clone()), "17,-5".parse());
+    assert_eq!(Ok(point.clone()), "+17,-5".parse());
     assert_eq!(Ok(point.clone()), " 17 , -5 ".parse());
     assert_eq!(Ok(point.clone()), "<17 , -5>".parse());
     assert_eq!(Ok(point.clone()), "<x=17 , y=-5>".parse());
@@ -18,6 +19,7 @@ fn test_str() {
 fn test_str_3d() {
     let point = Point3d::new(-1, 0, 102);
     assert_eq!(Ok(point.clone()), "-1,0,102".parse());
+    assert_eq!(Ok(point.clone()), "-1,+0,+102".parse());
     assert_eq!(Ok(point.clone()), " -1, 0, 102 ".parse());
     assert_eq!(Ok(point.clone()), "<-1, 0, 102>".parse());
     assert_eq!(Ok(point.clone()), "<x=-1, y=0, z=102>".parse());

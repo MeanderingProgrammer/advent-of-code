@@ -4,6 +4,7 @@ mod collections;
 mod grid;
 mod ids;
 mod iter;
+mod matrix;
 mod md5;
 mod point;
 mod queue;

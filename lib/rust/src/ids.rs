@@ -19,4 +19,20 @@ where
     pub fn get(&self, key: &K) -> usize {
         *self.values.get(key).unwrap()
     }
+
+    pub fn from(&self, id: usize) -> K {
+        self.values
+            .iter()
+            .find(|(_, value)| **value == id)
+            .map(|(key, _)| key.clone())
+            .unwrap()
+    }
+
+    pub fn len(&self) -> usize {
+        self.values.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.values.is_empty()
+    }
 }
