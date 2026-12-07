@@ -16,7 +16,7 @@ defmodule Machine do
       |> String.graphemes()
       |> Enum.map(&(&1 == "#"))
 
-    # {1,2} | [1, 2]
+    # "{1,2}" | [1, 2]
     joltage = csv(joltage)
 
     # ["(1)", "(1,2)", "(2)"] | [[1], [1, 2], [2]]

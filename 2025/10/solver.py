@@ -19,7 +19,7 @@ class Machine:
         parts = s.split()
         # "[.#]" | [false, true]
         diagram = [ch == "#" for ch in parts.pop(0)[1:-1]]
-        # {1,2} | [1, 2]
+        # "{1,2}" | [1, 2]
         joltage = Machine.csv(parts.pop())
         # ["(1)", "(1,2)", "(2)"] | [[1], [1, 2], [2]]
         buttons = [Machine.csv(button) for button in parts]
