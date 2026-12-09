@@ -139,6 +139,12 @@ impl<T: Clone> Grid<T> {
     }
 }
 
+impl<T: Clone + Default> Grid<T> {
+    pub fn get_or_default(&self, point: &Point) -> T {
+        self.get(point).cloned().unwrap_or_default()
+    }
+}
+
 impl<T: ToString> fmt::Display for Grid<T> {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         let value = if self.grid.is_empty() {
