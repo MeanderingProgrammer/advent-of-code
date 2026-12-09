@@ -3,7 +3,7 @@ use std::str::FromStr;
 
 #[derive(Debug)]
 struct Password {
-    value: Vec<char>,
+    seed: Vec<char>,
 }
 
 impl FromStr for Password {
@@ -11,24 +11,24 @@ impl FromStr for Password {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let seed: String = Str::nth(s, ' ', 1);
-        let value = seed.chars().collect();
-        Ok(Self { value })
+        let seed = seed.chars().collect();
+        Ok(Self { seed })
     }
 }
 
 impl Password {
-    fn next(&mut self, n: usize) {
-        for i in (n - 1..n - 1 + n).rev() {
-            self.value.push(self.value[i]);
-        }
-    }
-
     fn get(&self, start: usize, length: usize) -> String {
-        self.value[start - 1..start - 1 + length].iter().collect()
+        (start..start + length).map(|i| self.get_char(i)).collect()
     }
 
-    fn len(&self) -> usize {
-        self.value.len()
+    fn get_char(&self, mut n: usize) -> char {
+        while n > self.seed.len() {
+            n -= self.seed.len();
+            let size = (2.0 * n as f64).sqrt().round() as usize;
+            let end = size * (size + 1) / 2;
+            n = end - n + size;
+        }
+        self.seed[n - 1]
     }
 }
 
@@ -39,16 +39,11 @@ fn main() {
 fn solution() {
     let lines = Reader::default().lines::<String>();
 
-    let mut password: Password = lines[0].parse().unwrap();
+    let password: Password = lines[0].parse().unwrap();
     let start: usize = Str::nth(&lines[1], ' ', 2);
     let length: usize = Str::nth(&lines[2], ' ', 2);
-
-    let mut n = 1;
-    while password.len() < (start + length) {
-        password.next(n);
-        n += 1;
-    }
+    let offset: usize = 100000000000000;
 
     answer::part1("wsqgsvgdwsvmtdws", &password.get(start, length));
-    answer::part2(1, 1);
+    answer::part2("qgmtddgvmtdwsqgm", &password.get(start + offset, length));
 }
