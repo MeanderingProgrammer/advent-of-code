@@ -1,10 +1,7 @@
 use aoc::prelude::*;
 
-#[derive(Debug, Clone, Default, PartialEq)]
-enum Tile {
-    #[default]
-    Obstruction,
-    Damaged,
+#[derive(Debug, Clone)]
+enum Pipe {
     Vertical,
     Horizontal,
     BelowRight,
@@ -13,27 +10,9 @@ enum Tile {
     AboveLeft,
 }
 
-impl FromChar for Tile {
-    fn from_char(ch: char) -> Option<Self> {
-        match ch {
-            '#' => Some(Self::Obstruction),
-            '.' => Some(Self::Damaged),
-            '|' => Some(Self::Vertical),
-            '-' => Some(Self::Horizontal),
-            'F' => Some(Self::BelowRight),
-            '7' => Some(Self::BelowLeft),
-            'L' => Some(Self::AboveRight),
-            'J' => Some(Self::AboveLeft),
-            _ => None,
-        }
-    }
-}
-
-impl std::fmt::Display for Tile {
+impl std::fmt::Display for Pipe {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let ch = match self {
-            Self::Obstruction => '#',
-            Self::Damaged => '.',
             Self::Vertical => '|',
             Self::Horizontal => '-',
             Self::BelowRight => 'F',
@@ -45,55 +24,138 @@ impl std::fmt::Display for Tile {
     }
 }
 
-impl Tile {
-    fn print_time(&self) -> Option<usize> {
+impl Pipe {
+    fn print_time(&self) -> usize {
         match self {
-            Self::Vertical => Some(2),
-            Self::Horizontal => Some(3),
-            Self::BelowRight => Some(5),
-            Self::BelowLeft => Some(7),
-            Self::AboveRight => Some(11),
-            Self::AboveLeft => Some(13),
+            Self::Vertical => 2,
+            Self::Horizontal => 3,
+            Self::BelowRight => 5,
+            Self::BelowLeft => 7,
+            Self::AboveRight => 11,
+            Self::AboveLeft => 13,
+        }
+    }
+
+    fn directions(&self) -> &[Direction] {
+        match self {
+            Self::Vertical => &[Direction::Up, Direction::Down],
+            Self::Horizontal => &[Direction::Right, Direction::Left],
+            Self::BelowRight => &[Direction::Down, Direction::Right],
+            Self::BelowLeft => &[Direction::Down, Direction::Left],
+            Self::AboveRight => &[Direction::Up, Direction::Right],
+            Self::AboveLeft => &[Direction::Up, Direction::Left],
+        }
+    }
+}
+
+#[derive(Debug, Clone, Default)]
+struct Tile {
+    candidates: Vec<Pipe>,
+}
+
+impl FromChar for Tile {
+    fn from_char(ch: char) -> Option<Self> {
+        let candidates = match ch {
+            '#' => vec![],
+            '.' => vec![
+                Pipe::Vertical,
+                Pipe::Horizontal,
+                Pipe::BelowRight,
+                Pipe::BelowLeft,
+                Pipe::AboveRight,
+                Pipe::AboveLeft,
+            ],
+            '|' => vec![Pipe::Vertical],
+            '-' => vec![Pipe::Horizontal],
+            'F' => vec![Pipe::BelowRight],
+            '7' => vec![Pipe::BelowLeft],
+            'L' => vec![Pipe::AboveRight],
+            'J' => vec![Pipe::AboveLeft],
+            _ => return None,
+        };
+        Some(Self { candidates })
+    }
+}
+
+impl std::fmt::Display for Tile {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self.candidates.as_slice() {
+            [] => write!(f, "#"),
+            [pipe] => write!(f, "{pipe}"),
+            _ => write!(f, "."),
+        }
+    }
+}
+
+impl Tile {
+    fn obstruction(&self) -> bool {
+        self.candidates.is_empty()
+    }
+
+    fn damaged(&self) -> bool {
+        self.candidates.len() > 1
+    }
+
+    fn resolved(&self) -> bool {
+        self.candidates.len() == 1
+    }
+
+    fn print_time(&self) -> Option<usize> {
+        match self.candidates.as_slice() {
+            [pipe] => Some(pipe.print_time()),
             _ => None,
         }
     }
 
-    fn resolve(above: Self, below: Self, right: Self, left: Self) -> Option<Self> {
-        let above_connected = matches!(above, Self::Vertical | Self::BelowRight | Self::BelowLeft);
-        let below_connected = matches!(below, Self::Vertical | Self::AboveRight | Self::AboveLeft);
-        let right_connected = matches!(right, Self::Horizontal | Self::AboveLeft | Self::BelowLeft);
-        let left_connected = matches!(left, Self::Horizontal | Self::AboveRight | Self::BelowRight);
-        let connected = match (
-            above_connected,
-            below_connected,
-            right_connected,
-            left_connected,
-        ) {
-            (true, true, false, false) => Some(Self::Vertical),
-            (false, false, true, true) => Some(Self::Horizontal),
-            (false, true, true, false) => Some(Self::BelowRight),
-            (false, true, false, true) => Some(Self::BelowLeft),
-            (true, false, true, false) => Some(Self::AboveRight),
-            (true, false, false, true) => Some(Self::AboveLeft),
-            _ => None,
-        };
-        if let Some(result) = connected {
-            return Some(result);
+    fn directions(&self) -> &[Direction] {
+        match self.candidates.as_slice() {
+            [pipe] => pipe.directions(),
+            _ => &[],
         }
+    }
 
-        let above_blocked = !above_connected && above != Self::Damaged;
-        let below_blocked = !below_connected && below != Self::Damaged;
-        let right_blocked = !right_connected && right != Self::Damaged;
-        let left_blocked = !left_connected && left != Self::Damaged;
-        match (above_blocked, below_blocked, right_blocked, left_blocked) {
-            (false, false, true, true) => Some(Self::Vertical),
-            (true, true, false, false) => Some(Self::Horizontal),
-            (true, false, false, true) => Some(Self::BelowRight),
-            (true, false, true, false) => Some(Self::BelowLeft),
-            (false, true, false, true) => Some(Self::AboveRight),
-            (false, true, true, false) => Some(Self::AboveLeft),
-            _ => None,
-        }
+    fn connected(&self, direction: &Direction) -> bool {
+        !self.candidates.is_empty()
+            && self
+                .candidates
+                .iter()
+                .all(|pipe| pipe.directions().contains(direction))
+    }
+
+    fn blocked(&self, direction: &Direction) -> bool {
+        self.candidates
+            .iter()
+            .all(|pipe| !pipe.directions().contains(direction))
+    }
+
+    fn update(&mut self, above: Self, below: Self, right: Self, left: Self) {
+        let above_connected = above.connected(&Direction::Down);
+        let below_connected = below.connected(&Direction::Up);
+        let right_connected = right.connected(&Direction::Left);
+        let left_connected = left.connected(&Direction::Right);
+
+        let above_blocked = above.blocked(&Direction::Down);
+        let below_blocked = below.blocked(&Direction::Up);
+        let right_blocked = right.blocked(&Direction::Left);
+        let left_blocked = left.blocked(&Direction::Right);
+
+        self.candidates.retain(|pipe| {
+            let directions = pipe.directions();
+
+            let up = directions.contains(&Direction::Up);
+            let down = directions.contains(&Direction::Down);
+            let right = directions.contains(&Direction::Right);
+            let left = directions.contains(&Direction::Left);
+
+            (!above_connected || up)
+                && (!below_connected || down)
+                && (!right_connected || right)
+                && (!left_connected || left)
+                && (!above_blocked || !up)
+                && (!below_blocked || !down)
+                && (!right_blocked || !right)
+                && (!left_blocked || !left)
+        });
     }
 }
 
@@ -104,24 +166,132 @@ fn main() {
 fn solution() {
     let mut grid = Reader::default().grid::<Tile>();
 
-    let mut changed = true;
-    while changed {
-        changed = false;
-        let damaged = grid.values(&Tile::Damaged);
-        for point in damaged {
-            let above = grid.get_or_default(&point.add(&Direction::Up));
-            let below = grid.get_or_default(&point.add(&Direction::Down));
-            let right = grid.get_or_default(&point.add(&Direction::Right));
-            let left = grid.get_or_default(&point.add(&Direction::Left));
-            if let Some(resolved) = Tile::resolve(above, below, right, left) {
-                changed = true;
-                grid.add(point, resolved);
+    let pending = grid
+        .iter()
+        .filter(|(_, tile)| !tile.obstruction())
+        .map(|(point, _)| point.clone())
+        .collect();
+    assert!(propagate(&mut grid, pending));
+    answer::part1(7906715229, print_time(&grid));
+
+    let total = grid.iter().filter(|(_, tile)| !tile.obstruction()).count();
+    let grid = solve(grid, total).unwrap();
+    answer::part2(2663193, print_time(&grid));
+}
+
+fn propagate(grid: &mut Grid<Tile>, mut queue: Vec<Point>) -> bool {
+    while let Some(point) = queue.pop() {
+        let mut tile = grid.get_or_default(&point);
+        if tile.obstruction() {
+            continue;
+        }
+
+        let above = point.add(&Direction::Up);
+        let below = point.add(&Direction::Down);
+        let right = point.add(&Direction::Right);
+        let left = point.add(&Direction::Left);
+
+        let previous = tile.candidates.len();
+
+        tile.update(
+            grid.get_or_default(&above),
+            grid.get_or_default(&below),
+            grid.get_or_default(&right),
+            grid.get_or_default(&left),
+        );
+
+        if tile.candidates.is_empty() {
+            return false;
+        }
+
+        if tile.candidates.len() != previous {
+            grid.add(point, tile);
+            for neighbor in [above, below, right, left] {
+                if grid
+                    .get(&neighbor)
+                    .is_some_and(|tile| !tile.candidates.is_empty())
+                {
+                    queue.push(neighbor);
+                }
             }
         }
     }
+    true
+}
 
-    answer::part1(7906715229, print_time(&grid));
-    answer::part2(1, 1);
+fn solve(grid: Grid<Tile>, total: usize) -> Option<Grid<Tile>> {
+    let mut pending = grid
+        .iter()
+        .filter(|(_, tile)| tile.damaged())
+        .map(|(point, _)| point.clone())
+        .collect::<Vec<_>>();
+
+    pending.sort_by_key(|point| (point.y, point.x));
+
+    if pending.is_empty() {
+        let (point, _) = grid.iter().find(|(_, tile)| tile.resolved())?;
+        let valid = loop_size(&grid, point) == Some(total);
+        return valid.then_some(grid);
+    }
+    println!("{}", pending.len());
+
+    let point = pending.pop().unwrap();
+    let candidates = grid[&point].candidates.clone();
+
+    for candidate in candidates {
+        let mut next = grid.clone();
+        next.add(
+            point.clone(),
+            Tile {
+                candidates: vec![candidate],
+            },
+        );
+
+        if loop_size(&next, &point).is_some_and(|size| size != total) {
+            continue;
+        }
+
+        let pending = vec![
+            point.add(&Direction::Up),
+            point.add(&Direction::Down),
+            point.add(&Direction::Right),
+            point.add(&Direction::Left),
+        ];
+
+        if !propagate(&mut next, pending) {
+            continue;
+        }
+
+        if let Some(result) = solve(next, total) {
+            return Some(result);
+        }
+    }
+
+    None
+}
+
+fn loop_size(grid: &Grid<Tile>, start: &Point) -> Option<usize> {
+    let mut current = start.clone();
+    let mut previous = None;
+    let mut size = 0;
+
+    loop {
+        let tile = grid.get(&current)?;
+        let next = tile
+            .directions()
+            .iter()
+            .map(|direction| current.add(direction))
+            .find(|point| Some(point) != previous.as_ref())?;
+
+        size += 1;
+
+        if &next == start {
+            return Some(size);
+        }
+
+        previous = Some(current);
+        current = next;
+    }
 }
 
 fn print_time(grid: &Grid<Tile>) -> usize {
