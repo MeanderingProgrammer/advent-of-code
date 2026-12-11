@@ -562,3 +562,7 @@ path = "2026/09/solver.rs"
 [[bin]]
 name = "aoc_2026_10"
 path = "2026/10/solver.rs"
+
+[[bin]]
+name = "aoc_2026_11"
+path = "2026/11/solver.rs"
