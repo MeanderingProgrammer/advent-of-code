@@ -37,7 +37,6 @@ impl Neighbors for Maze {
 
 #[derive(Debug)]
 struct Region {
-    path: HashSet<Point>,
     robots: Vec<Point>,
     distances: HashMap<Point, usize>,
 }
@@ -55,17 +54,13 @@ impl FromStr for Region {
         path.extend(robots.clone());
         path.extend(shelters.clone());
 
-        let maze = Maze { path: path.clone() };
+        let maze = Maze { path };
         let distances = shelters
             .into_iter()
             .flat_map(|shelter| search::bfs(&maze, shelter))
             .collect();
 
-        Ok(Self {
-            path,
-            robots,
-            distances,
-        })
+        Ok(Self { robots, distances })
     }
 }
 
@@ -79,7 +74,7 @@ impl WeightedNeighbors for Region {
                 .iter()
                 .map(|robot| {
                     let next = robot.add(&direction);
-                    if self.path.contains(&next) {
+                    if self.distances.contains_key(&next) {
                         next
                     } else {
                         robot.clone()
