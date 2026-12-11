@@ -258,13 +258,9 @@ impl Burrow {
 #[derive(Debug)]
 struct Search;
 
-impl Dijkstra for Search {
+impl WeightedNeighbors for Search {
     type T = Burrow;
     type W = u32;
-
-    fn done(&self, node: &Self::T) -> bool {
-        node.done()
-    }
 
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = (Self::T, Self::W)> {
         node.neighbors()
@@ -284,7 +280,10 @@ fn solution() {
 fn solve(lines: Vec<String>, extend: bool) -> u32 {
     let lines = process_lines(lines, extend);
     let burrow = Burrow::new(&lines);
-    Search {}.run(burrow).unwrap()
+    search::dijkstra(&Search, burrow)
+        .find(|(node, _)| node.done())
+        .map(|(_, weight)| weight)
+        .unwrap()
 }
 
 fn process_lines(lines: Vec<String>, extend: bool) -> Vec<String> {

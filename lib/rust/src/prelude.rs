@@ -13,7 +13,8 @@ pub use crate::md5::Md5;
 pub use crate::point::{Direction, Direction3d, Heading, Point, Point3d};
 pub use crate::queue::{HeapKind, PriorityQueue};
 pub use crate::reader::Reader;
-pub use crate::search::{Dijkstra, GraphSearch};
+pub use crate::search;
+pub use crate::search::{Neighbors, WeightedNeighbors};
 pub use crate::str::Str;
 
 pub use std::convert::Infallible;

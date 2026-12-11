@@ -73,13 +73,9 @@ struct Maze {
     keys: usize,
 }
 
-impl Dijkstra for Maze {
+impl WeightedNeighbors for Maze {
     type T = State;
     type W = u16;
-
-    fn done(&self, node: &Self::T) -> bool {
-        node.keys.values().count() == self.keys
-    }
 
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = (Self::T, Self::W)> {
         node.points.iter().enumerate().flat_map(move |(i, point)| {
@@ -154,7 +150,10 @@ fn solve(grid: Grid<Element>) -> u16 {
             .collect(),
         keys: BitSet::default(),
     };
-    maze.run(start).unwrap()
+    search::dijkstra(&maze, start)
+        .find(|(node, _)| node.keys.values().count() == maze.keys)
+        .map(|(_, weight)| weight)
+        .unwrap()
 }
 
 fn get_paths(grid: &Grid<Element>, start: &Point, ids: &mut Ids<Point>) -> Vec<Path> {

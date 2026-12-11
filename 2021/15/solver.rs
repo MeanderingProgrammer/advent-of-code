@@ -7,6 +7,17 @@ struct Graph {
     total: i32,
 }
 
+impl WeightedNeighbors for Graph {
+    type T = Point;
+    type W = u16;
+
+    fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = (Self::T, Self::W)> {
+        node.neighbors()
+            .into_iter()
+            .filter_map(|point| self.risk(&point).map(|risk| (point, risk as u16)))
+    }
+}
+
 impl Graph {
     fn new(grid: &Grid<u8>, expand: i32) -> Self {
         let bounds = grid.bounds();
@@ -33,21 +44,6 @@ impl Graph {
     }
 }
 
-impl Dijkstra for Graph {
-    type T = Point;
-    type W = u16;
-
-    fn done(&self, node: &Self::T) -> bool {
-        node == &Point::new(self.total - 1, self.total - 1)
-    }
-
-    fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = (Self::T, Self::W)> {
-        node.neighbors()
-            .into_iter()
-            .filter_map(|point| self.risk(&point).map(|risk| (point, risk as u16)))
-    }
-}
-
 fn main() {
     answer::timer(solution);
 }
@@ -60,5 +56,9 @@ fn solution() {
 
 fn solve(grid: &Grid<u8>, expand: i32) -> u16 {
     let graph = Graph::new(grid, expand);
-    graph.run(Point::default()).unwrap()
+    let end = Point::new(graph.total - 1, graph.total - 1);
+    search::dijkstra(&graph, Point::default())
+        .find(|(node, _)| node == &end)
+        .map(|(_, weight)| weight)
+        .unwrap()
 }

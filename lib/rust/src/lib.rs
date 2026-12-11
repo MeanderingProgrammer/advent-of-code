@@ -9,7 +9,6 @@ mod md5;
 mod point;
 mod queue;
 mod reader;
-mod search;
 mod str;
 
 pub mod answer;
@@ -17,3 +16,4 @@ pub mod assembunny;
 pub mod intcode;
 pub mod math;
 pub mod prelude;
+pub mod search;

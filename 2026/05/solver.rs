@@ -54,11 +54,11 @@ impl Button {
 }
 
 #[derive(Debug)]
-struct Search {
+struct Microwave {
     buttons: Vec<Button>,
 }
 
-impl GraphSearch for Search {
+impl Neighbors for Microwave {
     type T = usize;
 
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = Self::T> {
@@ -76,8 +76,8 @@ fn solution() {
 
     let mut part1 = 0;
     let mut part2 = 0;
-    let search = Search { buttons };
-    for (value, n) in search.bfs(0) {
+    let microwave = Microwave { buttons };
+    for (value, n) in search::bfs(&microwave, 0) {
         if n <= 3 {
             part1 += value;
         }

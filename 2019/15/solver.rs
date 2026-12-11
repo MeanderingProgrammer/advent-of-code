@@ -112,11 +112,11 @@ impl Bus for RepairDroid {
 }
 
 #[derive(Debug)]
-struct Search {
+struct Map {
     grid: HashMap<Point, Item>,
 }
 
-impl GraphSearch for Search {
+impl Neighbors for Map {
     type T = Point;
 
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = Self::T> {
@@ -126,9 +126,9 @@ impl GraphSearch for Search {
     }
 }
 
-impl Search {
+impl Map {
     fn distance(&self, start: Point) -> Option<usize> {
-        self.dfs(start)
+        search::dfs(self, start)
             .find(|(node, _)| self.grid.get(node).unwrap().is_oxygen())
             .map(|(_, n)| n)
     }
@@ -150,9 +150,9 @@ fn solution() {
     let memory = Reader::default().csv();
     let mut computer: Computer<RepairDroid> = Computer::default(&memory);
     computer.run();
-    let search = Search {
+    let map = Map {
         grid: computer.bus.grid,
     };
-    answer::part1(224, search.distance(Point::default()).unwrap());
-    answer::part2(284, search.time_for_air().unwrap());
+    answer::part1(224, map.distance(Point::default()).unwrap());
+    answer::part2(284, map.time_for_air().unwrap());
 }

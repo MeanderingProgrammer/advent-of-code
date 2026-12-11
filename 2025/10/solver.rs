@@ -40,7 +40,7 @@ impl FromStr for Machine {
     }
 }
 
-impl GraphSearch for Machine {
+impl Neighbors for Machine {
     type T = Vec<bool>;
 
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = Self::T> {
@@ -56,7 +56,7 @@ impl GraphSearch for Machine {
 
 impl Machine {
     fn start(&self) -> usize {
-        self.bfs(vec![false; self.diagram.len()])
+        search::bfs(self, vec![false; self.diagram.len()])
             .find(|(state, _)| state == &self.diagram)
             .map(|(_, n)| n)
             .unwrap()

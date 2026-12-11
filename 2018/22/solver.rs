@@ -31,12 +31,54 @@ impl Region {
     }
 }
 
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
+struct Node {
+    point: Point,
+    tool: Tool,
+}
+
+impl Node {
+    fn new(point: Point, tool: Tool) -> Self {
+        Self { point, tool }
+    }
+}
+
 #[derive(Debug)]
 struct Cave {
     buffer: i32,
     depth: usize,
     target: Point,
     cave: Grid<Region>,
+}
+
+impl WeightedNeighbors for Cave {
+    type T = Node;
+    type W = u16;
+
+    fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = (Self::T, Self::W)> {
+        let Node { point, tool } = node;
+        let mut result = Vec::default();
+        if point == &self.target {
+            result.push((Node::new(point.clone(), Tool::default()), 7));
+        } else {
+            let tools = &self.cave[point].tools;
+            for neighbor in point.neighbors() {
+                if self.cave.has(&neighbor) {
+                    let region = &self.cave[&neighbor];
+                    if region.tools.contains(tool) {
+                        result.push((Node::new(neighbor, tool.clone()), 1));
+                    } else {
+                        region
+                            .tools
+                            .intersection(tools)
+                            .map(|tool| Node::new(neighbor.clone(), tool.clone()))
+                            .for_each(|node| result.push((node, 8)));
+                    }
+                }
+            }
+        }
+        result.into_iter()
+    }
 }
 
 impl Cave {
@@ -85,52 +127,6 @@ impl Cave {
     }
 }
 
-#[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
-struct Node {
-    point: Point,
-    tool: Tool,
-}
-
-impl Node {
-    fn new(point: Point, tool: Tool) -> Self {
-        Self { point, tool }
-    }
-}
-
-impl Dijkstra for Cave {
-    type T = Node;
-    type W = u16;
-
-    fn done(&self, node: &Self::T) -> bool {
-        node == &Node::new(self.target.clone(), Tool::default())
-    }
-
-    fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = (Self::T, Self::W)> {
-        let Node { point, tool } = node;
-        let mut result = Vec::default();
-        if point == &self.target {
-            result.push((Node::new(point.clone(), Tool::default()), 7));
-        } else {
-            let tools = &self.cave[point].tools;
-            for neighbor in point.neighbors() {
-                if self.cave.has(&neighbor) {
-                    let region = &self.cave[&neighbor];
-                    if region.tools.contains(tool) {
-                        result.push((Node::new(neighbor, tool.clone()), 1));
-                    } else {
-                        region
-                            .tools
-                            .intersection(tools)
-                            .map(|tool| Node::new(neighbor.clone(), tool.clone()))
-                            .for_each(|node| result.push((node, 8)));
-                    }
-                }
-            }
-        }
-        result.into_iter()
-    }
-}
-
 fn main() {
     answer::timer(solution);
 }
@@ -140,5 +136,11 @@ fn solution() {
     let mut cave = Cave::new(&lines);
     cave.build();
     answer::part1(11575, cave.risk());
-    answer::part2(1068, cave.run(Node::default()).unwrap());
+
+    let end = Node::new(cave.target.clone(), Tool::default());
+    let minutes = search::dijkstra(&cave, Node::default())
+        .find(|(node, _)| node == &end)
+        .map(|(_, weight)| weight)
+        .unwrap();
+    answer::part2(1068, minutes);
 }

@@ -50,7 +50,7 @@ impl FromStr for Region {
     }
 }
 
-impl GraphSearch for Region {
+impl Neighbors for Region {
     type T = Vec<Point>;
 
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = Self::T> {
@@ -74,13 +74,10 @@ impl GraphSearch for Region {
 
 impl Region {
     fn solve(&self) -> usize {
-        let result = self
-            .bfs(self.robots.clone())
+        search::bfs(self, self.robots.clone())
             .find(|(state, _)| self.unsafe_robot(state).is_none())
             .map(|(_, n)| n)
-            .unwrap();
-        println!("RESULT = {result}");
-        result
+            .unwrap()
     }
 
     fn unsafe_robot(&self, robots: &[Point]) -> Option<usize> {

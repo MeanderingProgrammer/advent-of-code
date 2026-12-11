@@ -35,20 +35,15 @@ impl Node {
 }
 
 #[derive(Debug)]
-struct Search {
+struct Map {
     grid: Grid<u8>,
-    target: Point,
     resistance: u8,
     max_repeats: u8,
 }
 
-impl Dijkstra for Search {
+impl WeightedNeighbors for Map {
     type T = Node;
     type W = u16;
-
-    fn done(&self, node: &Self::T) -> bool {
-        node.point == self.target
-    }
 
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = (Self::T, Self::W)> {
         node.get_neighbors()
@@ -56,7 +51,7 @@ impl Dijkstra for Search {
             .flatten()
             .filter_map(|direction| {
                 let turn = node.direction != Some(direction.clone());
-                // Turns must be extended out to the resistance
+                // turns must be extended out to the resistance
                 let traveled = if turn { self.resistance } else { 1 };
                 let length = traveled + if turn { 0 } else { node.length };
                 let point = node.go(&direction, traveled);
@@ -86,11 +81,13 @@ fn solution() {
 fn min_heat(grid: &Grid<u8>, resistance: u8, max_repeats: u8) -> u16 {
     let bounds = grid.bounds();
     let start = Node::new(bounds.lower, None, 0);
-    let search = Search {
+    let map = Map {
         grid: grid.clone(),
-        target: bounds.upper,
         resistance,
         max_repeats,
     };
-    search.run(start).unwrap()
+    search::dijkstra(&map, start)
+        .find(|(node, _)| node.point == bounds.upper)
+        .map(|(_, weight)| weight)
+        .unwrap()
 }

@@ -53,12 +53,12 @@ impl Path {
 }
 
 #[derive(Debug)]
-struct Search {
+struct System {
     graph: HashMap<Cave, Vec<Cave>>,
     valid: fn(&Path, &Cave) -> bool,
 }
 
-impl GraphSearch for Search {
+impl Neighbors for System {
     type T = Path;
 
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = Self::T> {
@@ -98,9 +98,8 @@ fn get_graph(lines: &[String]) -> HashMap<Cave, Vec<Cave>> {
 
 fn paths(graph: HashMap<Cave, Vec<Cave>>, part1: bool) -> usize {
     let valid = if part1 { one_small } else { two_small };
-    let search = Search { graph, valid };
-    search
-        .dfs(Path::new("start".into()))
+    let system = System { graph, valid };
+    search::dfs(&system, Path::new("start".into()))
         .filter(|(node, _)| node.end())
         .count()
 }

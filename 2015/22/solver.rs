@@ -236,6 +236,15 @@ struct Settings {
     attack: u16,
 }
 
+impl WeightedNeighbors for Settings {
+    type T = Game;
+    type W = u16;
+
+    fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = (Self::T, Self::W)> {
+        node.neighbors()
+    }
+}
+
 impl Settings {
     fn new(lines: &[String]) -> Self {
         let (_, hp) = lines[0].split_once(": ").unwrap();
@@ -246,26 +255,17 @@ impl Settings {
         }
     }
 
-    fn game(&self, damage: u16) -> Game {
-        Game {
+    fn play(&self, damage: u16) -> u16 {
+        let game = Game {
             player: Stats::new(50, 500, 0),
             enemy: Stats::new(self.hp, self.attack, 0),
             damage: Stats::new(damage, 0, 0),
             active: BTreeSet::default(),
-        }
-    }
-}
-
-impl Dijkstra for Settings {
-    type T = Game;
-    type W = u16;
-
-    fn done(&self, node: &Self::T) -> bool {
-        node.enemy.dead()
-    }
-
-    fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = (Self::T, Self::W)> {
-        node.neighbors()
+        };
+        search::dijkstra(self, game)
+            .find(|(node, _)| node.enemy.dead())
+            .map(|(_, weight)| weight)
+            .unwrap()
     }
 }
 
@@ -276,6 +276,6 @@ fn main() {
 fn solution() {
     let lines = Reader::default().lines();
     let settings = Settings::new(&lines);
-    answer::part1(1269, settings.run(settings.game(0)).unwrap());
-    answer::part2(1309, settings.run(settings.game(1)).unwrap());
+    answer::part1(1269, settings.play(0));
+    answer::part2(1309, settings.play(1));
 }

@@ -30,7 +30,7 @@ struct Compress {
 impl Compress {
     // Lots of this grid is single option moves, this method collapses all
     // of this information into a dense representation
-    fn collapse(&self) -> Search {
+    fn collapse(&self) -> Map {
         let bounds = self.grid.bounds();
         let start = bounds.lower.add(&Direction::Right);
         let target = bounds.upper.add(&Direction::Left);
@@ -99,7 +99,7 @@ impl Compress {
             })
             .collect();
 
-        Search {
+        Map {
             start: ids.get(&start) as u8,
             target: ids.get(&target) as u8,
             graph,
@@ -155,13 +155,13 @@ impl State {
 }
 
 #[derive(Debug)]
-struct Search {
+struct Map {
     start: u8,
     target: u8,
     graph: HashMap<u8, Vec<Edge>>,
 }
 
-impl Search {
+impl Map {
     fn run(&self, slippery: bool) -> usize {
         let mut result: usize = 0;
         let mut q: VecDeque<State> = VecDeque::default();
@@ -187,7 +187,7 @@ fn main() {
 
 fn solution() {
     let grid = Reader::default().grid();
-    let search = Compress { grid }.collapse();
-    answer::part1(2154, search.run(true));
-    answer::part2(6654, search.run(false));
+    let map = Compress { grid }.collapse();
+    answer::part1(2154, map.run(true));
+    answer::part2(6654, map.run(false));
 }

@@ -154,13 +154,9 @@ struct Graph {
     recursive: bool,
 }
 
-impl Dijkstra for Graph {
+impl WeightedNeighbors for Graph {
     type T = (Node, u8);
     type W = u16;
-
-    fn done(&self, (node, _): &Self::T) -> bool {
-        node == &Node::new("ZZ", false)
-    }
 
     fn neighbors(&self, (node, level): &Self::T) -> impl Iterator<Item = (Self::T, Self::W)> {
         self.graph[node].iter().filter_map(move |(node, length)| {
@@ -200,6 +196,11 @@ fn solution() {
 
 fn solve(graph: &HashMap<Node, Vec<(Node, u16)>>, recursive: bool) -> u16 {
     let graph = graph.clone();
-    let start = (Node::new("AA", false), 0);
-    Graph { graph, recursive }.run(start).unwrap()
+    let graph = Graph { graph, recursive };
+    let start = Node::new("AA", false);
+    let end = Node::new("ZZ", false);
+    search::dijkstra(&graph, (start, 0))
+        .find(|((node, _), _)| node == &end)
+        .map(|(_, weight)| weight)
+        .unwrap()
 }

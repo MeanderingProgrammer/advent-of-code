@@ -1,12 +1,12 @@
 use aoc::prelude::*;
 
 #[derive(Debug)]
-struct Search {
+struct Map {
     grid: Grid<u8>,
     end: Point,
 }
 
-impl GraphSearch for Search {
+impl Neighbors for Map {
     type T = Point;
 
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = Self::T> {
@@ -17,9 +17,9 @@ impl GraphSearch for Search {
     }
 }
 
-impl Search {
+impl Map {
     fn distance(&self, start: Point) -> Option<usize> {
-        self.bfs(start)
+        search::bfs(self, start)
             .find(|(node, _)| node == &self.end)
             .map(|(_, n)| n)
     }
@@ -39,19 +39,19 @@ fn main() {
 
 fn solution() {
     let grid = Reader::default().grid();
-    let (search, start) = get_search(grid);
-    answer::part1(472, search.distance(start).unwrap());
-    answer::part2(465, search.shortest(index('a')).unwrap());
+    let (map, start) = get_map(grid);
+    answer::part1(472, map.distance(start).unwrap());
+    answer::part2(465, map.shortest(index('a')).unwrap());
 }
 
-fn get_search(mut grid: Grid<u8>) -> (Search, Point) {
+fn get_map(mut grid: Grid<u8>) -> (Map, Point) {
     let start = grid.value(&index('S'));
     grid.add(start.clone(), index('a'));
 
     let end = grid.value(&index('E'));
     grid.add(end.clone(), index('z'));
 
-    (Search { grid, end }, start)
+    (Map { grid, end }, start)
 }
 
 fn index(ch: char) -> u8 {
