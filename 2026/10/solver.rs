@@ -21,11 +21,25 @@ impl FromChar for Tile {
 }
 
 #[derive(Debug)]
+struct Maze {
+    path: HashSet<Point>,
+}
+
+impl Neighbors for Maze {
+    type T = Point;
+
+    fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = Self::T> {
+        node.neighbors()
+            .into_iter()
+            .filter(|point| self.path.contains(point))
+    }
+}
+
+#[derive(Debug)]
 struct Region {
     path: HashSet<Point>,
     robots: Vec<Point>,
-    shelters: Vec<Point>,
-    broadcast: bool,
+    distances: HashMap<Point, usize>,
 }
 
 impl FromStr for Region {
@@ -41,55 +55,58 @@ impl FromStr for Region {
         path.extend(robots.clone());
         path.extend(shelters.clone());
 
+        let maze = Maze { path: path.clone() };
+        let distances = shelters
+            .into_iter()
+            .flat_map(|shelter| search::bfs(&maze, shelter))
+            .collect();
+
         Ok(Self {
             path,
             robots,
-            shelters,
-            broadcast: false,
+            distances,
         })
     }
 }
 
-impl Neighbors for Region {
+impl WeightedNeighbors for Region {
     type T = Vec<Point>;
+    type W = usize;
 
-    fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = Self::T> {
-        let index = self.unsafe_robot(node);
+    fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = (Self::T, Self::W)> {
         Direction::values().into_iter().map(move |direction| {
-            node.iter()
-                .enumerate()
-                .map(|(i, robot)| {
-                    if self.broadcast || index == Some(i) {
-                        let next = robot.add(&direction);
-                        if self.path.contains(&next) {
-                            return next;
-                        }
+            let next = node
+                .iter()
+                .map(|robot| {
+                    let next = robot.add(&direction);
+                    if self.path.contains(&next) {
+                        next
+                    } else {
+                        robot.clone()
                     }
-                    robot.clone()
                 })
-                .collect()
+                .collect();
+            (next, 1)
         })
+    }
+
+    fn heuristic(&self, node: &Self::T) -> Self::W {
+        node.iter()
+            .map(|robot| self.distances[robot])
+            .max()
+            .unwrap()
     }
 }
 
 impl Region {
-    fn solve(&self) -> usize {
-        search::bfs(self, self.robots.clone())
-            .find(|(state, _)| self.unsafe_robot(state).is_none())
-            .map(|(_, n)| n)
+    fn solve(&self, broadcast: bool) -> usize {
+        if !broadcast {
+            return self.robots.iter().map(|robot| self.distances[robot]).sum();
+        }
+        search::dijkstra(self, self.robots.clone())
+            .find(|(node, _)| self.heuristic(node) == 0)
+            .map(|(_, weight)| weight)
             .unwrap()
-    }
-
-    fn unsafe_robot(&self, robots: &[Point]) -> Option<usize> {
-        robots
-            .iter()
-            .enumerate()
-            .find(|(_, robot)| !self.shelters.contains(robot))
-            .map(|(i, _)| i)
-    }
-
-    fn enable_broadcast(&mut self) {
-        self.broadcast = true;
     }
 }
 
@@ -98,12 +115,14 @@ fn main() {
 }
 
 fn solution() {
-    let mut regions = Reader::default().groups::<Region>();
-    answer::part1(37190016000, instructions(&regions));
-    regions.iter_mut().for_each(Region::enable_broadcast);
-    answer::part2(695520000, instructions(&regions));
+    let regions = Reader::default().groups::<Region>();
+    answer::part1(37190016000, instructions(&regions, false));
+    answer::part2(695520000, instructions(&regions, true));
 }
 
-fn instructions(regions: &[Region]) -> usize {
-    regions.iter().map(|region| region.solve()).product()
+fn instructions(regions: &[Region], broadcast: bool) -> usize {
+    regions
+        .iter()
+        .map(|region| region.solve(broadcast))
+        .product()
 }

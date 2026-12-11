@@ -47,9 +47,13 @@ fn search<G: Neighbors>(
 
 pub trait WeightedNeighbors {
     type T: Clone + Hash + Eq;
-    type W: Clone + Default + Ord + Copy + Add<Output = Self::W>;
+    type W: Copy + Ord + Default + Add<Output = Self::W>;
 
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = (Self::T, Self::W)>;
+
+    fn heuristic(&self, _: &Self::T) -> Self::W {
+        Self::W::default()
+    }
 }
 
 pub fn dijkstra<G: WeightedNeighbors>(
@@ -57,10 +61,11 @@ pub fn dijkstra<G: WeightedNeighbors>(
     start: G::T,
 ) -> impl Iterator<Item = (G::T, G::W)> {
     let mut queue = PriorityQueue::new(HeapKind::Min);
-    queue.push(start, G::W::default());
+    let priority = graph.heuristic(&start);
+    queue.push(start, (priority, G::W::default()));
     let mut seen = HashSet::default();
     std::iter::from_fn(move || {
-        while let Some((node, weight)) = queue.pop() {
+        while let Some((node, (_, weight))) = queue.pop() {
             if seen.contains(&node) {
                 continue;
             }
@@ -68,7 +73,11 @@ pub fn dijkstra<G: WeightedNeighbors>(
             graph
                 .neighbors(&node)
                 .filter(|(adjacent, _)| !seen.contains(adjacent))
-                .for_each(|(adjacent, cost)| queue.push(adjacent, weight + cost));
+                .for_each(|(adjacent, cost)| {
+                    let weight = weight + cost;
+                    let priority = weight + graph.heuristic(&adjacent);
+                    queue.push(adjacent, (priority, weight));
+                });
             return Some((node, weight));
         }
         None
