@@ -1,6 +1,5 @@
 use aoc::prelude::*;
 use std::cmp::Ordering;
-use std::str::FromStr;
 use std::sync::mpsc;
 use std::thread;
 
@@ -65,7 +64,7 @@ struct Body {
 }
 
 impl FromStr for Body {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // <x=4, y=12, z=13>

@@ -15,3 +15,6 @@ pub use crate::queue::{HeapKind, PriorityQueue};
 pub use crate::reader::Reader;
 pub use crate::search::{Dijkstra, GraphSearch};
 pub use crate::str::Str;
+
+pub use std::convert::Infallible;
+pub use std::str::FromStr;

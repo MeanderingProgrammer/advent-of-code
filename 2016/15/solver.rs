@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug, Clone)]
 struct Disk {
@@ -9,7 +8,7 @@ struct Disk {
 }
 
 impl FromStr for Disk {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // Disc #1 has 5 positions; at time=0, it is at position 4.

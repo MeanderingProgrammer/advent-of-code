@@ -1,6 +1,5 @@
 use aoc::prelude::*;
 use std::cmp::Ordering;
-use std::str::FromStr;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Packet {
@@ -9,7 +8,7 @@ enum Packet {
 }
 
 impl FromStr for Packet {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let mut stack = Vec::default();

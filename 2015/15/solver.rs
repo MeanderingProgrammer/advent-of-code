@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug, Default)]
 struct Ingredient {
@@ -11,7 +10,7 @@ struct Ingredient {
 }
 
 impl FromStr for Ingredient {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let (_, s) = s.split_once(": ").unwrap();

@@ -1,6 +1,5 @@
 use crate::prelude::*;
 use std::fmt::Debug;
-use std::str::FromStr;
 
 #[derive(Debug)]
 pub struct Str;

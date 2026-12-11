@@ -1,7 +1,6 @@
 use aoc::prelude::*;
 use std::collections::VecDeque;
 use std::fmt;
-use std::str::FromStr;
 
 #[derive(Debug)]
 enum Instruction {
@@ -11,7 +10,7 @@ enum Instruction {
 }
 
 impl FromStr for Instruction {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // s11 | x10/2 | pa/i
@@ -26,7 +25,7 @@ impl FromStr for Instruction {
                 let (l, r) = s.split_once('/').unwrap();
                 Ok(Self::Partner(Str::first(l), Str::first(r)))
             }
-            _ => Err(format!("Uknown op: {op}")),
+            _ => panic!("Uknown op: {op}"),
         }
     }
 }

@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 enum Color {
@@ -33,7 +32,7 @@ struct Barcode {
 }
 
 impl FromStr for Barcode {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let values = s.chars().flat_map(Color::from_char).collect();

@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug, Clone)]
 struct Range {
@@ -8,7 +7,7 @@ struct Range {
 }
 
 impl FromStr for Range {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // x=-48..-32 | y=26..41 | z=-47..-37
@@ -45,7 +44,7 @@ struct Bound {
 }
 
 impl FromStr for Bound {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // x=<Range>,y=<Range>,z=<Range>
@@ -84,7 +83,7 @@ struct Step {
 }
 
 impl FromStr for Step {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // on <Bound> | off <Bound>

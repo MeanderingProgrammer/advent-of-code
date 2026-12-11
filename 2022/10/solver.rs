@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 enum Instruction {
@@ -8,14 +7,14 @@ enum Instruction {
 }
 
 impl FromStr for Instruction {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let parts: Vec<&str> = s.split(' ').collect();
         match parts[0] {
             "noop" => Ok(Self::Noop),
             "addx" => Ok(Self::Add(parts[1].parse().unwrap())),
-            _ => Err("Unkown instruction operation".to_string()),
+            _ => panic!("Unkown instruction operation"),
         }
     }
 }

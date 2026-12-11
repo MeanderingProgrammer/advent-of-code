@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 struct Valve {
@@ -9,7 +8,7 @@ struct Valve {
 }
 
 impl FromStr for Valve {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // Valve OM has flow rate=0; tunnels lead to valves AA, EZ

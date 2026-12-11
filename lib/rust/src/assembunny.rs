@@ -1,5 +1,4 @@
 use crate::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 pub enum Value {
@@ -8,7 +7,7 @@ pub enum Value {
 }
 
 impl FromStr for Value {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let ch = Str::first(s);
@@ -28,7 +27,7 @@ pub enum Instruction {
 }
 
 impl FromStr for Instruction {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let parts: Vec<&str> = s.split_whitespace().collect();
@@ -38,7 +37,7 @@ impl FromStr for Instruction {
             "dec" => Ok(Self::Add(parts[1].parse()?, "-1".parse()?)),
             "jnz" => Ok(Self::Jump(parts[1].parse()?, parts[2].parse()?)),
             "out" => Ok(Self::Out(parts[1].parse()?)),
-            opcode => Err(format!("Unknown opcode: {opcode}")),
+            opcode => panic!("Unknown opcode: {opcode}"),
         }
     }
 }

@@ -1,6 +1,5 @@
 use aoc::prelude::*;
 use std::collections::VecDeque;
-use std::str::FromStr;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 struct Deck {
@@ -8,7 +7,7 @@ struct Deck {
 }
 
 impl FromStr for Deck {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let cards = s

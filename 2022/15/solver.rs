@@ -1,6 +1,5 @@
 use aoc::prelude::*;
 use rayon::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 struct Line {
@@ -50,7 +49,7 @@ struct CoverageZone {
 }
 
 impl FromStr for CoverageZone {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // Sensor <point>: closest beacon is <point>

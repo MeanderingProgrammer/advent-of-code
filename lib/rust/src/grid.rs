@@ -18,9 +18,11 @@ impl<T> Default for Grid<T> {
     }
 }
 
-impl<T: FromChar> From<&str> for Grid<T> {
-    fn from(s: &str) -> Self {
-        (&s.lines().collect::<Vec<_>>()).into()
+impl<T: FromChar> FromStr for Grid<T> {
+    type Err = Infallible;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        Ok((&s.lines().collect::<Vec<_>>()).into())
     }
 }
 

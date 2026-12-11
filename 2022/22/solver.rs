@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug, Clone, PartialEq)]
 enum Space {
@@ -24,7 +23,7 @@ struct Edge {
 }
 
 impl FromStr for Edge {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let (block, rotations) = s.split_once(':').unwrap();
@@ -74,7 +73,7 @@ struct Cube {
 
 impl Cube {
     fn new(s: &str) -> Self {
-        let grid: Grid<Space> = s.into();
+        let grid: Grid<Space> = s.parse().unwrap();
         let spaces_per_face = grid.len() / 6;
         let size = (spaces_per_face as f64).sqrt() as i32;
         Self { grid, size }

@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 enum Robot {
@@ -91,7 +90,7 @@ struct Blueprint {
 }
 
 impl FromStr for Blueprint {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // Blueprint 1:

@@ -1,6 +1,5 @@
 use aoc::prelude::*;
 use std::collections::HashSet;
-use std::str::FromStr;
 
 #[test]
 fn test_str() {
@@ -11,8 +10,13 @@ fn test_str() {
     assert_eq!(Ok(point.clone()), "<17 , -5>".parse());
     assert_eq!(Ok(point.clone()), "<x=17 , y=-5>".parse());
     assert_eq!(Ok(point.clone()), "prefix <x=17 , y=-5>".parse());
-    assert!(Point::from_str("17,-5,0").is_err());
     assert_eq!("(17, -5)", point.to_string());
+}
+
+#[test]
+#[should_panic(expected = "Unknown point format")]
+fn test_invalid_point() {
+    Point::from_str("17,-5,0");
 }
 
 #[test]
@@ -24,8 +28,13 @@ fn test_str_3d() {
     assert_eq!(Ok(point.clone()), "<-1, 0, 102>".parse());
     assert_eq!(Ok(point.clone()), "<x=-1, y=0, z=102>".parse());
     assert_eq!(Ok(point.clone()), "prefix <x=-1, y=0, z=102>".parse());
-    assert!(Point3d::from_str("-1,0,102,0").is_err());
     assert_eq!("(-1, 0, 102)", point.to_string());
+}
+
+#[test]
+#[should_panic(expected = "Unknown point format")]
+fn test_invalid_point_3d() {
+    Point3d::from_str("-1,0,102,0");
 }
 
 #[test]

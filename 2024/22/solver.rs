@@ -1,6 +1,5 @@
 use aoc::prelude::*;
 use rayon::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 struct Secret {
@@ -10,7 +9,7 @@ struct Secret {
 }
 
 impl FromStr for Secret {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         Ok(Self {

@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 struct Instruction {
@@ -8,7 +7,7 @@ struct Instruction {
 }
 
 impl FromStr for Instruction {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let (source, targets) = s.split_once('-').unwrap();

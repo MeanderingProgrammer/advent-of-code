@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 struct Particle {
@@ -8,7 +7,7 @@ struct Particle {
 }
 
 impl FromStr for Particle {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // position=<point> velocity=<point>

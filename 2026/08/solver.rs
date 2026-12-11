@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 struct Password {
@@ -7,7 +6,7 @@ struct Password {
 }
 
 impl FromStr for Password {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let seed: String = Str::nth(s, ' ', 1);

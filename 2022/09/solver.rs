@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 struct Motion {
@@ -8,7 +7,7 @@ struct Motion {
 }
 
 impl FromStr for Motion {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let (direction, amount) = s.split_once(' ').unwrap();

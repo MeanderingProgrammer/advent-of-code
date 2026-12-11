@@ -1,6 +1,5 @@
 use crate::prelude::*;
 use std::fmt;
-use std::str::FromStr;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Direction {
@@ -11,7 +10,7 @@ pub enum Direction {
 }
 
 impl FromStr for Direction {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
@@ -19,7 +18,7 @@ impl FromStr for Direction {
             ">" | "R" | "east" => Ok(Self::Right),
             "v" | "D" | "south" => Ok(Self::Down),
             "<" | "L" | "west" => Ok(Self::Left),
-            _ => Err(format!("Unknown direction: {s}")),
+            _ => panic!("Unknown direction: {s}"),
         }
     }
 }
@@ -129,7 +128,7 @@ pub struct Point {
 }
 
 impl FromStr for Point {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // 10, -12 | <10, -12> | <x=10, y=-12>
@@ -139,7 +138,7 @@ impl FromStr for Point {
             .map(|coord| Str::nth_rev(coord, '=', 0))
             .collect::<Vec<_>>();
         if coords.len() != 2 {
-            Err(format!("Unknown point format {s}"))
+            panic!("Unknown point format {s}")
         } else {
             Ok(Self::new(coords[0], coords[1]))
         }
@@ -248,7 +247,7 @@ pub struct Point3d {
 }
 
 impl FromStr for Point3d {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // 10, -12, 5 | <10, -12, 5> | <x=10, y=-12, z=5>
@@ -258,7 +257,7 @@ impl FromStr for Point3d {
             .map(|coord| Str::nth_rev(coord, '=', 0))
             .collect::<Vec<_>>();
         if coords.len() != 3 {
-            Err(format!("Unknown point format {s}"))
+            panic!("Unknown point format {s}")
         } else {
             Ok(Self::new(coords[0], coords[1], coords[2]))
         }

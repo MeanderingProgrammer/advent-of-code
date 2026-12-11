@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 enum HexHeading {
@@ -12,7 +11,7 @@ enum HexHeading {
 }
 
 impl FromStr for HexHeading {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
@@ -22,7 +21,7 @@ impl FromStr for HexHeading {
             "nw" => Ok(Self::NorthWest),
             "se" => Ok(Self::SouthEast),
             "sw" => Ok(Self::SouthWest),
-            _ => Err(format!("Unknown heading: {s}")),
+            _ => panic!("Unknown heading: {s}"),
         }
     }
 }

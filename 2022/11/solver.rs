@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug, Clone)]
 enum Operator {
@@ -8,13 +7,13 @@ enum Operator {
 }
 
 impl FromStr for Operator {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
             "+" => Ok(Self::Add),
             "*" => Ok(Self::Multiply),
-            _ => Err("Unknown operator".to_string()),
+            _ => panic!("Unknown operator"),
         }
     }
 }
@@ -26,7 +25,7 @@ enum Value {
 }
 
 impl FromStr for Value {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
@@ -47,7 +46,7 @@ struct Monkey {
 }
 
 impl FromStr for Monkey {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // Monkey 0:

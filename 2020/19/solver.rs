@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 enum Rule {
@@ -9,7 +8,7 @@ enum Rule {
 }
 
 impl FromStr for Rule {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         fn rule_list(s: &str) -> Vec<i64> {
@@ -36,7 +35,7 @@ struct Rules {
 }
 
 impl FromStr for Rules {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let mut rules = HashMap::default();

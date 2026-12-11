@@ -26,7 +26,7 @@ struct Image {
 impl Image {
     fn new(groups: &[String]) -> Self {
         let enhancer = groups[0].chars().map(|ch| ch == '#').collect();
-        let grid: Grid<Value> = groups[1].as_str().into();
+        let grid: Grid<Value> = groups[1].parse().unwrap();
         Self {
             on: grid.values(&Value::On).into_iter().collect(),
             enhancer,

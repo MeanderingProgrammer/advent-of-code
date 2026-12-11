@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug, PartialEq)]
 enum Hand {
@@ -9,14 +8,14 @@ enum Hand {
 }
 
 impl FromStr for Hand {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
             "A" | "X" => Ok(Self::Rock),
             "B" | "Y" => Ok(Self::Paper),
             "C" | "Z" => Ok(Self::Scissors),
-            _ => Err("Unknown hand value".to_string()),
+            _ => panic!("Unknown hand value"),
         }
     }
 }
@@ -55,14 +54,14 @@ enum Outcome {
 }
 
 impl FromStr for Outcome {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
             "X" => Ok(Self::Lose),
             "Y" => Ok(Self::Draw),
             "Z" => Ok(Self::Win),
-            _ => Err("Unknown outcome value".to_string()),
+            _ => panic!("Unknown outcome value"),
         }
     }
 }
@@ -85,7 +84,7 @@ struct Round {
 }
 
 impl FromStr for Round {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let (opponent, me) = s.split_once(' ').unwrap();

@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 struct Point {
@@ -10,7 +9,7 @@ struct Point {
 }
 
 impl FromStr for Point {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let [w, x, y, z] = [0, 1, 2, 3].map(|i| Str::nth(s, ',', i));

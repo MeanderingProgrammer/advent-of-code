@@ -1,7 +1,6 @@
 use aoc::intcode::{Bus, Computer};
 use aoc::prelude::*;
 use std::collections::VecDeque;
-use std::str::FromStr;
 
 const BAD_ITEMS: [&str; 5] = [
     "giant electromagnet",
@@ -19,7 +18,7 @@ struct View {
 }
 
 impl FromStr for View {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let mut view = View::default();

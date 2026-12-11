@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 struct Edge {
@@ -8,7 +7,7 @@ struct Edge {
 }
 
 impl FromStr for Edge {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // (BBB, CCC)

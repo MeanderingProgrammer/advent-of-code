@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 struct Section {
@@ -8,7 +7,7 @@ struct Section {
 }
 
 impl FromStr for Section {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let (start, end) = s.split_once('-').unwrap();
@@ -38,7 +37,7 @@ struct Assignment {
 }
 
 impl FromStr for Assignment {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let (first, second) = s.split_once(',').unwrap();

@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 enum Action {
@@ -9,14 +8,14 @@ enum Action {
 }
 
 impl FromStr for Action {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         match s {
             "on" => Ok(Self::TurnOn),
             "off" => Ok(Self::TurnOff),
             "toggle" => Ok(Self::Toggle),
-            _ => Err(format!("Unknow action: {s}")),
+            _ => panic!("Unknown action: {s}"),
         }
     }
 }
@@ -47,7 +46,7 @@ struct Direction {
 }
 
 impl FromStr for Direction {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // <action> <point> through <point>

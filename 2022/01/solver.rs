@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 struct Elf {
@@ -7,7 +6,7 @@ struct Elf {
 }
 
 impl FromStr for Elf {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let items = s.lines().map(|item| item.parse().unwrap()).collect();

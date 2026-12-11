@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug, Clone)]
 struct Arrangement {
@@ -7,7 +6,7 @@ struct Arrangement {
 }
 
 impl FromStr for Arrangement {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let mut values: HashMap<usize, Vec<char>> = HashMap::default();
@@ -38,7 +37,7 @@ struct Instruction {
 }
 
 impl FromStr for Instruction {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let [amount, from, to] = [1, 3, 5].map(|i| Str::nth(s, ' ', i));

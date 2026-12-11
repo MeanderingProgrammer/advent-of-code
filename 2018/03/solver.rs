@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 struct Claim {
@@ -10,7 +9,7 @@ struct Claim {
 }
 
 impl FromStr for Claim {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // #123 @ 3,2: 5x4

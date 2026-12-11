@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::str::FromStr;
 
 #[derive(Debug)]
 struct Machine {
@@ -9,7 +8,7 @@ struct Machine {
 }
 
 impl FromStr for Machine {
-    type Err = String;
+    type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         fn csv(s: &str) -> Vec<usize> {
