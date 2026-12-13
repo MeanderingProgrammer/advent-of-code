@@ -170,7 +170,7 @@ impl<T: ToString> fmt::Display for Grid<T> {
     }
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Bounds {
     pub lower: Point,
     pub upper: Point,
