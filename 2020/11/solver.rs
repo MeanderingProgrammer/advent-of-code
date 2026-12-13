@@ -55,7 +55,7 @@ impl SeatingChart {
     }
 
     fn neighbors(&self, point: &Point) -> usize {
-        Heading::values()
+        Heading::ALL
             .iter()
             .map(|heading| {
                 let mut point = point.add(heading);

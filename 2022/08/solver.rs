@@ -15,7 +15,7 @@ impl Map {
 
     fn scenic_score(&self, point: &Point, score: &u8) -> (usize, bool) {
         let (mut dist, mut edge) = (1, false);
-        for dir in Direction::values() {
+        for dir in Direction::ALL {
             let (dir_dist, dir_edge) = self.go(score, point, &dir);
             dist *= dir_dist;
             edge |= dir_edge;

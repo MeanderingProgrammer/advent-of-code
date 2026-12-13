@@ -40,7 +40,7 @@ impl Traverser {
             let next = if self.grid.has(&forward) {
                 Some((forward, direction.clone()))
             } else {
-                Direction::values()
+                Direction::ALL
                     .iter()
                     .map(|direction| (point.add(direction), direction.clone()))
                     .find(|(point, _)| self.valid(&seen, point))

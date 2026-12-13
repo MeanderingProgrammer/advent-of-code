@@ -48,7 +48,7 @@ impl Layout {
     }
 
     fn neighbors<'a>(&'a self, location: &'a Location) -> impl Iterator<Item = Location> + 'a {
-        Direction::values().into_iter().flat_map(|direction| {
+        Direction::ALL.into_iter().flat_map(|direction| {
             let neighbor = location.point.add(&direction);
             if self.recursive && neighbor == self.middle {
                 (0..self.size)

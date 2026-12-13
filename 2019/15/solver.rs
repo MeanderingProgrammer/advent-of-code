@@ -9,16 +9,18 @@ enum Item {
     Oxygen,
 }
 
-impl Item {
-    fn from_value(value: i64) -> Option<Self> {
+impl From<i64> for Item {
+    fn from(value: i64) -> Self {
         match value {
-            0 => Some(Self::Wall),
-            1 => Some(Self::Empty),
-            2 => Some(Self::Oxygen),
-            _ => None,
+            0 => Self::Wall,
+            1 => Self::Empty,
+            2 => Self::Oxygen,
+            _ => panic!("Unkown item: {value}"),
         }
     }
+}
 
+impl Item {
     fn is_open(&self) -> bool {
         match self {
             Self::Wall => false,
@@ -65,7 +67,7 @@ impl Default for RepairDroid {
 
 impl RepairDroid {
     fn get_unexplored(&self) -> Option<Direction> {
-        Direction::values()
+        Direction::ALL
             .iter()
             .find(|&direction| !self.grid.contains_key(&self.position.add(direction)))
             .cloned()
@@ -101,7 +103,7 @@ impl Bus for RepairDroid {
     }
 
     fn add_output(&mut self, value: i64) {
-        let item = Item::from_value(value).unwrap();
+        let item: Item = value.into();
         let (direction, position) = self.next_position.clone().unwrap();
         self.grid.insert(position.clone(), item.clone());
         if item.is_open() {

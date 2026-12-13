@@ -69,7 +69,7 @@ impl WeightedNeighbors for Region {
     type W = usize;
 
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = (Self::T, Self::W)> {
-        Direction::values().into_iter().map(move |direction| {
+        Direction::ALL.into_iter().map(move |direction| {
             let next = node
                 .iter()
                 .map(|robot| {

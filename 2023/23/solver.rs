@@ -109,7 +109,7 @@ impl Compress {
     fn neighbors(&self, trace: &Trace) -> Vec<(Point, Direction, bool)> {
         let last = trace.path.last().unwrap();
         let value = self.grid[last];
-        Direction::values()
+        Direction::ALL
             .iter()
             // Continue path in all directions from last point on our path
             .map(|dir| (last.add(dir), dir.clone()))

@@ -47,9 +47,7 @@ impl From<&Direction> for Point {
 }
 
 impl Direction {
-    pub fn values() -> [Self; 4] {
-        [Self::Up, Self::Left, Self::Right, Self::Down]
-    }
+    pub const ALL: [Self; 4] = [Self::Up, Self::Left, Self::Right, Self::Down];
 
     pub fn left(&self) -> Self {
         match self {
@@ -107,18 +105,16 @@ impl From<&Heading> for Point {
 }
 
 impl Heading {
-    pub fn values() -> [Self; 8] {
-        [
-            Self::SouthEast,
-            Self::East,
-            Self::NorthEast,
-            Self::SouthWest,
-            Self::West,
-            Self::NorthWest,
-            Self::South,
-            Self::North,
-        ]
-    }
+    pub const ALL: [Self; 8] = [
+        Self::SouthEast,
+        Self::East,
+        Self::NorthEast,
+        Self::SouthWest,
+        Self::West,
+        Self::NorthWest,
+        Self::South,
+        Self::North,
+    ];
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
@@ -179,11 +175,11 @@ impl Point {
     }
 
     pub fn neighbors(&self) -> [Self; 4] {
-        Direction::values().map(|dir| self.add(&dir))
+        Direction::ALL.map(|dir| self.add(&dir))
     }
 
     pub fn all_neighbors(&self) -> [Self; 8] {
-        Heading::values().map(|head| self.add(&head))
+        Heading::ALL.map(|head| self.add(&head))
     }
 
     pub fn euclidean(&self, other: &Self) -> f64 {
@@ -227,16 +223,14 @@ impl From<&Direction3d> for Point3d {
 }
 
 impl Direction3d {
-    pub fn values() -> [Self; 6] {
-        [
-            Self::Up,
-            Self::Down,
-            Self::Left,
-            Self::Right,
-            Self::Forward,
-            Self::Backward,
-        ]
-    }
+    pub const ALL: [Self; 6] = [
+        Self::Up,
+        Self::Down,
+        Self::Left,
+        Self::Right,
+        Self::Forward,
+        Self::Backward,
+    ];
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Hash)]
@@ -290,7 +284,7 @@ impl Point3d {
     }
 
     pub fn neighbors(&self) -> [Self; 6] {
-        Direction3d::values().map(|dir| self.add(&dir))
+        Direction3d::ALL.map(|dir| self.add(&dir))
     }
 
     pub fn euclidean(&self, other: &Self) -> f64 {
