@@ -1,6 +1,8 @@
 package main
 
 import (
+	"strings"
+
 	"advent-of-code/lib/go/answer"
 	"advent-of-code/lib/go/file"
 	"advent-of-code/lib/go/util"
@@ -49,15 +51,15 @@ func calculatePowerConsumption(binaries Binaries) int {
 }
 
 func constructedValue(binaries Binaries, mostCommon bool) int {
-	rate := ""
+	var rate strings.Builder
 	for i := 0; i < len(binaries[0]) && len(binaries) > 1; i++ {
 		value := binaries.mostCommonAt(i)
 		if !mostCommon {
 			value = invertBit(value)
 		}
-		rate += value
+		rate.WriteString(value)
 	}
-	return util.ToDecimal(rate, 2)
+	return util.ToDecimal(rate.String(), 2)
 }
 
 func calculateLifeSupport(binaries Binaries) int {

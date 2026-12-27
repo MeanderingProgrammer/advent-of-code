@@ -3,6 +3,7 @@ package main
 import (
 	"crypto/md5"
 	"strconv"
+	"strings"
 	"sync"
 
 	"advent-of-code/lib/go/answer"
@@ -70,11 +71,11 @@ func getPassword(hasher Hasher, batch async.Batch, update func(map[int]string, [
 		}
 	}
 
-	result := ""
+	var result strings.Builder
 	for i := 0; i < len(password); i++ {
-		result += password[i]
+		result.WriteString(password[i])
 	}
-	return result
+	return result.String()
 }
 
 func part1(password map[int]string, digest []byte) {

@@ -1,4 +1,5 @@
 use aoc::prelude::*;
+use std::fmt::Write;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::thread;
@@ -8,6 +9,16 @@ struct State {
     prefix: String,
     index: AtomicUsize,
     done: AtomicBool,
+}
+
+impl State {
+    fn new(prefix: String) -> Self {
+        Self {
+            prefix,
+            index: AtomicUsize::new(0),
+            done: AtomicBool::new(false),
+        }
+    }
 }
 
 #[derive(Debug, Default)]
@@ -56,11 +67,7 @@ fn solution() {
 }
 
 fn get_password(prefix: String) -> Password {
-    let state = State {
-        prefix,
-        index: AtomicUsize::new(0),
-        done: AtomicBool::new(false),
-    };
+    let state = State::new(prefix);
     let password = Mutex::new(Password::default());
     thread::scope(|scope| {
         let threads = thread::available_parallelism().unwrap().get();
@@ -72,9 +79,14 @@ fn get_password(prefix: String) -> Password {
 }
 
 fn worker(state: &State, mutex: &Mutex<Password>, batch_size: usize) {
+    let mut inputs = vec![state.prefix.clone(); batch_size];
     while !state.done.load(Ordering::Relaxed) {
         let start = state.index.fetch_add(batch_size, Ordering::Relaxed);
-        let inputs = (start..start + batch_size).map(|i| format!("{}{}", state.prefix, i));
+        let inputs = inputs.iter_mut().enumerate().map(|(i, input)| {
+            input.truncate(state.prefix.len());
+            write!(input, "{}", start + i).unwrap();
+            input.as_str()
+        });
         for (i, [digest, _, _, _]) in Md5::hash(inputs).enumerate() {
             // First 5 hex characters == "00000"
             if digest & 0xfffff000 == 0 {

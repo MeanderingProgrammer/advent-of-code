@@ -7,13 +7,17 @@ pub struct Md5 {
 
 impl From<[String; 8]> for Md5 {
     fn from(values: [String; 8]) -> Self {
+        Self::from(values.each_ref().map(String::as_str))
+    }
+}
+
+impl From<[&str; 8]> for Md5 {
+    fn from(values: [&str; 8]) -> Self {
         let buffers = values.map(|value| {
             let len = value.len();
             assert!(len < 56);
             let mut buffer = [0; 64];
-            for (i, byte) in value.into_bytes().iter().enumerate() {
-                buffer[i] = *byte;
-            }
+            buffer[..len].copy_from_slice(value.as_bytes());
             buffer[len] = 0x80;
             let bits = (len as u64) * 8;
             buffer[56..64].copy_from_slice(&bits.to_le_bytes());
