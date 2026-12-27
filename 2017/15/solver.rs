@@ -24,8 +24,11 @@ impl Gen {
     }
 
     fn next(&mut self) -> u16 {
-        self.value *= self.factor;
-        self.value %= 2_147_483_647;
+        let value = self.value * self.factor;
+        // faster value % Mersenne prime
+        const MOD: usize = (1 << 31) - 1;
+        let value = (value & MOD) + (value >> 31);
+        self.value = if value < MOD { value } else { value - MOD };
         self.value as u16
     }
 
@@ -42,7 +45,7 @@ fn solution() {
     let lines = Reader::default().lines::<String>();
     let [a, b] = [&lines[0], &lines[1]].map(|s| Str::nth_rev(s, ' ', 0));
     let generators = [(a, 16_807, 4), (b, 48_271, 8)];
-    let values: Vec<(Vec<u16>, Vec<u16>)> = generators
+    let values: Vec<_> = generators
         .into_par_iter()
         .map(|(value, factor, multiple)| Gen { value, factor }.compute(multiple))
         .collect();
