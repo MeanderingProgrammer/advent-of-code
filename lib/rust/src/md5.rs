@@ -89,7 +89,7 @@ impl Md5 {
                 let byte: [u8; 4] = std::array::from_fn(|k| self.buffers[j][i * 4 + k]);
                 u32::from_le_bytes(byte)
             });
-            u32x8::new(buffers)
+            u32x8::from_array(buffers)
         });
 
         let [a, b, c, d] = Self::transform([a, b, c, d], m);

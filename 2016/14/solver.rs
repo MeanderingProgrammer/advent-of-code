@@ -1,6 +1,5 @@
 use aoc::prelude::*;
 use rayon::prelude::*;
-use std::collections::VecDeque;
 
 #[derive(Debug, Clone)]
 struct HashInfo {

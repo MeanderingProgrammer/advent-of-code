@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::collections::VecDeque;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 struct Blizzard {

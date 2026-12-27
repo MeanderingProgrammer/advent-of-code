@@ -1,6 +1,5 @@
 use aoc::intcode::{Bus, Computer};
 use aoc::prelude::*;
-use std::collections::VecDeque;
 
 const BAD_ITEMS: [&str; 5] = [
     "giant electromagnet",

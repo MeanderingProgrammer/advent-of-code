@@ -1,6 +1,5 @@
 use aoc::prelude::*;
 use std::cmp::Ordering;
-use std::collections::VecDeque;
 
 #[derive(Debug, Clone, Default)]
 struct Bridge(Vec<(u8, u8)>);

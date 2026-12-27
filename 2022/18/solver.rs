@@ -1,5 +1,4 @@
 use aoc::prelude::*;
-use std::collections::VecDeque;
 
 #[derive(Debug)]
 struct Bound {

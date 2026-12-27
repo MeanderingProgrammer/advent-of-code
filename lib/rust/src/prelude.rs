@@ -17,5 +17,6 @@ pub use crate::search;
 pub use crate::search::{Neighbors, WeightedNeighbors};
 pub use crate::str::Str;
 
+pub use std::collections::VecDeque;
 pub use std::convert::Infallible;
 pub use std::str::FromStr;
