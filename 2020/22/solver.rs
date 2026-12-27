@@ -1,6 +1,6 @@
 use aoc::prelude::*;
 
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone)]
 struct Deck {
     cards: VecDeque<u8>,
 }
@@ -50,16 +50,75 @@ impl Deck {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+#[derive(Debug)]
+enum Player {
+    One,
+    Two,
+}
+
+const MAX_CARDS: usize = 50;
+type State = [u8; MAX_CARDS + 1];
+
+#[derive(Debug, Clone)]
 struct Decks(Deck, Deck);
 
 impl Decks {
+    fn new(first: Deck, second: Deck) -> Self {
+        assert!(first.cards.len() + second.cards.len() <= MAX_CARDS);
+        Self(first, second)
+    }
+
+    fn score(mut self, recursive: bool) -> usize {
+        match self.play(recursive) {
+            Player::One => self.0.score(),
+            Player::Two => self.1.score(),
+        }
+    }
+
+    fn play(&mut self, recursive: bool) -> Player {
+        let mut states = HashSet::default();
+        while !self.done() {
+            if !states.insert(self.state()) {
+                return Player::One;
+            }
+            self.next(recursive);
+        }
+        if self.0.empty() {
+            Player::Two
+        } else {
+            Player::One
+        }
+    }
+
+    fn next(&mut self, recursive: bool) {
+        let (card1, card2) = (self.0.next(), self.1.next());
+        let winner = if recursive && self.can_split(card1, card2) {
+            self.split(card1, card2).play(recursive)
+        } else if card1 > card2 {
+            Player::One
+        } else {
+            Player::Two
+        };
+        match winner {
+            Player::One => self.0.add(card1, card2),
+            Player::Two => self.1.add(card2, card1),
+        }
+    }
+
     fn done(&self) -> bool {
         self.0.empty() || self.1.empty()
     }
 
-    fn next(&mut self) -> (u8, u8) {
-        (self.0.next(), self.1.next())
+    fn state(&self) -> State {
+        let mut state = [0; MAX_CARDS + 1];
+        let offset = self.0.cards.len() + 1;
+        for (i, &card) in self.0.cards.iter().enumerate() {
+            state[i] = card;
+        }
+        for (i, &card) in self.1.cards.iter().enumerate() {
+            state[offset + i] = card;
+        }
+        state
     }
 
     fn can_split(&self, i1: u8, i2: u8) -> bool {
@@ -67,57 +126,7 @@ impl Decks {
     }
 
     fn split(&self, i1: u8, i2: u8) -> Self {
-        Self(self.0.split(i1), self.1.split(i2))
-    }
-}
-
-#[derive(Debug)]
-enum Player {
-    One,
-    Two,
-}
-
-#[derive(Debug, Clone)]
-struct Game {
-    decks: Decks,
-    states: HashSet<Decks>,
-}
-
-impl Game {
-    fn new(decks: Decks) -> Self {
-        Self {
-            decks,
-            states: HashSet::default(),
-        }
-    }
-
-    fn play(&mut self, recursize: bool) -> Player {
-        while !self.decks.done() {
-            if !self.states.insert(self.decks.clone()) {
-                return Player::One;
-            }
-            self.next(recursize);
-        }
-        if !self.decks.0.empty() {
-            Player::One
-        } else {
-            Player::Two
-        }
-    }
-
-    fn next(&mut self, recursize: bool) {
-        let (card1, card2) = self.decks.next();
-        let winner = if recursize && self.decks.can_split(card1, card2) {
-            Self::new(self.decks.split(card1, card2)).play(recursize)
-        } else if card1 > card2 {
-            Player::One
-        } else {
-            Player::Two
-        };
-        match winner {
-            Player::One => self.decks.0.add(card1, card2),
-            Player::Two => self.decks.1.add(card2, card1),
-        }
+        Self::new(self.0.split(i1), self.1.split(i2))
     }
 }
 
@@ -127,16 +136,7 @@ fn main() {
 
 fn solution() {
     let decks = Reader::default().groups::<Deck>();
-    let game = Game::new(Decks(decks[0].clone(), decks[1].clone()));
-    answer::part1(32102, play(&game, false));
-    answer::part2(34173, play(&game, true));
-}
-
-fn play(game: &Game, recursize: bool) -> usize {
-    let mut game = game.clone();
-    let deck = match game.play(recursize) {
-        Player::One => &game.decks.0,
-        Player::Two => &game.decks.1,
-    };
-    deck.score()
+    let decks = Decks::new(decks[0].clone(), decks[1].clone());
+    answer::part1(32102, decks.clone().score(false));
+    answer::part2(34173, decks.clone().score(true));
 }
