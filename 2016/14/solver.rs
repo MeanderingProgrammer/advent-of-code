@@ -43,16 +43,15 @@ impl Hasher {
         for _ in 0..(self.n) {
             digests = Md5::from(digests).compute();
         }
-        Md5::from(digests)
-            .buffers
+        digests
             .into_iter()
             .enumerate()
-            .filter_map(|(i, hash)| {
-                let hash = &hash[0..32];
-                Self::repeat(hash, 3).map(|triple| HashInfo {
+            .filter_map(|(i, digest)| {
+                let hash = digest.hex();
+                Self::repeat(&hash, 3).map(|triple| HashInfo {
                     i: start + i,
                     triple,
-                    quintuple: Self::repeat(hash, 5),
+                    quintuple: Self::repeat(&hash, 5),
                 })
             })
             .collect()

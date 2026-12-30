@@ -9,7 +9,7 @@ pub use crate::intcode;
 pub use crate::iter::Iter;
 pub use crate::math;
 pub use crate::matrix::Matrix;
-pub use crate::md5::Md5;
+pub use crate::md5::{Digest, Md5};
 pub use crate::point::{Direction, Direction3d, Heading, Point, Point3d};
 pub use crate::queue::{HeapKind, PriorityQueue};
 pub use crate::reader::Reader;

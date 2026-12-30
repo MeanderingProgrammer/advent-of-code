@@ -87,12 +87,13 @@ fn worker(state: &State, mutex: &Mutex<Password>, batch_size: usize) {
             write!(input, "{}", start + i).unwrap();
             input.as_str()
         });
-        for (i, [digest, _, _, _]) in Md5::hash(inputs).enumerate() {
+        for (i, digest) in Md5::hash(inputs).enumerate() {
+            let word = digest[0];
             // First 5 hex characters == "00000"
-            if digest & 0xfffff000 == 0 {
+            if word & 0xfffff000 == 0 {
                 // Retrieve characters 6 & 7
-                let c1 = ((digest & 0xf00) >> 8) as u8;
-                let c2 = ((digest & 0x0f0) >> 4) as u8;
+                let c1 = ((word & 0xf00) >> 8) as u8;
+                let c2 = ((word & 0x0f0) >> 4) as u8;
                 let mut password = mutex.lock().unwrap();
                 password.add(start + i, c1, c2);
                 if password.done() {

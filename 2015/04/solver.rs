@@ -40,7 +40,7 @@ impl Miner {
             input.as_str()
         });
         Md5::hash(inputs)
-            .position(|[digest, _, _, _]| digest & self.mask == 0)
+            .position(|digest| digest[0] & self.mask == 0)
             .map(|i| start + i)
     }
 }
