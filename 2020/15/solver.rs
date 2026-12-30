@@ -1,30 +1,40 @@
 use aoc::prelude::*;
 
+const THRESHOLD: usize = 1 << 16;
+
 fn main() {
     answer::timer(solution);
 }
 
 fn solution() {
     let values = Reader::default().split(",");
-    answer::part1(240, run(&values, 2_020, 1_000));
-    answer::part2(505, run(&values, 30_000_000, 5_000_000));
+    answer::part1(240, run(&values, 2_020));
+    answer::part2(505, run(&values, 30_000_000));
 }
 
-fn run(values: &[usize], n: usize, split: usize) -> usize {
-    let mut small: Vec<u32> = vec![0; split];
-    let mut large: HashMap<usize, u32> = HashMap::default();
+fn run(values: &[usize], n: usize) -> usize {
+    let mut spoken = vec![0; n];
+    let mut seen = vec![BitSet::default(); n / 64];
+
     for i in 0..values.len() - 1 {
-        small[values[i]] = (i + 1) as u32;
+        spoken[values[i]] = (i + 1) as u32;
     }
-    let mut current: usize = *values.last().unwrap();
+
+    let mut current = *values.last().unwrap();
     for i in values.len()..n {
-        let previous = if current < split {
-            let value = small[current];
-            small[current] = i as u32;
-            value as usize
+        let previous = if current < THRESHOLD {
+            std::mem::replace(&mut spoken[current], i as u32)
         } else {
-            large.insert(current, i as u32).unwrap_or(0) as usize
-        };
+            let base = current / 64;
+            let offset = (current % 64) as u8;
+            if seen[base].contains(offset) {
+                std::mem::replace(&mut spoken[current], i as u32)
+            } else {
+                seen[base].add(offset);
+                spoken[current] = i as u32;
+                0
+            }
+        } as usize;
         current = if previous == 0 { 0 } else { i - previous };
     }
     current
