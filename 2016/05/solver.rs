@@ -60,7 +60,7 @@ fn main() {
 }
 
 fn solution() {
-    let prefix = Reader::default().line();
+    let prefix = Reader::default().parse();
     let password = get_password(prefix);
     answer::part1("d4cd2ee1", &to_hex(&password.part1()));
     answer::part2("f2c730e5", &to_hex(&password.part2()));

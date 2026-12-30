@@ -47,7 +47,7 @@ fn main() {
 }
 
 fn solution() {
-    let goal = Reader::default().line();
+    let goal = Reader::default().parse();
     answer::part1(419, compute(goal, true));
     answer::part2(295229, compute(goal, false));
 }

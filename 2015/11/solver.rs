@@ -5,13 +5,17 @@ struct PasswordGenerator {
     value: Vec<u8>,
 }
 
-impl PasswordGenerator {
-    fn new(value: String) -> Self {
-        Self {
-            value: value.chars().map(Char::lower_index).collect(),
-        }
-    }
+impl FromStr for PasswordGenerator {
+    type Err = Infallible;
 
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        Ok(Self {
+            value: s.chars().map(Char::lower_index).collect(),
+        })
+    }
+}
+
+impl PasswordGenerator {
     fn next(&mut self) {
         let index = match self.last_index_under(25) {
             None => {
@@ -64,8 +68,7 @@ fn main() {
 }
 
 fn solution() {
-    let value = Reader::default().line();
-    let mut generator = PasswordGenerator::new(value);
+    let mut generator = Reader::default().parse();
     answer::part1("hxbxxyzz", &run(&mut generator));
     answer::part2("hxcaabcc", &run(&mut generator));
 }

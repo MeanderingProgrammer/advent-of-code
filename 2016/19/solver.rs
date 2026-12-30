@@ -5,7 +5,7 @@ fn main() {
 }
 
 fn solution() {
-    let n = Reader::default().line();
+    let n = Reader::default().parse();
     answer::part1(1834903, solve(n, true));
     answer::part2(1420280, solve(n, false));
 }

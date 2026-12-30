@@ -43,10 +43,10 @@ fn main() {
 }
 
 fn solution() {
-    let line: String = Reader::default().line();
+    let line: String = Reader::default().parse();
     let (start, end) = line.split_once('-').unwrap();
     let (start, end): (usize, usize) = (start.parse().unwrap(), end.parse().unwrap());
-    let passwords: Vec<Password> = (start..=end)
+    let passwords: Vec<_> = (start..=end)
         .map(|value| Password {
             value: value.to_string().chars().collect(),
         })

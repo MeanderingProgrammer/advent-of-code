@@ -71,8 +71,7 @@ fn main() {
 }
 
 fn solution() {
-    let line: String = Reader::default().line();
-    let buttons = line.split(" ").map(|s| s.parse().unwrap()).collect();
+    let buttons = Reader::default().split(" ");
 
     let mut part1 = 0;
     let mut part2 = 0;

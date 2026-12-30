@@ -87,7 +87,7 @@ fn main() {
 
 fn solution() {
     let rock_formations = Reader::default().lines::<RockFormation>();
-    let mut grid: Grid<char> = Grid::default();
+    let mut grid = Grid::default();
     rock_formations
         .iter()
         .flat_map(|rock_formation| rock_formation.fill())

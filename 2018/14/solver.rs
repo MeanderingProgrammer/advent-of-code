@@ -8,16 +8,20 @@ struct Recipes {
     goal: Vec<u8>,
 }
 
-impl Recipes {
-    fn new(goal: &str) -> Self {
-        Self {
+impl FromStr for Recipes {
+    type Err = Infallible;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        Ok(Self {
             e1: 0,
             e2: 1,
             scores: vec![3, 7],
-            goal: goal.chars().map(Char::digit).collect(),
-        }
+            goal: s.chars().map(Char::digit).collect(),
+        })
     }
+}
 
+impl Recipes {
     fn evolve(&mut self) {
         while !self.step() {}
     }
@@ -68,8 +72,8 @@ fn main() {
 }
 
 fn solution() {
-    let goal: String = Reader::default().line();
-    let mut recipes = Recipes::new(&goal);
+    let goal: String = Reader::default().parse();
+    let mut recipes: Recipes = goal.parse().unwrap();
     recipes.evolve();
     answer::part1("2103141159", &recipes.part1(goal.parse().unwrap()));
     answer::part2(20165733, recipes.part2());

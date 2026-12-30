@@ -5,27 +5,8 @@ use std::io::Write;
 use tempfile::tempdir;
 
 #[test]
-fn test_chars() {
-    validate(&["abcd"], |reader| reader.chars(), vec!['a', 'b', 'c', 'd']);
-}
-
-#[test]
-fn test_csv() {
-    validate(&["1,5,9,-12"], |reader| reader.csv(), vec![1, 5, 9, -12]);
-}
-
-#[test]
-fn test_groups() {
-    validate(
-        &["ab", "cd", "", "efg", "hi", "j"],
-        |reader| reader.groups(),
-        vec!["ab\ncd".to_string(), "efg\nhi\nj".to_string()],
-    );
-}
-
-#[test]
-fn test_line() {
-    validate(&["abcd"], |reader| reader.line(), "abcd".to_string());
+fn test_parse() {
+    validate(&["abcd"], |reader| reader.parse(), "abcd".to_string());
 }
 
 #[test]
@@ -43,6 +24,25 @@ fn test_lines_int() {
         &["12", "-75", "105"],
         |reader| reader.lines(),
         vec![12, -75, 105],
+    );
+}
+
+#[test]
+fn test_chars() {
+    validate(&["abcd"], |reader| reader.chars(), vec!['a', 'b', 'c', 'd']);
+}
+
+#[test]
+fn test_csv() {
+    validate(&["1,5,9,-12"], |reader| reader.csv(), vec![1, 5, 9, -12]);
+}
+
+#[test]
+fn test_groups() {
+    validate(
+        &["ab", "cd", "", "efg", "hi", "j"],
+        |reader| reader.groups(),
+        vec!["ab\ncd".to_string(), "efg\nhi\nj".to_string()],
     );
 }
 

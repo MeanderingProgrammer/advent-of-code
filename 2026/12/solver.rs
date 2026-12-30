@@ -175,11 +175,7 @@ fn main() {
 }
 
 fn solution() {
-    let data = Reader::default().lines::<String>().join("\n");
-    let rooms: Vec<_> = data
-        .split("\n\n\n")
-        .map(|group| group.parse().unwrap())
-        .collect();
+    let rooms = Reader::default().split("\n\n\n");
     let mut rooms = Rooms::new(rooms);
     answer::part1(822133334854362, rooms.solve('T', 8));
 }

@@ -60,29 +60,26 @@ impl Reader {
         self.read().lines().map(|s| s.parse().unwrap()).collect()
     }
 
-    pub fn groups<T: FromStr<Err: Debug>>(&self) -> Vec<T> {
+    pub fn split<T: FromStr<Err: Debug>>(&self, pattern: &str) -> Vec<T> {
         self.read()
-            .split("\n\n")
+            .split(pattern)
             .map(|s| s.parse().unwrap())
             .collect()
     }
 
-    pub fn line<T: FromStr<Err: Debug>>(&self) -> T {
-        self.lines().remove(0)
-    }
-
     pub fn chars<T: FromChar>(&self) -> Vec<T> {
-        self.line::<String>()
+        self.read()
             .chars()
             .map(|ch| T::from_char(ch).unwrap())
             .collect()
     }
 
     pub fn csv<T: FromStr<Err: Debug>>(&self) -> Vec<T> {
-        self.line::<String>()
-            .split(',')
-            .map(|s| s.parse().unwrap())
-            .collect()
+        self.split(",")
+    }
+
+    pub fn groups<T: FromStr<Err: Debug>>(&self) -> Vec<T> {
+        self.split("\n\n")
     }
 
     fn read(&self) -> String {
