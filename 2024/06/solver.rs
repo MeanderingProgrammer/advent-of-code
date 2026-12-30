@@ -52,7 +52,7 @@ fn follow(grid: &Grid<Element>, start: &Point, obstacle: Option<&Point>) -> Opti
         point: start.clone(),
         direction: Direction::Up,
     };
-    while grid.has(&state.point) {
+    while grid.contains_key(&state.point) {
         if seen.contains(&state) {
             return None;
         }

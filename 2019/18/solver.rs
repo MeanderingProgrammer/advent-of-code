@@ -123,7 +123,7 @@ fn split(mut grid: Grid<Element>) -> Grid<Element> {
     starts
         .iter()
         .map(|heading| start.add(heading))
-        .for_each(|point| grid.add(point, Element::Start));
+        .for_each(|point| grid.insert(point, Element::Start));
 
     grid
 }

@@ -64,7 +64,7 @@ impl Neighbors for Contraption {
         std::iter::once(first)
             .chain(second)
             .map(|direction| State::new(node.point.add(&direction), direction))
-            .filter(|state| self.grid.has(&state.point))
+            .filter(|state| self.grid.contains_key(&state.point))
     }
 }
 

@@ -37,7 +37,7 @@ impl Traverser {
         while let Some(point) = position {
             seen.push(point.clone());
             let forward = point.add(&direction);
-            let next = if self.grid.has(&forward) {
+            let next = if self.grid.contains_key(&forward) {
                 Some((forward, direction.clone()))
             } else {
                 Direction::ALL
@@ -58,7 +58,7 @@ impl Traverser {
     }
 
     fn valid(&self, seen: &[Point], point: &Point) -> bool {
-        self.grid.has(point) && !seen.contains(point)
+        self.grid.contains_key(point) && !seen.contains(point)
     }
 
     fn letters(&self, seen: &[Point]) -> String {

@@ -63,7 +63,7 @@ impl WeightedNeighbors for Cave {
         } else {
             let tools = &self.cave[point].tools;
             for neighbor in point.neighbors() {
-                if self.cave.has(&neighbor) {
+                if self.cave.contains_key(&neighbor) {
                     let region = &self.cave[&neighbor];
                     if region.tools.contains(tool) {
                         result.push((Node::new(neighbor, tool.clone()), 1));
@@ -98,7 +98,7 @@ impl Cave {
             for y in 0..=self.target.y + self.buffer {
                 let point = Point::new(x, y);
                 let region = self.region(&point);
-                self.cave.add(point, region);
+                self.cave.insert(point, region);
             }
         }
     }

@@ -13,8 +13,8 @@ struct Race {
 impl Race {
     fn new(mut grid: Grid<char>) -> Self {
         let (start, finish) = (grid.value(&'S'), grid.value(&'E'));
-        grid.add(start.clone(), '.');
-        grid.add(finish.clone(), '.');
+        grid.insert(start.clone(), '.');
+        grid.insert(finish.clone(), '.');
         Self {
             grid,
             start,
@@ -82,7 +82,7 @@ impl Race {
                 if distance < 2 || distance > duration {
                     continue;
                 }
-                if !self.grid.has(&option) || self.grid[&option] != '.' {
+                if !self.grid.contains_key(&option) || self.grid[&option] != '.' {
                     continue;
                 }
                 let cheat_time = i + distance + self.distances.get(&option).unwrap();

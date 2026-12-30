@@ -61,7 +61,7 @@ impl Particles {
     fn grid_str(&self, time: i32) -> String {
         let mut grid: Grid<char> = Grid::default();
         self.at(time).into_iter().for_each(|position| {
-            grid.add(position, '#');
+            grid.insert(position, '#');
         });
         grid.to_string()
     }

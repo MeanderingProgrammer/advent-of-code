@@ -60,14 +60,14 @@ impl SandFlow {
             let next = [Heading::South, Heading::SouthWest, Heading::SouthEast]
                 .iter()
                 .map(|heading| grain.add(heading))
-                .find(|point| !self.grid.has(point));
+                .find(|point| !self.grid.contains_key(point));
             if next.is_none() {
                 break;
             }
             grain = next.unwrap();
         }
         if self.with_floor || grain.y < self.max_height {
-            self.grid.add(grain.clone(), 'O');
+            self.grid.insert(grain.clone(), 'O');
         }
         if self.with_floor {
             grain == self.start
@@ -91,7 +91,7 @@ fn solution() {
     rock_formations
         .iter()
         .flat_map(|rock_formation| rock_formation.fill())
-        .for_each(|point| grid.add(point, '#'));
+        .for_each(|point| grid.insert(point, '#'));
 
     answer::part1(610, fill(grid.clone(), false));
     answer::part2(27194, fill(grid.clone(), true));

@@ -79,8 +79,8 @@ impl Platform {
                 next = next.add(direction);
             }
             if rock != next {
-                self.grid.add(rock, Value::Empty);
-                self.grid.add(next, Value::Round);
+                self.grid.insert(rock, Value::Empty);
+                self.grid.insert(next, Value::Round);
             }
         });
     }

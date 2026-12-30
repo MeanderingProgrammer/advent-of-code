@@ -71,7 +71,7 @@ impl Elves {
         let mut grid = Grid::default();
         self.locations
             .iter()
-            .for_each(|point| grid.add(point.clone(), true));
+            .for_each(|point| grid.insert(point.clone(), true));
         let total_size = grid.bounds().size() as usize;
         total_size - self.locations.len()
     }

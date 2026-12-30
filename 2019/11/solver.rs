@@ -24,7 +24,7 @@ impl PaintBot {
         self.grid
             .iter()
             .filter(|(_, value)| **value == 1)
-            .for_each(|(position, _)| grid.add(position.clone(), '#'));
+            .for_each(|(position, _)| grid.insert(position.clone(), '#'));
         grid.to_string()
     }
 }

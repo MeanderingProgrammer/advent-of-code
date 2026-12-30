@@ -1,7 +1,5 @@
 use aoc::prelude::*;
 
-type Point = (i16, i16);
-
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 enum State {
     Clean,
@@ -21,53 +19,63 @@ impl FromChar for State {
 }
 
 impl State {
-    fn rotations(&self) -> usize {
+    fn turn(&self, direction: &Direction) -> Direction {
         match self {
-            Self::Weakened => 0,
-            Self::Clean => 1,
-            Self::Flagged => 2,
-            Self::Infected => 3,
+            Self::Clean => direction.left(),
+            Self::Weakened => direction.clone(),
+            Self::Flagged => direction.opposite(),
+            Self::Infected => direction.right(),
+        }
+    }
+
+    fn simplified(&self) -> Self {
+        match self {
+            Self::Clean => Self::Infected,
+            Self::Infected => Self::Clean,
+            _ => unreachable!(),
+        }
+    }
+
+    fn expanded(&self) -> Self {
+        match self {
+            Self::Clean => Self::Weakened,
+            Self::Weakened => Self::Infected,
+            Self::Infected => Self::Flagged,
+            Self::Flagged => Self::Clean,
         }
     }
 }
 
 #[derive(Debug)]
 struct Virus {
-    grid: HashMap<Point, State>,
-    transitions: HashMap<State, State>,
+    grid: Grid<State>,
     position: Point,
-    direction: usize,
-    directions: [Point; 4],
+    direction: Direction,
     infections: usize,
 }
 
 impl Virus {
-    fn new(grid: HashMap<Point, State>, transitions: HashMap<State, State>) -> Self {
-        let (mut x, mut y) = (0, 0);
-        for point in grid.keys() {
-            (x, y) = (x.max(point.0), y.max(point.1));
-        }
+    fn new(grid: Grid<State>) -> Self {
+        let center = grid.bounds().upper.x / 2;
         Self {
             grid,
-            transitions,
-            position: (x / 2, y / 2),
-            direction: 0,
-            directions: [(0, -1), (-1, 0), (0, 1), (1, 0)],
+            position: Point::new(center, center),
+            direction: Direction::Up,
             infections: 0,
         }
     }
 
-    fn burst(&mut self) {
-        let state = self.grid.get(&self.position).unwrap_or(&State::Clean);
-        self.direction = (self.direction + state.rotations()) % self.directions.len();
-        let (dx, dy) = self.directions[self.direction];
-        let new_state = self.transitions.get(state).unwrap();
-        self.grid.insert(self.position, new_state.clone());
-        self.infections += match new_state {
+    fn burst(&mut self, transition: impl Fn(&State) -> State) {
+        let position = self.position.clone();
+        let current = self.grid.get(&position).unwrap_or(&State::Clean);
+        self.direction = current.turn(&self.direction);
+        let next = transition(current);
+        self.infections += match next {
             State::Infected => 1,
             _ => 0,
         };
-        self.position = (self.position.0 + dx, self.position.1 + dy);
+        self.grid.insert(position, next);
+        self.position = self.position.add(&self.direction);
     }
 }
 
@@ -76,31 +84,15 @@ fn main() {
 }
 
 fn solution() {
-    let lines = Reader::default().lines::<String>();
-    let mut grid: HashMap<Point, State> = HashMap::default();
-    for (y, line) in lines.iter().enumerate() {
-        for (x, ch) in line.char_indices() {
-            grid.insert((x as i16, y as i16), State::from_char(ch).unwrap());
-        }
-    }
-    let simplified = HashMap::from_iter([
-        (State::Clean, State::Infected),
-        (State::Infected, State::Clean),
-    ]);
-    answer::part1(5575, run(&grid, 10_000, simplified));
-    let expanded = HashMap::from_iter([
-        (State::Clean, State::Weakened),
-        (State::Weakened, State::Infected),
-        (State::Infected, State::Flagged),
-        (State::Flagged, State::Clean),
-    ]);
-    answer::part2(2511991, run(&grid, 10_000_000, expanded));
+    let grid = Reader::default().grid();
+    answer::part1(5575, run(&grid, 10_000, State::simplified));
+    answer::part2(2511991, run(&grid, 10_000_000, State::expanded));
 }
 
-fn run(grid: &HashMap<Point, State>, n: usize, transitions: HashMap<State, State>) -> usize {
-    let mut virus = Virus::new(grid.clone(), transitions);
+fn run(grid: &Grid<State>, n: usize, transition: impl Fn(&State) -> State) -> usize {
+    let mut virus = Virus::new(grid.clone());
     for _ in 0..n {
-        virus.burst();
+        virus.burst(&transition);
     }
     virus.infections
 }

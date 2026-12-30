@@ -55,7 +55,7 @@ impl WeightedNeighbors for Map {
                 let traveled = if turn { self.resistance } else { 1 };
                 let length = traveled + if turn { 0 } else { node.length };
                 let point = node.go(&direction, traveled);
-                if length <= self.max_repeats && self.grid.has(&point) {
+                if length <= self.max_repeats && self.grid.contains_key(&point) {
                     let cost = (1..=traveled)
                         .map(|i| node.go(&direction, i))
                         .map(|point| self.grid[&point] as u16)

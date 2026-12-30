@@ -49,7 +49,7 @@ impl SeatingChart {
         }
         let changed = !changes.is_empty();
         for (point, seat) in changes {
-            self.chart.add(point, seat);
+            self.chart.insert(point, seat);
         }
         changed
     }

@@ -35,8 +35,8 @@ struct Maze {
 impl Maze {
     fn new(mut grid: Grid<char>) -> Self {
         let (start, end) = (grid.value(&'S'), grid.value(&'E'));
-        grid.add(start.clone(), '.');
-        grid.add(end.clone(), '.');
+        grid.insert(start.clone(), '.');
+        grid.insert(end.clone(), '.');
         Self { grid, start, end }
     }
 

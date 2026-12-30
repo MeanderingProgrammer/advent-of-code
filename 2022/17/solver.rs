@@ -49,7 +49,7 @@ impl FallingShape {
     fn collides(&self, grid: &Grid<char>) -> bool {
         self.points()
             .iter()
-            .any(|point| grid.has(point) || point.y < 0 || point.x < 0 || point.x > 6)
+            .any(|point| grid.contains_key(point) || point.y < 0 || point.x < 0 || point.x > 6)
     }
 }
 
@@ -160,7 +160,7 @@ fn simulate<'a>(
         falling_shape
             .points()
             .into_iter()
-            .for_each(|point| grid.add(point, '#'));
+            .for_each(|point| grid.insert(point, '#'));
 
         rocks_dropped += 1;
 

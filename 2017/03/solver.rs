@@ -12,7 +12,7 @@ impl Default for Context {
     fn default() -> Self {
         let mut grid = Grid::default();
         let (point, value) = (Point::default(), 1);
-        grid.add(point.clone(), value);
+        grid.insert(point.clone(), value);
         Self {
             grid,
             point,
@@ -34,9 +34,9 @@ impl Context {
                 .map(|point| self.grid.get_or(&point, 0))
                 .sum()
         };
-        self.grid.add(self.point.clone(), self.value);
+        self.grid.insert(self.point.clone(), self.value);
         let next_direction = self.direction.left();
-        if !self.grid.has(&self.point.add(&next_direction)) {
+        if !self.grid.contains_key(&self.point.add(&next_direction)) {
             self.direction = next_direction;
         }
     }

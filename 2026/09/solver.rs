@@ -183,7 +183,7 @@ impl Puzzle {
             if tile.candidates == previous {
                 continue;
             }
-            self.grid.add(point.clone(), tile);
+            self.grid.insert(point.clone(), tile);
             if self.premature_loop(&point) {
                 return false;
             }
@@ -213,7 +213,7 @@ impl Puzzle {
         };
         for candidate in self.grid[point].pipes() {
             let mut next = self.clone();
-            next.grid.add(point.clone(), candidate.into());
+            next.grid.insert(point.clone(), candidate.into());
             if next.premature_loop(point) {
                 continue;
             }

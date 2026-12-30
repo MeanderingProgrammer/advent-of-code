@@ -53,7 +53,7 @@ fn build_grid(instructions: &[Instruction]) -> Grid<u16> {
         .map(|(value, _)| value)
         .copied()
         .unwrap();
-    grid.add(Point::default(), corner);
+    grid.insert(Point::default(), corner);
     seen.insert(corner);
 
     for x in 0..size - 1 {
@@ -63,7 +63,7 @@ fn build_grid(instructions: &[Instruction]) -> Grid<u16> {
             .find(|target| graph[target].len() <= 3)
             .copied()
             .unwrap();
-        grid.add(Point::new(x + 1, 0), right);
+        grid.insert(Point::new(x + 1, 0), right);
         seen.insert(right);
     }
 
@@ -71,7 +71,7 @@ fn build_grid(instructions: &[Instruction]) -> Grid<u16> {
         for x in 0..size {
             let source = grid[&Point::new(x, y - 1)];
             let below = graph[&source].difference(&seen).next().copied().unwrap();
-            grid.add(Point::new(x, y), below);
+            grid.insert(Point::new(x, y), below);
             seen.insert(below);
         }
     }

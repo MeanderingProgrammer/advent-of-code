@@ -33,7 +33,7 @@ impl<T: FromChar, S: AsRef<str>> From<&Vec<S>> for Grid<T> {
             for (x, ch) in line.as_ref().char_indices() {
                 let point = Point::new(x as i32, y as i32);
                 if let Some(value) = T::from_char(ch) {
-                    grid.add(point, value);
+                    grid.insert(point, value);
                 }
             }
         }
@@ -42,7 +42,7 @@ impl<T: FromChar, S: AsRef<str>> From<&Vec<S>> for Grid<T> {
 }
 
 impl<T> Grid<T> {
-    pub fn add(&mut self, point: Point, value: T) {
+    pub fn insert(&mut self, point: Point, value: T) {
         self.grid.insert(point, value);
     }
 
@@ -54,7 +54,7 @@ impl<T> Grid<T> {
         self.grid.get(point)
     }
 
-    pub fn has(&self, point: &Point) -> bool {
+    pub fn contains_key(&self, point: &Point) -> bool {
         self.grid.contains_key(point)
     }
 
@@ -81,7 +81,7 @@ impl<T> Grid<T> {
                 let neighbors = point
                     .neighbors()
                     .into_iter()
-                    .filter(|neighbor| self.has(neighbor))
+                    .filter(|neighbor| self.contains_key(neighbor))
                     .collect();
                 (point.clone(), neighbors)
             })
@@ -135,7 +135,7 @@ impl<T: Clone> Grid<T> {
     fn transform(&self, f: impl Fn(&Point) -> Point) -> Self {
         let mut result = Self::default();
         for (point, value) in self.grid.iter() {
-            result.add(f(point), value.clone());
+            result.insert(f(point), value.clone());
         }
         result
     }

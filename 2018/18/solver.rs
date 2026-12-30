@@ -46,7 +46,7 @@ impl Landscape {
             }
         }
         for (point, value) in updates {
-            self.grid.add(point, value);
+            self.grid.insert(point, value);
         }
     }
 
@@ -54,7 +54,7 @@ impl Landscape {
         point
             .all_neighbors()
             .iter()
-            .filter(|neighbor| self.grid.has(neighbor) && self.grid[neighbor] == state)
+            .filter(|neighbor| self.grid.contains_key(neighbor) && self.grid[neighbor] == state)
             .count()
     }
 

@@ -13,7 +13,7 @@ impl Neighbors for Map {
         let max = self.grid[node] + 1;
         node.neighbors()
             .into_iter()
-            .filter(move |neighbor| self.grid.has(neighbor) && self.grid[neighbor] <= max)
+            .filter(move |neighbor| self.grid.contains_key(neighbor) && self.grid[neighbor] <= max)
     }
 }
 
@@ -46,10 +46,10 @@ fn solution() {
 
 fn get_map(mut grid: Grid<u8>) -> (Map, Point) {
     let start = grid.value(&index('S'));
-    grid.add(start.clone(), index('a'));
+    grid.insert(start.clone(), index('a'));
 
     let end = grid.value(&index('E'));
-    grid.add(end.clone(), index('z'));
+    grid.insert(end.clone(), index('z'));
 
     (Map { grid, end }, start)
 }
