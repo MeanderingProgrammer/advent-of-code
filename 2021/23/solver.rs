@@ -90,19 +90,17 @@ impl Pod {
 }
 
 #[derive(Debug, Clone, Hash, PartialEq, Eq)]
-struct Burrow {
+struct State {
     pods: BTreeMap<u8, Pod>,
-    size: u8,
 }
 
-impl Burrow {
+impl State {
     fn new(grid: Grid<Pod>) -> Self {
-        let pods: BTreeMap<u8, Pod> = grid
+        let pods = grid
             .iter()
             .map(|(p, pod)| (Pod::id(p.x as u8, p.y as u8), pod.clone()))
             .collect();
-        let size = (pods.len() / 4) as u8;
-        Self { pods, size }
+        Self { pods }
     }
 
     fn has(&self, id: u8) -> bool {
@@ -111,81 +109,6 @@ impl Burrow {
 
     fn done(&self) -> bool {
         self.pods.iter().all(|(id, pod)| pod.correct(*id))
-    }
-
-    fn neighbors(&self) -> impl Iterator<Item = (Self, u32)> {
-        let mut room: Vec<(u8, u8)> = Vec::default();
-        let mut hall: Vec<(u8, u8)> = Vec::default();
-        self.pods
-            .iter()
-            .map(|(start, pod)| (*start, self.neighbor(*start, pod)))
-            .for_each(|(start, mut ends)| {
-                if ends.len() == 1 && Pod::y(ends[0]) == 0 {
-                    room.push((start, ends.pop().unwrap()));
-                } else {
-                    ends.into_iter().for_each(|end| hall.push((start, end)));
-                }
-            });
-        // If we can go to a room only make those moves
-        let moves = if !room.is_empty() { room } else { hall };
-        moves.into_iter().map(|(start, end)| self.apply(start, end))
-    }
-
-    fn neighbor(&self, start: u8, pod: &Pod) -> Vec<u8> {
-        let (x, y) = (Pod::x(start), Pod::y(start));
-        if y > 0 {
-            // Pod: in a room
-            let top = (1..y).map(|y| Pod::id(x, y)).all(|id| !self.has(id));
-            if !top {
-                // Pod: in a room & not at top
-                //   -> can't move
-                vec![]
-            } else {
-                // Pod: in a room & at the top
-                if pod.correct(start) {
-                    // Pod: in a room & at the top & correct
-                    let below_settled = (y + 1..=self.size)
-                        .map(|y| Pod::id(x, y))
-                        .filter_map(|id| self.pods.get(&id).map(|pod| (id, pod)))
-                        .all(|(id, pod)| pod.correct(id));
-                    if below_settled {
-                        // Pod: in a room & at the top & correct & below settled
-                        //   -> in its final position
-                        vec![]
-                    } else {
-                        // Pod: in a room & at the top & correct & below not settled
-                        //   -> need to move somewhere in the hall
-                        self.hall(start, pod)
-                    }
-                } else {
-                    // Pod: in a room & at the top & not correct
-                    //   -> try to move to correct room, fallback to hall
-                    self.room(start, pod)
-                        .map(|point| vec![point])
-                        .unwrap_or_else(|| self.hall(start, pod))
-                }
-            }
-        } else {
-            // Pod: in the hall
-            //   -> try to move pod to correct room
-            self.room(start, pod)
-                .map(|point| vec![point])
-                .unwrap_or_default()
-        }
-    }
-
-    fn room(&self, start: u8, pod: &Pod) -> Option<u8> {
-        match self.in_room(pod.col()) {
-            None => None,
-            Some(room) => {
-                let blocked = pod.path(start).any(|x| self.has(x));
-                if blocked {
-                    None
-                } else {
-                    Some(Pod::id(pod.col(), self.size - room))
-                }
-            }
-        }
     }
 
     fn in_room(&self, x: u8) -> Option<u8> {
@@ -203,20 +126,10 @@ impl Burrow {
     }
 
     fn hall(&self, start: u8, pod: &Pod) -> Vec<u8> {
-        let mut result = self.side(start, pod, true);
-        result.append(&mut self.side(start, pod, false));
-        result
-    }
-
-    fn side(&self, start: u8, pod: &Pod, left: bool) -> Vec<u8> {
         let x = Pod::x(start);
-        let range: Box<dyn Iterator<Item = u8>> = if left {
-            Box::new((0..x).rev())
-        } else {
-            Box::new(x + 1..WIDTH)
-        };
-        range
-            .take_while(|end| !self.has(*end))
+        let left = (0..x).rev().take_while(|end| !self.has(*end));
+        let right = (x + 1..WIDTH).take_while(|end| !self.has(*end));
+        left.chain(right)
             .filter(|end| self.valid(pod, *end))
             .collect()
     }
@@ -226,8 +139,7 @@ impl Burrow {
             // Never stop outside of a room
             Hall::Door => false,
             Hall::Open => {
-                // Detect "deadlock", occurs when we put a pod in the hall
-                // and some pod is blocking it and we're blocking that pod
+                // Avoid two pods blocking each other's path home.
                 pod.path(end).all(|id| {
                     self.pods
                         .get(&id)
@@ -242,27 +154,88 @@ impl Burrow {
         let mut burrow = self.clone();
         let pod = burrow.pods.remove(&start).unwrap();
         let cost = pod.cost();
-        // Movement along x-axis work as usual. Movement along the y-axis
-        // needs to go up to hall then back down to our destination.
+        // Vertical movement always passes through the hall.
         // Example: hall is at y = 0, move y = 3 -> y = 1, means we go
         // from 3 -> 0 + 1 -> 0 = 3 + 1 = 4 (instead of 2).
-        let (x1, x2) = (Pod::x(start) as i64, Pod::x(end) as i64);
-        let (y1, y2) = (Pod::y(start) as i64, Pod::y(end) as i64);
-        let distance = (x1 - x2).abs() + y1 + y2;
+        let distance = Pod::x(start).abs_diff(Pod::x(end)) + Pod::y(start) + Pod::y(end);
         burrow.pods.insert(end, pod);
         (burrow, cost * distance as u32)
     }
 }
 
 #[derive(Debug)]
-struct Search;
+struct Burrow {
+    size: u8,
+}
 
-impl WeightedNeighbors for Search {
-    type T = Burrow;
+impl WeightedNeighbors for Burrow {
+    type T = State;
     type W = u32;
 
     fn neighbors(&self, node: &Self::T) -> impl Iterator<Item = (Self::T, Self::W)> {
-        node.neighbors()
+        let mut room = Vec::default();
+        let mut hall = Vec::default();
+        for (&start, pod) in &node.pods {
+            for end in self.neighbor(node, start, pod) {
+                if Pod::y(end) > 0 {
+                    room.push((start, end));
+                } else {
+                    hall.push((start, end));
+                }
+            }
+        }
+        // If we can go to a room only make those moves
+        let moves = if !room.is_empty() { room } else { hall };
+        moves.into_iter().map(|(start, end)| node.apply(start, end))
+    }
+}
+
+impl Burrow {
+    fn new(state: &State) -> Self {
+        let size = (state.pods.len() / 4) as u8;
+        Self { size }
+    }
+
+    fn neighbor(&self, state: &State, start: u8, pod: &Pod) -> Vec<u8> {
+        let (x, y) = (Pod::x(start), Pod::y(start));
+
+        // Pods in the hall can only move home.
+        if y == 0 {
+            return self.room(state, start, pod).into_iter().collect();
+        }
+
+        // Only the top pod can leave a room.
+        let top = (1..y).all(|y| !state.has(Pod::id(x, y)));
+        if !top {
+            return vec![];
+        }
+
+        if pod.correct(start) {
+            // Pods above other correctly placed pods are settled.
+            let below_settled = (y + 1..=self.size)
+                .map(|y| Pod::id(x, y))
+                .filter_map(|id| state.pods.get(&id).map(|pod| (id, pod)))
+                .all(|(id, pod)| pod.correct(id));
+            if below_settled {
+                return vec![];
+            }
+        } else {
+            // Move directly home if possible.
+            if let Some(end) = self.room(state, start, pod) {
+                return vec![end];
+            }
+        }
+
+        // Fallback to hall.
+        state.hall(start, pod)
+    }
+
+    fn room(&self, state: &State, start: u8, pod: &Pod) -> Option<u8> {
+        let count = state.in_room(pod.col())?;
+        if pod.path(start).any(|x| state.has(x)) {
+            return None;
+        }
+        Some(Pod::id(pod.col(), self.size - count))
     }
 }
 
@@ -278,8 +251,9 @@ fn solution() {
 
 fn solve(lines: Vec<String>, extend: bool) -> u32 {
     let lines = process_lines(lines, extend);
-    let burrow = Burrow::new(lines.iter().collect());
-    search::dijkstra(&Search, burrow)
+    let state = State::new(lines.iter().collect());
+    let burrow = Burrow::new(&state);
+    search::dijkstra(&burrow, state)
         .find(|(node, _)| node.done())
         .map(|(_, weight)| weight)
         .unwrap()
@@ -302,8 +276,8 @@ fn process_lines(lines: Vec<String>, extend: bool) -> Vec<String> {
     //   B C B D
     //   A D C A
     if extend {
-        result.insert(2, "  D C B A".to_string());
-        result.insert(3, "  D B A C".to_string());
+        result.insert(2, "  D C B A  ".to_string());
+        result.insert(3, "  D B A C  ".to_string());
     }
     result
 }
