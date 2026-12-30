@@ -5,7 +5,7 @@ fn main() {
 }
 
 fn solution() {
-    let values = Reader::default().csv();
+    let values = Reader::default().split(",");
     answer::part1(240, run(&values, 2_020, 1_000));
     answer::part2(505, run(&values, 30_000_000, 5_000_000));
 }

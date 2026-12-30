@@ -82,7 +82,7 @@ fn main() {
 }
 
 fn solution() {
-    let groups = Reader::default().groups::<String>();
+    let groups = Reader::default().split::<String>("\n\n");
     let image = Image::new(&groups);
     answer::part1(5437, after(&image, 2));
     answer::part2(19340, after(&image, 50));

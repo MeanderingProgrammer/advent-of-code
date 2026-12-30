@@ -100,7 +100,7 @@ fn main() {
 }
 
 fn solution() {
-    let monkeys = Reader::default().groups();
+    let monkeys = Reader::default().split("\n\n");
     answer::part1(56350, monkey_business(monkeys.clone(), 20, true));
     answer::part2(13954061248, monkey_business(monkeys.clone(), 10_000, false));
 }

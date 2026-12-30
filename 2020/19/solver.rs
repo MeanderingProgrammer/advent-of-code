@@ -93,7 +93,7 @@ fn main() {
 }
 
 fn solution() {
-    let groups = Reader::default().groups::<String>();
+    let groups = Reader::default().split::<String>("\n\n");
     let mut rules = groups[0].parse().unwrap();
     answer::part1(198, total_matches(&rules, &groups[1]));
     rules.update(8, "42 | 42 8".parse().unwrap());

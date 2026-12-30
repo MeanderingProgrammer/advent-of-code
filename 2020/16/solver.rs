@@ -68,7 +68,7 @@ fn main() {
 }
 
 fn solution() {
-    let groups = Reader::default().groups::<String>();
+    let groups = Reader::default().split::<String>("\n\n");
     let rules: Vec<Rule> = groups[0].lines().map(|line| line.into()).collect();
     let mine: Ticket = groups[1].lines().last().unwrap().into();
     let nearby: Vec<Ticket> = groups[2].lines().skip(1).map(|line| line.into()).collect();

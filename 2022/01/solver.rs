@@ -25,7 +25,7 @@ fn main() {
 }
 
 fn solution() {
-    let elfs = Reader::default().groups::<Elf>();
+    let elfs = Reader::default().split::<Elf>("\n\n");
     let calories: Vec<_> = elfs
         .iter()
         .map(|elf| elf.calories())

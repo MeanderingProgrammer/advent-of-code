@@ -110,7 +110,7 @@ fn main() {
 }
 
 fn solution() {
-    let regions = Reader::default().groups();
+    let regions = Reader::default().split("\n\n");
     answer::part1(37190016000, instructions(&regions, false));
     answer::part2(695520000, instructions(&regions, true));
 }

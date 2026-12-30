@@ -69,7 +69,7 @@ fn main() {
 }
 
 fn solution() {
-    let groups = Reader::default().groups::<String>();
+    let groups = Reader::default().split::<String>("\n\n");
     let network = Network::new(&groups);
     answer::part1(24253, part1(&network));
     answer::part2(12357789728873, part2(&network));

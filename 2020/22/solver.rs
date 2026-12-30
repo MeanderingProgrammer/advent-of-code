@@ -135,7 +135,7 @@ fn main() {
 }
 
 fn solution() {
-    let decks = Reader::default().groups::<Deck>();
+    let decks = Reader::default().split::<Deck>("\n\n");
     let decks = Decks::new(decks[0].clone(), decks[1].clone());
     answer::part1(32102, decks.clone().score(false));
     answer::part2(34173, decks.clone().score(true));

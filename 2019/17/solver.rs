@@ -271,7 +271,7 @@ fn main() {
 }
 
 fn solution() {
-    let memory = Reader::default().csv();
+    let memory = Reader::default().split(",");
     let droid = VacuumDroid::default();
     let mut droid = run_droid(&memory, droid, false);
     droid.create_path();

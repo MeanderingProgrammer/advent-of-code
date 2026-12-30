@@ -74,14 +74,6 @@ impl Reader {
             .collect()
     }
 
-    pub fn csv<T: FromStr<Err: Debug>>(&self) -> Vec<T> {
-        self.split(",")
-    }
-
-    pub fn groups<T: FromStr<Err: Debug>>(&self) -> Vec<T> {
-        self.split("\n\n")
-    }
-
     fn read(&self) -> String {
         let mut input = fs::read_to_string(&self.path)
             .unwrap_or_else(|err| panic!("Could not read {}: {err}", self.path.display()));

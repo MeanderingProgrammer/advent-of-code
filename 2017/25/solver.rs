@@ -90,7 +90,7 @@ fn main() {
 }
 
 fn solution() {
-    let groups = Reader::default().groups::<String>();
+    let groups = Reader::default().split::<String>("\n\n");
     let (state, steps) = get_state(&groups[0]);
     let mut machine = TuringMachine {
         state,

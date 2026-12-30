@@ -64,7 +64,7 @@ fn main() {
 }
 
 fn solution() {
-    let groups = Reader::default().groups::<String>();
+    let groups = Reader::default().split::<String>("\n\n");
     let arrangement: Arrangement = groups[0].parse().unwrap();
     let instructions: Vec<_> = groups[1].lines().map(|s| s.parse().unwrap()).collect();
     answer::part1(

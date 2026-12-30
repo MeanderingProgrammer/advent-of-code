@@ -240,7 +240,7 @@ fn main() {
 }
 
 fn solution() {
-    let data = Reader::default().groups::<String>();
+    let data = Reader::default().split::<String>("\n\n");
     let cube = Cube::new(&data[0]);
     let instructions = parse_instructions(&data[1]);
     answer::part1(

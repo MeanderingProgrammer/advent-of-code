@@ -117,7 +117,7 @@ fn main() {
 }
 
 fn solution() {
-    let scanners = Reader::default().groups();
+    let scanners = Reader::default().split("\n\n");
     let joined = join_scanners(scanners);
     answer::part1(512, joined.points.len());
     answer::part2(16802, joined.largest_distance());

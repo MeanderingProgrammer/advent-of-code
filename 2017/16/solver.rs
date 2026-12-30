@@ -73,7 +73,7 @@ fn main() {
 }
 
 fn solution() {
-    let instructions = Reader::default().csv();
+    let instructions = Reader::default().split(",");
     let pattern = get_pattern(&instructions);
     answer::part1("eojfmbpkldghncia", &pattern[1]);
     answer::part2("iecopnahgdflmkjb", &pattern[1_000_000_000 % pattern.len()]);
