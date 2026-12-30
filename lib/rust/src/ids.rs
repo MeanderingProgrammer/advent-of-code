@@ -2,25 +2,37 @@ use crate::prelude::*;
 use std::cmp::Eq;
 use std::hash::Hash;
 
-#[derive(Debug, Default)]
-pub struct Ids<K> {
-    values: HashMap<K, usize>,
+#[derive(Debug)]
+pub struct Ids<K, V = u8> {
+    values: HashMap<K, V>,
 }
 
-impl<K> Ids<K>
+impl<K, V> Default for Ids<K, V> {
+    fn default() -> Self {
+        Self {
+            values: HashMap::default(),
+        }
+    }
+}
+
+impl<K, V> Ids<K, V>
 where
     K: Clone + Hash + Eq,
+    V: Copy + Eq + TryFrom<usize>,
 {
-    pub fn set(&mut self, key: &K) -> usize {
-        let n = self.values.len();
-        *self.values.entry(key.clone()).or_insert(n)
+    pub fn set(&mut self, key: &K) -> V {
+        let n = self.len();
+        *self
+            .values
+            .entry(key.clone())
+            .or_insert_with(|| V::try_from(n).ok().expect("too many keys"))
     }
 
-    pub fn get(&self, key: &K) -> usize {
-        *self.values.get(key).unwrap()
+    pub fn get(&self, key: &K) -> V {
+        self.values[key]
     }
 
-    pub fn from(&self, id: usize) -> K {
+    pub fn from(&self, id: V) -> K {
         self.values
             .iter()
             .find(|(_, value)| **value == id)

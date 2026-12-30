@@ -5,7 +5,7 @@ pub struct BitSet {
 
 impl<const N: usize> From<[u8; N]> for BitSet {
     fn from(values: [u8; N]) -> Self {
-        BitSet::default().extend(values)
+        Self::default().extend(values)
     }
 }
 

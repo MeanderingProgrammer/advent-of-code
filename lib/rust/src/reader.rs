@@ -94,6 +94,14 @@ impl Reader {
         self.lines().remove(0)
     }
 
+    pub fn parse<T>(&self) -> T
+    where
+        T: FromStr,
+        T::Err: Debug,
+    {
+        self.lines::<String>().join("\n").parse().unwrap()
+    }
+
     pub fn lines<T>(&self) -> Vec<T>
     where
         T: FromStr,

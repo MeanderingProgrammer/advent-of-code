@@ -37,7 +37,7 @@ impl Instruction {
         }
     }
 
-    fn equation(&self, ids: &Ids<String>) -> Vec<f64> {
+    fn equation(&self, ids: &Ids<String, usize>) -> Vec<f64> {
         let n = ids.len();
         let mut row = vec![0.0; n + 2];
         match self {
@@ -74,7 +74,7 @@ fn solution() {
 }
 
 fn resolve(instructions: &[Instruction]) -> HashMap<String, Point> {
-    let mut ids: Ids<String> = Ids::default();
+    let mut ids: Ids<String, usize> = Ids::default();
     for name in instructions.iter().flat_map(Instruction::names) {
         ids.set(name);
     }

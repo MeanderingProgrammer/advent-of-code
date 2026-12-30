@@ -58,7 +58,7 @@ impl Compress {
                 graph.entry(start.clone()).or_default().insert(
                     trace.dir,
                     Edge {
-                        id: ids.set(end) as u8,
+                        id: ids.set(end),
                         length: trace.path.len() - 1,
                         uphill: trace.uphill,
                     },

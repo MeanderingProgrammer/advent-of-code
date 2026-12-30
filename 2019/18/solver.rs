@@ -135,7 +135,7 @@ fn solve(grid: Grid<Element>) -> u16 {
         .filter(|(_, value)| value.is_main())
         .for_each(|(point, _)| {
             let paths = get_paths(&grid, point, &mut ids);
-            graph.insert(ids.set(point) as u8, paths);
+            graph.insert(ids.set(point), paths);
         });
 
     let keys = grid.iter().filter(|(_, value)| value.is_key()).count();
@@ -145,7 +145,7 @@ fn solve(grid: Grid<Element>) -> u16 {
         points: grid
             .iter()
             .filter(|(_, value)| value.is_start())
-            .map(|(point, _)| ids.set(point) as u8)
+            .map(|(point, _)| ids.set(point))
             .collect(),
         keys: BitSet::default(),
     };
@@ -169,7 +169,7 @@ fn get_paths(grid: &Grid<Element>, start: &Point, ids: &mut Ids<Point>) -> Vec<P
             && &point != start
         {
             result.push(Path {
-                point: ids.set(&point) as u8,
+                point: ids.set(&point),
                 key,
                 need: need.clone(),
                 distance,
