@@ -43,6 +43,9 @@ impl Digest {
     }
 }
 
+const INITIAL: [u32; 4] = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476];
+type State = [u32x8; 4];
+
 #[derive(Debug)]
 pub struct Md5 {
     buffers: [[u8; 64]; 8],
@@ -107,7 +110,7 @@ impl Md5 {
 
     pub fn compute(&self) -> [Digest; 8] {
         // https://en.wikipedia.org/wiki/MD5
-        let initial = [0x67452301, 0xefcdab89, 0x98badcfe, 0x10325476];
+        let state = INITIAL.map(u32x8::splat);
         let m: [u32x8; 16] = std::array::from_fn(|i| {
             let buffers: [u32; 8] = std::array::from_fn(|j| {
                 let byte: [u8; 4] = std::array::from_fn(|k| self.buffers[j][i * 4 + k]);
@@ -115,17 +118,14 @@ impl Md5 {
             });
             u32x8::from_array(buffers)
         });
-        let [a, b, c, d] = Self::transform(initial, m);
+        let [a, b, c, d] = Self::compress(state, m).map(u32x8::to_array);
         std::array::from_fn(|i| {
             Digest([a[i], b[i], c[i], d[i]].map(|section| section.swap_bytes()))
         })
     }
 
-    fn transform(state: [u32; 4], m: [u32x8; 16]) -> [[u32; 8]; 4] {
-        let mut a = u32x8::splat(state[0]);
-        let mut b = u32x8::splat(state[1]);
-        let mut c = u32x8::splat(state[2]);
-        let mut d = u32x8::splat(state[3]);
+    fn compress(state: State, m: [u32x8; 16]) -> State {
+        let [mut a, mut b, mut c, mut d] = state;
 
         a = Self::step::<1, 7>([a, b, c, d], 0xd76aa478, m[0]);
         d = Self::step::<1, 12>([d, a, b, c], 0xe8c7b756, m[1]);
@@ -195,15 +195,10 @@ impl Md5 {
         c = Self::step::<4, 15>([c, d, a, b], 0x2ad7d2bb, m[2]);
         b = Self::step::<4, 21>([b, c, d, a], 0xeb86d391, m[9]);
 
-        [
-            (u32x8::splat(state[0]) + a).to_array(),
-            (u32x8::splat(state[1]) + b).to_array(),
-            (u32x8::splat(state[2]) + c).to_array(),
-            (u32x8::splat(state[3]) + d).to_array(),
-        ]
+        [state[0] + a, state[1] + b, state[2] + c, state[3] + d]
     }
 
-    fn step<const N: u8, const S: u32>(state: [u32x8; 4], k: u32, m: u32x8) -> u32x8 {
+    fn step<const N: u8, const S: u32>(state: State, k: u32, m: u32x8) -> u32x8 {
         let [a, b, c, d] = state;
         let f = match N {
             1 => (b & c) | (!b & d),
@@ -212,7 +207,7 @@ impl Md5 {
             4 => c ^ (b | !d),
             _ => unreachable!(),
         };
-        let result = (f + a) + (u32x8::splat(k) + m);
+        let result = f + a + u32x8::splat(k) + m;
         let result = (result << S) | (result >> (32 - S));
         result + b
     }
