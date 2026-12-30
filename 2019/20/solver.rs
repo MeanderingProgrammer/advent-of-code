@@ -28,10 +28,10 @@ impl Maze {
     //   ###########.#####
     //              Z
     //              Z
-    fn new(lines: &Vec<String>) -> Self {
+    fn new(lines: &[String]) -> Self {
         let middle = &lines[lines.len() / 2];
         Self {
-            grid: lines.into(),
+            grid: lines.iter().collect(),
             width: middle.len(),
             height: lines.len(),
             size: middle.chars().filter(|ch| ['#', '.'].contains(ch)).count() / 2,

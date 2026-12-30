@@ -22,17 +22,17 @@ impl<T: FromChar> FromStr for Grid<T> {
     type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        Ok((&s.lines().collect::<Vec<_>>()).into())
+        Ok(s.lines().collect())
     }
 }
 
-impl<T: FromChar, S: AsRef<str>> From<&Vec<S>> for Grid<T> {
-    fn from(value: &Vec<S>) -> Self {
+impl<T: FromChar, S: AsRef<str>> FromIterator<S> for Grid<T> {
+    fn from_iter<I: IntoIterator<Item = S>>(iter: I) -> Self {
         let mut grid = Self::default();
-        for (y, line) in value.iter().enumerate() {
-            for (x, ch) in line.as_ref().char_indices() {
-                let point = Point::new(x as i32, y as i32);
+        for (y, line) in iter.into_iter().enumerate() {
+            for (x, ch) in line.as_ref().chars().enumerate() {
                 if let Some(value) = T::from_char(ch) {
+                    let point = Point::new(x as i32, y as i32);
                     grid.insert(point, value);
                 }
             }

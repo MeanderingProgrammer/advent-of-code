@@ -111,9 +111,9 @@ struct CartSystem {
 }
 
 impl CartSystem {
-    fn new(lines: &Vec<String>) -> Self {
-        let track: Grid<Tile> = lines.into();
-        let carts: Grid<Direction> = lines.into();
+    fn new(lines: &[String]) -> Self {
+        let track: Grid<Tile> = lines.iter().collect();
+        let carts: Grid<Direction> = lines.iter().collect();
         let carts = carts
             .iter()
             .enumerate()

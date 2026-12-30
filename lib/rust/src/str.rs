@@ -15,7 +15,8 @@ impl Str {
 
     pub fn lower_index(s: &str) -> u32 {
         s.to_lowercase()
-            .char_indices()
+            .chars()
+            .enumerate()
             .map(|(i, ch)| 26u32.pow(i as u32) * (Char::lower_index(ch) as u32))
             .sum()
     }

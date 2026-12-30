@@ -3,11 +3,13 @@ use aoc::prelude::*;
 #[derive(Debug)]
 struct Range(usize, usize);
 
-impl From<&str> for Range {
-    fn from(s: &str) -> Self {
+impl FromStr for Range {
+    type Err = Infallible;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
         // 1-3
         let (start, end) = s.split_once('-').unwrap();
-        Self(start.parse().unwrap(), end.parse().unwrap())
+        Ok(Self(start.parse().unwrap(), end.parse().unwrap()))
     }
 }
 
@@ -23,15 +25,17 @@ struct Rule {
     ranges: [Range; 2],
 }
 
-impl From<&str> for Rule {
-    fn from(s: &str) -> Self {
+impl FromStr for Rule {
+    type Err = Infallible;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
         // class: <Value> or <Value>
         let (name, s) = s.split_once(": ").unwrap();
         let (r1, r2) = s.split_once(" or ").unwrap();
-        Self {
+        Ok(Self {
             name: name.to_string(),
-            ranges: [r1.into(), r2.into()],
-        }
+            ranges: [r1.parse()?, r2.parse()?],
+        })
     }
 }
 
@@ -46,10 +50,12 @@ struct Ticket {
     values: Vec<usize>,
 }
 
-impl From<&str> for Ticket {
-    fn from(s: &str) -> Self {
+impl FromStr for Ticket {
+    type Err = Infallible;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
         let values = s.split(',').map(|value| value.parse().unwrap()).collect();
-        Self { values }
+        Ok(Self { values })
     }
 }
 
@@ -69,9 +75,16 @@ fn main() {
 
 fn solution() {
     let groups = Reader::default().split::<String>("\n\n");
-    let rules: Vec<Rule> = groups[0].lines().map(|line| line.into()).collect();
-    let mine: Ticket = groups[1].lines().last().unwrap().into();
-    let nearby: Vec<Ticket> = groups[2].lines().skip(1).map(|line| line.into()).collect();
+    let rules: Vec<Rule> = groups[0]
+        .lines()
+        .map(|line| line.parse().unwrap())
+        .collect();
+    let mine: Ticket = groups[1].lines().last().unwrap().parse().unwrap();
+    let nearby: Vec<Ticket> = groups[2]
+        .lines()
+        .skip(1)
+        .map(|line| line.parse().unwrap())
+        .collect();
     answer::part1(26980, part1(&rules, &nearby));
     answer::part2(3021381607403, part2(&rules, &mine, &nearby));
 }

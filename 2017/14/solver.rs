@@ -77,7 +77,8 @@ fn enabled_points(prefix: String) -> Vec<Point> {
             let mut knot = Knot::new(lengths);
             let hashed = knot.run_hash();
             hashed
-                .char_indices()
+                .chars()
+                .enumerate()
                 .filter(|&(_, value)| value == '1')
                 .map(|(x, _)| Point::new(x as i32, y))
                 .collect::<Vec<_>>()

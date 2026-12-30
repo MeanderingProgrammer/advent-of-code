@@ -121,9 +121,8 @@ fn get_patterns(lines: &[String]) -> Patterns {
     let mut patterns = Patterns::default();
     for line in lines {
         let (input, output) = line.split_once(" => ").unwrap();
-        let input: Vec<String> = input.split("/").map(|row| row.to_string()).collect();
-        let output: Vec<String> = output.split("/").map(|row| row.to_string()).collect();
-        let mut grid = (&input).into();
+        let mut grid: Grid<_> = input.split("/").collect();
+        let output: Vec<_> = output.split("/").map(|row| row.to_string()).collect();
         for _ in 0..4 {
             patterns.add(&grid, output.clone());
             patterns.add(&grid.reflect(), output.clone());

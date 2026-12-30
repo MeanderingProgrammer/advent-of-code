@@ -96,8 +96,7 @@ struct Burrow {
 }
 
 impl Burrow {
-    fn new(lines: &Vec<String>) -> Self {
-        let grid: Grid<Pod> = lines.into();
+    fn new(grid: Grid<Pod>) -> Self {
         let pods: BTreeMap<u8, Pod> = grid
             .iter()
             .map(|(p, pod)| (Pod::id(p.x as u8, p.y as u8), pod.clone()))
@@ -279,7 +278,7 @@ fn solution() {
 
 fn solve(lines: Vec<String>, extend: bool) -> u32 {
     let lines = process_lines(lines, extend);
-    let burrow = Burrow::new(&lines);
+    let burrow = Burrow::new(lines.iter().collect());
     search::dijkstra(&Search, burrow)
         .find(|(node, _)| node.done())
         .map(|(_, weight)| weight)

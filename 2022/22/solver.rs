@@ -28,7 +28,7 @@ impl FromStr for Edge {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let (block, rotations) = s.split_once(':').unwrap();
         Ok(Self {
-            block: block.into(),
+            block: block.parse()?,
             rotations: rotations.parse().unwrap(),
         })
     }
@@ -42,15 +42,16 @@ struct Edges {
     left: Edge,
 }
 
-impl From<&str> for Edges {
-    fn from(s: &str) -> Self {
-        let [above, right, below, left] = [0, 1, 2, 3].map(|i| Str::nth(s, ' ', i));
-        Self {
-            above,
-            right,
-            below,
-            left,
-        }
+impl FromStr for Edges {
+    type Err = Infallible;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        Ok(Self {
+            above: Str::nth(s, ' ', 0),
+            right: Str::nth(s, ' ', 1),
+            below: Str::nth(s, ' ', 2),
+            left: Str::nth(s, ' ', 3),
+        })
     }
 }
 
@@ -145,13 +146,15 @@ enum Instruction {
     Turn(Turn),
 }
 
-impl From<&str> for Instruction {
-    fn from(s: &str) -> Self {
-        match s {
+impl FromStr for Instruction {
+    type Err = Infallible;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        Ok(match s {
             "L" => Self::Turn(Turn::Left),
             "R" => Self::Turn(Turn::Right),
             amount => Self::Move(amount.parse().unwrap()),
-        }
+        })
     }
 }
 
@@ -165,9 +168,11 @@ enum Block {
     F,
 }
 
-impl From<&str> for Block {
-    fn from(s: &str) -> Self {
-        match s {
+impl FromStr for Block {
+    type Err = Infallible;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        Ok(match s {
             "A" => Self::A,
             "B" => Self::B,
             "C" => Self::C,
@@ -175,7 +180,7 @@ impl From<&str> for Block {
             "E" => Self::E,
             "F" => Self::F,
             _ => unreachable!(),
-        }
+        })
     }
 }
 
@@ -281,7 +286,7 @@ fn parse_instructions(s: &str) -> Vec<Instruction> {
     s.replace('L', ",L,")
         .replace('R', ",R,")
         .split(',')
-        .map(|part| part.into())
+        .map(|part| part.parse().unwrap())
         .collect()
 }
 
@@ -304,12 +309,10 @@ fn simulate(cube: &Cube, instructions: &[Instruction], edges: HashMap<Block, Edg
 
 fn parse_mappings(s: &[&str]) -> HashMap<Block, Edges> {
     s.iter()
-        .map(|mapping| parse_edge_mapping(mapping))
+        .map(|mapping| {
+            // A -> F:1 B:0 C:0 D:2
+            let (block, edges) = mapping.split_once(" -> ").unwrap();
+            (block.parse().unwrap(), edges.parse().unwrap())
+        })
         .collect()
-}
-
-fn parse_edge_mapping(s: &str) -> (Block, Edges) {
-    // A -> F:1 B:0 C:0 D:2
-    let (block, edges) = s.split_once(" -> ").unwrap();
-    (block.into(), edges.into())
 }

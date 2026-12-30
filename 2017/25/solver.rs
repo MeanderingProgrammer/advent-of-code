@@ -7,8 +7,10 @@ struct Behavior {
     next: u8,
 }
 
-impl From<&str> for Behavior {
-    fn from(s: &str) -> Self {
+impl FromStr for Behavior {
+    type Err = Infallible;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
         //    - Write the value 1.
         //    - Move one slot to the right.
         //    - Continue with state B.
@@ -23,11 +25,11 @@ impl From<&str> for Behavior {
             "right" => 1,
             _ => unreachable!(),
         };
-        Self {
+        Ok(Self {
             write,
             direction,
             next: to_state(lines[2], '.'),
-        }
+        })
     }
 }
 
@@ -37,16 +39,18 @@ struct Rule {
     one: Behavior,
 }
 
-impl From<&str> for Rule {
-    fn from(s: &str) -> Self {
+impl FromStr for Rule {
+    type Err = Infallible;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
         //  If the current value is 0:
         //  <Behavior>
         //  If the current value is 1:
         //  <Behavior>
         let lines: Vec<_> = s.lines().collect();
-        let zero = lines[1..4].join("\n").as_str().into();
-        let one = lines[5..8].join("\n").as_str().into();
-        Self { zero, one }
+        let zero = lines[1..4].join("\n").as_str().parse()?;
+        let one = lines[5..8].join("\n").as_str().parse()?;
+        Ok(Self { zero, one })
     }
 }
 
@@ -115,7 +119,7 @@ fn get_rule(s: &str) -> (u8, Rule) {
     // In state A:
     // <Rule>
     let (state, rule) = s.split_once('\n').unwrap();
-    (to_state(state, ':'), rule.into())
+    (to_state(state, ':'), rule.parse().unwrap())
 }
 
 fn to_state(s: &str, trim: char) -> u8 {

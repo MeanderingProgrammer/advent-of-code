@@ -94,13 +94,13 @@ impl Compress {
                     .filter(|(dir, _)| n != 3 || dir != &Direction::Up)
                     .map(|(_, edge)| edge)
                     .collect();
-                (ids.get(&point) as u8, edges)
+                (ids.get(&point), edges)
             })
             .collect();
 
         Map {
-            start: ids.get(&start) as u8,
-            target: ids.get(&target) as u8,
+            start: ids.get(&start),
+            target: ids.get(&target),
             graph,
         }
     }
