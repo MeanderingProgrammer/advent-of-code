@@ -2,52 +2,42 @@ use aoc::prelude::*;
 use rayon::prelude::*;
 
 #[derive(Debug)]
-struct Secret {
+struct Buyer {
     value: usize,
-    changes: Vec<i64>,
-    sequences: HashMap<[i64; 4], usize>,
+    sequences: HashMap<[i8; 4], usize>,
 }
 
-impl FromStr for Secret {
+impl FromStr for Buyer {
     type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         Ok(Self {
             value: s.parse().unwrap(),
-            changes: Vec::default(),
             sequences: HashMap::default(),
         })
     }
 }
 
-impl Secret {
+impl Buyer {
     fn evolve(&mut self, n: usize) {
+        let mut changes = Vec::default();
         for i in 0..n {
-            let start = (self.value % 10) as i64;
+            let start = (self.value % 10) as i8;
             self.step();
-            let finish = (self.value % 10) as i64;
-            self.changes.push(finish - start);
+            let finish = (self.value % 10) as i8;
+            changes.push(finish - start);
             if i >= 3 {
-                let sequence = [
-                    self.changes[i - 3],
-                    self.changes[i - 2],
-                    self.changes[i - 1],
-                    self.changes[i],
-                ];
-                self.sequences.entry(sequence).or_insert(finish as usize);
+                self.sequences
+                    .entry([changes[i - 3], changes[i - 2], changes[i - 1], changes[i]])
+                    .or_insert(finish as usize);
             }
         }
     }
 
     fn step(&mut self) {
-        self.mix_prune(self.value * 64);
-        self.mix_prune(self.value / 32);
-        self.mix_prune(self.value * 2048);
-    }
-
-    fn mix_prune(&mut self, value: usize) {
-        self.value ^= value;
-        self.value %= 16777216;
+        self.value ^= (self.value << 6) & 0xffffff;
+        self.value ^= (self.value >> 5) & 0xffffff;
+        self.value ^= (self.value << 11) & 0xffffff;
     }
 }
 
@@ -56,37 +46,27 @@ fn main() {
 }
 
 fn solution() {
-    let mut secrets = Reader::default().lines();
-    answer::part1(15608699004, part1(&mut secrets, 2000));
-    answer::part2(1791, part2(&secrets));
+    let mut buyers = Reader::default().lines();
+    answer::part1(15608699004, part1(&mut buyers, 2000));
+    answer::part2(1791, part2(&buyers));
 }
 
-fn part1(secrets: &mut [Secret], n: usize) -> usize {
-    secrets
+fn part1(buyers: &mut [Buyer], n: usize) -> usize {
+    buyers
         .par_iter_mut()
-        .map(|secret| {
-            secret.evolve(n);
-            secret.value
+        .map(|buyer| {
+            buyer.evolve(n);
+            buyer.value
         })
         .sum()
 }
 
-fn part2(secrets: &[Secret]) -> usize {
-    let options: HashSet<[i64; 4]> = secrets
-        .iter()
-        .flat_map(|secret| secret.sequences.keys())
-        .cloned()
-        .collect();
-    options
-        .par_iter()
-        .map(|option| bananas(secrets, option))
-        .max()
-        .unwrap()
-}
-
-fn bananas(secrets: &[Secret], sequence: &[i64; 4]) -> usize {
-    secrets
-        .iter()
-        .map(|secret| secret.sequences.get(sequence).unwrap_or(&0))
-        .sum()
+fn part2(buyers: &[Buyer]) -> usize {
+    let mut totals = HashMap::default();
+    for buyer in buyers {
+        for (&sequence, &price) in &buyer.sequences {
+            *totals.entry(sequence).or_default() += price;
+        }
+    }
+    totals.into_values().max().unwrap()
 }
