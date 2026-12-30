@@ -100,7 +100,7 @@ fn main() {
 }
 
 fn solution() {
-    let grid = Reader::default().grid();
+    let grid = Reader::default().parse();
     let platform = Platform { grid };
     answer::part1(109654, platform.clone().run_once());
     answer::part2(94876, platform.clone().run_n(1000000000));

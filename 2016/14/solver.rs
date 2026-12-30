@@ -74,7 +74,7 @@ fn main() {
 }
 
 fn solution() {
-    let prefix = Reader::default().line::<String>();
+    let prefix: String = Reader::default().line();
     answer::part1(15168, generate(&prefix, 0));
     answer::part2(20864, generate(&prefix, 2_016));
 }

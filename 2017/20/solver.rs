@@ -40,12 +40,12 @@ fn main() {
 }
 
 fn solution() {
-    let particles = Reader::default()
+    let particles: Vec<_> = Reader::default()
         .lines::<String>()
         .into_iter()
         .enumerate()
         .map(|(i, line)| Particle::from_str(i, &line))
-        .collect::<Vec<_>>();
+        .collect();
     answer::part1(161, run_simulation(particles.clone(), false)[0].id);
     answer::part2(438, run_simulation(particles.clone(), true).len());
 }

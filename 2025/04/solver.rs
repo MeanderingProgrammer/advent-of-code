@@ -45,7 +45,7 @@ fn main() {
 }
 
 fn solution() {
-    let grid = Reader::default().grid::<char>();
+    let grid = Reader::default().parse();
     let mut department = Department::new(&grid);
     let removed = department.cleanup();
     answer::part1(1464, removed[0]);

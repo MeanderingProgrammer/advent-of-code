@@ -95,7 +95,7 @@ fn main() {
 }
 
 fn solution() {
-    let grid = Reader::default().grid();
+    let grid = Reader::default().parse();
     let mut seafloor = Seafloor::new(grid);
     answer::part1(492, seafloor.converge());
 }

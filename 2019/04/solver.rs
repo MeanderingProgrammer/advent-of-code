@@ -43,7 +43,7 @@ fn main() {
 }
 
 fn solution() {
-    let line = Reader::default().line::<String>();
+    let line: String = Reader::default().line();
     let (start, end) = line.split_once('-').unwrap();
     let (start, end): (usize, usize) = (start.parse().unwrap(), end.parse().unwrap());
     let passwords: Vec<Password> = (start..=end)

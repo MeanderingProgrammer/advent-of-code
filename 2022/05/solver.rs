@@ -48,9 +48,7 @@ impl FromStr for Instruction {
 impl Instruction {
     fn apply(&self, arrangement: &mut Arrangement, reverse: bool) {
         let from = arrangement.get(self.from);
-        let mut buffer = (0..self.amount)
-            .map(|_| from.pop().unwrap())
-            .collect::<Vec<_>>();
+        let mut buffer: Vec<_> = (0..self.amount).map(|_| from.pop().unwrap()).collect();
         if reverse {
             buffer.reverse();
         }
@@ -68,10 +66,7 @@ fn main() {
 fn solution() {
     let groups = Reader::default().groups::<String>();
     let arrangement: Arrangement = groups[0].parse().unwrap();
-    let instructions = groups[1]
-        .lines()
-        .map(|s| s.parse().unwrap())
-        .collect::<Vec<_>>();
+    let instructions: Vec<_> = groups[1].lines().map(|s| s.parse().unwrap()).collect();
     answer::part1(
         "RNZLFZSJH",
         &get_result(arrangement.clone(), &instructions, false),

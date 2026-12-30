@@ -8,7 +8,7 @@ pub trait Iter: Iterator + Sized {
     where
         Self::Item: Ord,
     {
-        let mut values = self.collect::<Vec<_>>();
+        let mut values: Vec<_> = self.collect();
         values.sort();
         values.into_iter()
     }
@@ -80,7 +80,7 @@ pub trait Iter: Iterator + Sized {
     where
         Self::Item: Clone,
     {
-        let values = self.collect::<Vec<_>>();
+        let values: Vec<_> = self.collect();
         let k = values.len();
         Product::new(values, k, ProductKind::Permutation)
     }

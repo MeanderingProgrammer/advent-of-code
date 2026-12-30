@@ -31,7 +31,7 @@ impl Knot {
 
     fn run(&mut self) {
         for length in self.lengths.iter() {
-            let temp: Vec<usize> = self.q.drain(0..*length).collect();
+            let temp: Vec<_> = self.q.drain(0..*length).collect();
             temp.iter().rev().for_each(|&value| self.q.push_back(value));
             self.q.rotate_left(self.skip_size % self.q.len());
             self.skipped.push(length + self.skip_size);
@@ -42,7 +42,7 @@ impl Knot {
     fn dense_hash(&self) -> String {
         self.q
             .iter()
-            .collect::<Vec<&usize>>()
+            .collect::<Vec<_>>()
             .chunks(16)
             .map(|chunk| {
                 let mut hashed = 0;
@@ -80,7 +80,7 @@ fn enabled_points(prefix: String) -> Vec<Point> {
                 .char_indices()
                 .filter(|&(_, value)| value == '1')
                 .map(|(x, _)| Point::new(x as i32, y))
-                .collect::<Vec<Point>>()
+                .collect::<Vec<_>>()
         })
         .collect()
 }

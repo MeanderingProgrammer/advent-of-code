@@ -7,7 +7,7 @@ pub struct Matrix {
 
 impl FromIterator<Vec<f64>> for Matrix {
     fn from_iter<T: IntoIterator<Item = Vec<f64>>>(iter: T) -> Self {
-        let values = iter.into_iter().collect::<Vec<_>>();
+        let values: Vec<_> = iter.into_iter().collect();
         let rows = values.len();
         let cols = values.first().unwrap().len();
         assert!(values.iter().all(|row| row.len() == cols));

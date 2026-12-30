@@ -1,8 +1,7 @@
 use crate::prelude::*;
 use std::env;
 use std::fmt::Debug;
-use std::fs::File;
-use std::io::{BufRead, BufReader};
+use std::fs;
 use std::path::{Path, PathBuf};
 
 #[derive(Debug)]
@@ -53,8 +52,23 @@ impl Reader {
         }
     }
 
-    pub fn grid<T: FromChar>(&self) -> Grid<T> {
-        (&self.lines::<String>()).into()
+    pub fn parse<T: FromStr<Err: Debug>>(&self) -> T {
+        self.read().parse().unwrap()
+    }
+
+    pub fn lines<T: FromStr<Err: Debug>>(&self) -> Vec<T> {
+        self.read().lines().map(|s| s.parse().unwrap()).collect()
+    }
+
+    pub fn groups<T: FromStr<Err: Debug>>(&self) -> Vec<T> {
+        self.read()
+            .split("\n\n")
+            .map(|s| s.parse().unwrap())
+            .collect()
+    }
+
+    pub fn line<T: FromStr<Err: Debug>>(&self) -> T {
+        self.lines().remove(0)
     }
 
     pub fn chars<T: FromChar>(&self) -> Vec<T> {
@@ -64,55 +78,19 @@ impl Reader {
             .collect()
     }
 
-    pub fn csv<T>(&self) -> Vec<T>
-    where
-        T: FromStr,
-        T::Err: Debug,
-    {
+    pub fn csv<T: FromStr<Err: Debug>>(&self) -> Vec<T> {
         self.line::<String>()
             .split(',')
             .map(|s| s.parse().unwrap())
             .collect()
     }
 
-    pub fn groups<T>(&self) -> Vec<T>
-    where
-        T: FromStr,
-        T::Err: Debug,
-    {
-        self.lines::<String>()
-            .split(|line| line.is_empty())
-            .map(|lines| lines.join("\n").parse().unwrap())
-            .collect()
-    }
-
-    pub fn line<T>(&self) -> T
-    where
-        T: FromStr,
-        T::Err: Debug,
-    {
-        self.lines().remove(0)
-    }
-
-    pub fn parse<T>(&self) -> T
-    where
-        T: FromStr,
-        T::Err: Debug,
-    {
-        self.lines::<String>().join("\n").parse().unwrap()
-    }
-
-    pub fn lines<T>(&self) -> Vec<T>
-    where
-        T: FromStr,
-        T::Err: Debug,
-    {
-        match File::open(&self.path) {
-            Ok(file) => BufReader::new(file)
-                .lines()
-                .map(|s| s.unwrap().parse().unwrap())
-                .collect(),
-            Err(_) => panic!("Could not open: {}", self.path.display()),
+    fn read(&self) -> String {
+        let mut input = fs::read_to_string(&self.path)
+            .unwrap_or_else(|err| panic!("Could not read {}: {err}", self.path.display()));
+        if input.ends_with('\n') {
+            input.pop();
         }
+        input
     }
 }

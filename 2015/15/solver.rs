@@ -14,10 +14,7 @@ impl FromStr for Ingredient {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         let (_, s) = s.split_once(": ").unwrap();
-        let parts = s
-            .split(", ")
-            .map(|s| Str::nth_rev(s, ' ', 0))
-            .collect::<Vec<_>>();
+        let parts: Vec<_> = s.split(", ").map(|s| Str::nth_rev(s, ' ', 0)).collect();
         Ok(Self {
             capacity: parts[0],
             durability: parts[1],

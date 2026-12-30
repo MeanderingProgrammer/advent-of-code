@@ -100,7 +100,7 @@ fn main() {
 }
 
 fn solution() {
-    let grid = Reader::default().grid();
+    let grid = Reader::default().parse();
     let contraption = Contraption::new(grid);
     answer::part1(8901, part1(&contraption));
     answer::part2(9064, part2(&contraption));

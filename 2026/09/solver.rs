@@ -267,7 +267,7 @@ fn main() {
 }
 
 fn solution() {
-    let grid = Reader::default().grid::<Tile>();
+    let grid = Reader::default().parse();
     let mut puzzle = Puzzle::new(grid);
 
     puzzle.initialize();

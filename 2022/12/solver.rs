@@ -38,7 +38,7 @@ fn main() {
 }
 
 fn solution() {
-    let grid = Reader::default().grid();
+    let grid = Reader::default().parse();
     let (map, start) = get_map(grid);
     answer::part1(472, map.distance(start).unwrap());
     answer::part2(465, map.shortest(index('a')).unwrap());

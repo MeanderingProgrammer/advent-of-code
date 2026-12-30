@@ -46,7 +46,7 @@ fn solution() {
 
     let mut circuit = UnionFind::new(points.len());
 
-    let mut edges = points
+    let mut edges: Vec<_> = points
         .iter()
         .enumerate()
         .flat_map(|(i1, p1)| {
@@ -56,7 +56,7 @@ fn solution() {
                 .skip(i1 + 1)
                 .map(move |(i2, p2)| (i1, i2, p1.euclidean(p2)))
         })
-        .collect::<Vec<_>>();
+        .collect();
     edges.sort_by(|(_, _, d1), (_, _, d2)| d1.total_cmp(d2));
 
     let mut components = points.len();

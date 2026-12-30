@@ -13,7 +13,7 @@ impl FromStr for Disk {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // Disc #1 has 5 positions; at time=0, it is at position 4.
         let s = s.replace(['#', '.'], "");
-        let parts = s.split_whitespace().collect::<Vec<_>>();
+        let parts: Vec<_> = s.split_whitespace().collect();
         Ok(Self {
             id: parts[1].parse().unwrap(),
             positions: parts[3].parse().unwrap(),

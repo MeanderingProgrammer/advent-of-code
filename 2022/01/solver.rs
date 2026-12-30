@@ -26,12 +26,12 @@ fn main() {
 
 fn solution() {
     let elfs = Reader::default().groups::<Elf>();
-    let calories = elfs
+    let calories: Vec<_> = elfs
         .iter()
         .map(|elf| elf.calories())
         .sorted()
         .rev()
-        .collect::<Vec<_>>();
+        .collect();
     answer::part1(69501, calories[0]);
     answer::part2(202346, calories[..3].iter().sum());
 }

@@ -19,7 +19,7 @@ impl FromStr for Machine {
         }
 
         // "[.#] (1) (1,2) (2) {1,2}"
-        let mut parts = s.split(' ').collect::<Vec<_>>();
+        let mut parts: Vec<_> = s.split(' ').collect();
 
         // "[.#]" | [false, true]
         let diagram = parts.remove(0);
@@ -68,11 +68,11 @@ impl Machine {
             .iter()
             .enumerate()
             .map(|(i, joltage)| {
-                let mut row = self
+                let mut row: Vec<_> = self
                     .buttons
                     .iter()
                     .map(|button| if button.contains(&i) { 1.0 } else { 0.0 })
-                    .collect::<Vec<_>>();
+                    .collect();
                 row.push(*joltage as f64);
                 row
             })
@@ -93,11 +93,11 @@ impl Machine {
             return pivots.iter().map(|(_, row)| row[n].round() as usize).sum();
         }
 
-        let free = (0..n)
+        let free: Vec<_> = (0..n)
             .filter(|i| !pivots.iter().any(|(j, _)| i == j))
-            .collect::<Vec<_>>();
+            .collect();
 
-        let bounds = free.iter().map(|i| self.bound(*i)).collect::<Vec<_>>();
+        let bounds: Vec<_> = free.iter().map(|i| self.bound(*i)).collect();
 
         let mut best = usize::MAX;
         let mut presses = vec![0; free.len()];

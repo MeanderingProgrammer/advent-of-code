@@ -97,7 +97,7 @@ fn main() {
 }
 
 fn solution() {
-    let system = Reader::default().parse::<System>();
+    let system: System = Reader::default().parse();
     answer::part1(3497, system.paths(false));
     answer::part2(93686, system.paths(true));
 }

@@ -70,12 +70,12 @@ fn main() {
 }
 
 fn solution() {
-    let packets = Reader::default()
+    let packets: Vec<_> = Reader::default()
         .lines::<String>()
         .iter()
         .filter(|line| !line.is_empty())
         .map(|line| line.parse().unwrap())
-        .collect::<Vec<_>>();
+        .collect();
     answer::part1(4809, sum_adjacent(&packets));
     answer::part2(22600, decoder_key(&packets));
 }

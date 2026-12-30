@@ -21,7 +21,7 @@ fn main() {
 }
 
 fn solution() {
-    let grid = Reader::default().grid::<Element>();
+    let grid = Reader::default().parse();
     let (part1, part2) = count_squares(&grid);
     answer::part1(394, part1);
     answer::part2(1968, part2);

@@ -12,7 +12,7 @@ impl From<&str> for Behavior {
         //    - Write the value 1.
         //    - Move one slot to the right.
         //    - Continue with state B.
-        let lines = s.lines().collect::<Vec<_>>();
+        let lines: Vec<_> = s.lines().collect();
         let write = match last(lines[0], '.') {
             "0" => false,
             "1" => true,
@@ -43,7 +43,7 @@ impl From<&str> for Rule {
         //  <Behavior>
         //  If the current value is 1:
         //  <Behavior>
-        let lines = s.lines().collect::<Vec<_>>();
+        let lines: Vec<_> = s.lines().collect();
         let zero = lines[1..4].join("\n").as_str().into();
         let one = lines[5..8].join("\n").as_str().into();
         Self { zero, one }
@@ -107,7 +107,7 @@ fn solution() {
 fn get_state(s: &str) -> (u8, usize) {
     // Begin in state A.
     // Perform a diagnostic checksum after 12425180 steps.
-    let lines = s.lines().collect::<Vec<_>>();
+    let lines: Vec<_> = s.lines().collect();
     (to_state(lines[0], '.'), Str::nth_rev(lines[1], ' ', 1))
 }
 

@@ -5,11 +5,11 @@ fn main() {
 }
 
 fn solution() {
-    let row = Reader::default()
+    let row: Vec<_> = Reader::default()
         .chars::<char>()
         .into_iter()
         .map(|ch| ch == '.')
-        .collect::<Vec<_>>();
+        .collect();
     answer::part1(2013, total_safe(&row, 40));
     answer::part2(20006289, total_safe(&row, 400_000));
 }

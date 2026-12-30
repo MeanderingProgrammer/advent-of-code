@@ -45,12 +45,12 @@ impl FromStr for Region {
     type Err = Infallible;
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
-        let grid: Grid<Tile> = s.parse()?;
+        let grid: Grid<_> = s.parse()?;
 
         let robots = grid.values(&Tile::Robot);
         let shelters = grid.values(&Tile::Shelter);
 
-        let mut path: HashSet<Point> = grid.values(&Tile::Path).into_iter().collect();
+        let mut path: HashSet<_> = grid.values(&Tile::Path).into_iter().collect();
         path.extend(robots.clone());
         path.extend(shelters.clone());
 
@@ -110,7 +110,7 @@ fn main() {
 }
 
 fn solution() {
-    let regions = Reader::default().groups::<Region>();
+    let regions = Reader::default().groups();
     answer::part1(37190016000, instructions(&regions, false));
     answer::part2(695520000, instructions(&regions, true));
 }

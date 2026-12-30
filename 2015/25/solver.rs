@@ -5,7 +5,7 @@ fn main() {
 }
 
 fn solution() {
-    let line = Reader::default().line::<String>();
+    let line: String = Reader::default().line();
     let line = line.replace([',', '.'], "");
     let [row, column] = [2, 0].map(|i| Str::nth_rev(&line, ' ', i));
     let index = get_index(row, column);

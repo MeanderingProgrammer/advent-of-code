@@ -183,7 +183,7 @@ fn main() {
 }
 
 fn solution() {
-    let grid = Reader::default().grid();
+    let grid: Grid<_> = Reader::default().parse();
     let game = grid.into();
     answer::part1(214731, play(&game, 0, true).unwrap());
     answer::part2(53222, play_until(&game));

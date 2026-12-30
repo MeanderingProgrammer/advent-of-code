@@ -93,7 +93,7 @@ fn main() {
 }
 
 fn solution() {
-    let grid = Reader::default().grid();
+    let grid: Grid<_> = Reader::default().parse();
     let locations: HashSet<Location> = grid
         .values(&'#')
         .into_iter()

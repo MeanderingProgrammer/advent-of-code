@@ -29,7 +29,7 @@ enum Expression {
 impl Expression {
     fn new(parts: Vec<&str>) -> Self {
         match parts.len() {
-            1 => Self::SpecificNumber(parts[0].parse::<i64>().unwrap()),
+            1 => Self::SpecificNumber(parts[0].parse().unwrap()),
             3 => Self::MathOperation(
                 parts[0].to_string(),
                 Operation::new(parts[1]),

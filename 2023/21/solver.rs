@@ -50,7 +50,7 @@ fn main() {
 }
 
 fn solution() {
-    let grid = Reader::default().grid();
+    let grid = Reader::default().parse();
     let garden = Garden::new(grid);
 
     let part1 = garden.step(64);

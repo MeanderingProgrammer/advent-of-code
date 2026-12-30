@@ -39,7 +39,7 @@ fn main() {
 }
 
 fn solution() {
-    let line = Reader::default().line::<String>();
+    let line: String = Reader::default().line();
     // <number> players; last marble is worth <number> points
     let [players, value] = [0, 6].map(|i| Str::nth(&line, ' ', i));
     answer::part1(429943, solve(players, value));

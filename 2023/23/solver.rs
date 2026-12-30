@@ -185,7 +185,7 @@ fn main() {
 }
 
 fn solution() {
-    let grid = Reader::default().grid();
+    let grid = Reader::default().parse();
     let map = Compress { grid }.collapse();
     answer::part1(2154, map.run(true));
     answer::part2(6654, map.run(false));

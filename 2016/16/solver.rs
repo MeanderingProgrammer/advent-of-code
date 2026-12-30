@@ -5,11 +5,11 @@ fn main() {
 }
 
 fn solution() {
-    let curve = Reader::default()
+    let curve: Vec<_> = Reader::default()
         .chars::<char>()
         .into_iter()
         .map(|ch| ch == '1')
-        .collect::<Vec<_>>();
+        .collect();
     answer::part1("10010101010011101", &fill_disk(curve.clone(), 272));
     answer::part2("01100111101101111", &fill_disk(curve.clone(), 35_651_584));
 }

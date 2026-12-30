@@ -84,7 +84,7 @@ fn main() {
 }
 
 fn solution() {
-    let grid = Reader::default().grid();
+    let grid = Reader::default().parse();
     answer::part1(5575, run(&grid, 10_000, State::simplified));
     answer::part2(2511991, run(&grid, 10_000_000, State::expanded));
 }

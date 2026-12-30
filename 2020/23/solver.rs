@@ -71,11 +71,11 @@ fn main() {
 }
 
 fn solution() {
-    let values = Reader::default()
+    let values: Vec<_> = Reader::default()
         .chars::<u8>()
         .into_iter()
         .map(|value| value as usize)
-        .collect::<Vec<_>>();
+        .collect();
     answer::part1("45798623", &run(&values, 0, 100).part_1());
     answer::part2(235551949822, run(&values, 1_000_000, 10_000_000).part_2());
 }

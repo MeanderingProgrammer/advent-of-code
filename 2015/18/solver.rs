@@ -52,7 +52,7 @@ fn main() {
 }
 
 fn solution() {
-    let grid = Reader::default().grid();
+    let grid = Reader::default().parse();
     answer::part1(1061, run(&grid, false));
     answer::part2(1006, run(&grid, true));
 }

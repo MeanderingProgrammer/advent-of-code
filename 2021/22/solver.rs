@@ -48,11 +48,11 @@ impl FromStr for Bound {
 
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // x=<Range>,y=<Range>,z=<Range>
-        let ranges = s.split(',').collect::<Vec<_>>();
+        let ranges: Vec<_> = s.split(',').collect();
         Ok(Self {
-            xs: ranges[0].parse().unwrap(),
-            ys: ranges[1].parse().unwrap(),
-            zs: ranges[2].parse().unwrap(),
+            xs: ranges[0].parse()?,
+            ys: ranges[1].parse()?,
+            zs: ranges[2].parse()?,
         })
     }
 }

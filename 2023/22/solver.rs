@@ -159,7 +159,7 @@ fn solution() {
         .iter()
         .enumerate()
         .map(|(id, s)| Brick::new(id, s))
-        .collect::<Vec<_>>();
+        .collect();
     let mut stack = Stack::new(bricks);
     stack.fall();
     let counts = stack.counts();

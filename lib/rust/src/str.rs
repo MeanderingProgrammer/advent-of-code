@@ -20,21 +20,13 @@ impl Str {
             .sum()
     }
 
-    pub fn nth<T>(s: &str, pat: char, n: usize) -> T
-    where
-        T: FromStr,
-        T::Err: Debug,
-    {
+    pub fn nth<T: FromStr<Err: Debug>>(s: &str, pat: char, n: usize) -> T {
         let value = s.split(pat).nth(n).unwrap();
         value.trim().parse().unwrap()
     }
 
-    pub fn nth_rev<T>(s: &str, pat: char, n: usize) -> T
-    where
-        T: FromStr,
-        T::Err: Debug,
-    {
-        let values = s.split(pat).collect::<Vec<_>>();
+    pub fn nth_rev<T: FromStr<Err: Debug>>(s: &str, pat: char, n: usize) -> T {
+        let values: Vec<_> = s.split(pat).collect();
         let value = values[values.len() - 1 - n];
         value.trim().parse().unwrap()
     }

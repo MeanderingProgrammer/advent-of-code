@@ -82,7 +82,7 @@ fn main() {
 }
 
 fn solution() {
-    let grid = Reader::default().grid();
+    let grid: Grid<_> = Reader::default().parse();
     let elves = Elves {
         locations: grid.values(&'#').into_iter().collect(),
         round: 0,

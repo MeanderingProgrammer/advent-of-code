@@ -96,7 +96,7 @@ fn main() {
 }
 
 fn solution() {
-    let grid = Reader::default().grid();
+    let grid: Grid<_> = Reader::default().parse();
     answer::part1(5402, solve(grid.clone()));
     answer::part2(2138, solve(split(grid.clone())));
 }

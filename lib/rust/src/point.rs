@@ -129,10 +129,10 @@ impl FromStr for Point {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // 10, -12 | <10, -12> | <x=10, y=-12>
         let s = Str::enclosed(s, '<', '>').unwrap_or(s);
-        let coords = s
+        let coords: Vec<_> = s
             .split(',')
             .map(|coord| Str::nth_rev(coord, '=', 0))
-            .collect::<Vec<_>>();
+            .collect();
         if coords.len() != 2 {
             panic!("Unknown point format {s}")
         } else {
@@ -246,10 +246,10 @@ impl FromStr for Point3d {
     fn from_str(s: &str) -> Result<Self, Self::Err> {
         // 10, -12, 5 | <10, -12, 5> | <x=10, y=-12, z=5>
         let s = Str::enclosed(s, '<', '>').unwrap_or(s);
-        let coords = s
+        let coords: Vec<_> = s
             .split(',')
             .map(|coord| Str::nth_rev(coord, '=', 0))
-            .collect::<Vec<_>>();
+            .collect();
         if coords.len() != 3 {
             panic!("Unknown point format {s}")
         } else {
